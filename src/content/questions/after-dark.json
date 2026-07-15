@@ -1,0 +1,90 @@
+[
+  {
+    "id": "after_dark_001",
+    "categoryId": "after-dark",
+    "questions": [
+      "How many people have you kissed?",
+      "How many people have you seriously dated?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "tags": ["dating", "number"]
+  },
+  {
+    "id": "after_dark_002",
+    "categoryId": "after-dark",
+    "questions": [
+      "Who in this group would be most likely to text an ex tonight?",
+      "Who in this group would be most likely to ghost someone?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a player name",
+    "tags": ["group", "people"]
+  },
+  {
+    "id": "after_dark_003",
+    "categoryId": "after-dark",
+    "questions": [
+      "What is the boldest place to kiss someone?",
+      "What is the worst place to get caught kissing someone?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a place",
+    "tags": ["dating"]
+  },
+  {
+    "id": "after_dark_004",
+    "categoryId": "after-dark",
+    "questions": [
+      "How likely are you to make the first move?",
+      "How likely are you to reply to a risky late-night text?"
+    ],
+    "answerType": "rating",
+    "placeholder": "Rate from 1 to 10",
+    "tags": ["rating"]
+  },
+  {
+    "id": "after_dark_005",
+    "categoryId": "after-dark",
+    "questions": [
+      "Which celebrity would you kiss without hesitation?",
+      "Which celebrity would tempt you to break your own rules?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "tags": ["celebrity"]
+  },
+  {
+    "id": "after_dark_006",
+    "categoryId": "after-dark",
+    "questions": [
+      "What is the biggest green flag in someone?",
+      "What red flag do people ignore too often?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Keep it short",
+    "tags": ["attraction"]
+  },
+  {
+    "id": "after_dark_007",
+    "categoryId": "after-dark",
+    "questions": [
+      "How long should someone wait before texting after a first date?",
+      "How long is too long to leave someone on read?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "For example: 2 hours",
+    "tags": ["dating", "time"]
+  },
+  {
+    "id": "after_dark_008",
+    "categoryId": "after-dark",
+    "questions": [
+      "Who in this group would be the best wingperson?",
+      "Who in this group would accidentally ruin your chances?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a player name",
+    "tags": ["group", "people"]
+  }
+]

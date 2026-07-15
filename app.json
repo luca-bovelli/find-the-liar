@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "Find the Liar",
+    "slug": "find-the-liar",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#F4F2F8",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.lucabovelli.findtheliar"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "com.lucabovelli.findtheliar"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "7b139007-93eb-4028-9dbe-a330bb4052a9"
+      }
+    }
+  }
+}

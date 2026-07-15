@@ -1,0 +1,90 @@
+[
+  {
+    "id": "everyday_001",
+    "categoryId": "everyday",
+    "questions": [
+      "How many hours do you usually sleep per night?",
+      "How many hours of screen time do you get on a normal day?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "tags": ["routine", "number"]
+  },
+  {
+    "id": "everyday_002",
+    "categoryId": "everyday",
+    "questions": [
+      "Which app do you open first in the morning?",
+      "Which app wastes most of your time?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter an app",
+    "tags": ["technology"]
+  },
+  {
+    "id": "everyday_003",
+    "categoryId": "everyday",
+    "questions": [
+      "What food could you eat every week?",
+      "What food is most overrated?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a food",
+    "tags": ["food"]
+  },
+  {
+    "id": "everyday_004",
+    "categoryId": "everyday",
+    "questions": [
+      "What time do you normally wake up on weekends?",
+      "What time do you normally go to bed on weekends?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "For example: 10:30",
+    "tags": ["routine", "time"]
+  },
+  {
+    "id": "everyday_005",
+    "categoryId": "everyday",
+    "questions": [
+      "Which household chore do you mind the least?",
+      "Which household chore do you avoid the longest?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a chore",
+    "tags": ["home"]
+  },
+  {
+    "id": "everyday_006",
+    "categoryId": "everyday",
+    "questions": [
+      "How many cups of water do you drink per day?",
+      "How many times do you check your phone per hour?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "tags": ["routine", "number"]
+  },
+  {
+    "id": "everyday_007",
+    "categoryId": "everyday",
+    "questions": [
+      "Which shop do you visit most often?",
+      "Which shop is hardest to leave without buying something?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a shop",
+    "tags": ["shopping"]
+  },
+  {
+    "id": "everyday_008",
+    "categoryId": "everyday",
+    "questions": [
+      "What is the best day of the week?",
+      "What is the most exhausting day of the week?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a day",
+    "tags": ["routine"]
+  }
+]

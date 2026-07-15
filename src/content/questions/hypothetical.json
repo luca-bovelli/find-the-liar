@@ -1,0 +1,90 @@
+[
+  {
+    "id": "hypothetical_001",
+    "categoryId": "hypothetical",
+    "questions": [
+      "Which animal would make the best unusual pet?",
+      "Which animal would you least want to encounter alone?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter an animal",
+    "tags": ["animals"]
+  },
+  {
+    "id": "hypothetical_002",
+    "categoryId": "hypothetical",
+    "questions": [
+      "Which country would you move to for one year?",
+      "Which country would you choose for a surprise holiday?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a country",
+    "tags": ["travel"]
+  },
+  {
+    "id": "hypothetical_003",
+    "categoryId": "hypothetical",
+    "questions": [
+      "Which celebrity would you want on your quiz team?",
+      "Which celebrity would survive longest on a desert island?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "tags": ["people"]
+  },
+  {
+    "id": "hypothetical_004",
+    "categoryId": "hypothetical",
+    "questions": [
+      "How many years of your life would you trade to become rich today?",
+      "How many years could you live without social media for a million euros?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "tags": ["number", "money"]
+  },
+  {
+    "id": "hypothetical_005",
+    "categoryId": "hypothetical",
+    "questions": [
+      "Which fictional world would you want to live in?",
+      "Which fictional world would be the most dangerous to visit?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a fictional world",
+    "tags": ["fiction"]
+  },
+  {
+    "id": "hypothetical_006",
+    "categoryId": "hypothetical",
+    "questions": [
+      "What superpower would improve your daily life most?",
+      "What superpower would be easiest to misuse?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a superpower",
+    "tags": ["superpowers"]
+  },
+  {
+    "id": "hypothetical_007",
+    "categoryId": "hypothetical",
+    "questions": [
+      "How much money would convince you to shave your head?",
+      "How much money would convince you to delete every social account?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter an amount",
+    "tags": ["money"]
+  },
+  {
+    "id": "hypothetical_008",
+    "categoryId": "hypothetical",
+    "questions": [
+      "Which object would you take to a desert island?",
+      "Which object in this room would make the best weapon?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter an object",
+    "tags": ["objects"]
+  }
+]

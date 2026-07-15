@@ -1,0 +1,90 @@
+[
+  {
+    "id": "relationships_001",
+    "categoryId": "relationships",
+    "questions": [
+      "How old were you when you had your first crush?",
+      "How old were you when you had your first kiss?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter an age",
+    "tags": ["milestone", "number"]
+  },
+  {
+    "id": "relationships_002",
+    "categoryId": "relationships",
+    "questions": [
+      "Which celebrity was your first crush?",
+      "Which celebrity would you go on a date with today?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "tags": ["celebrity"]
+  },
+  {
+    "id": "relationships_003",
+    "categoryId": "relationships",
+    "questions": [
+      "What is the most attractive personality trait?",
+      "What personality trait is an immediate deal-breaker?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a trait",
+    "tags": ["attraction"]
+  },
+  {
+    "id": "relationships_004",
+    "categoryId": "relationships",
+    "questions": [
+      "How many dates should happen before meeting someone's friends?",
+      "How many dates should happen before becoming exclusive?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "tags": ["dating", "number"]
+  },
+  {
+    "id": "relationships_005",
+    "categoryId": "relationships",
+    "questions": [
+      "Which song would you put on a romantic playlist?",
+      "Which song would you never want played at your wedding?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a song",
+    "tags": ["music"]
+  },
+  {
+    "id": "relationships_006",
+    "categoryId": "relationships",
+    "questions": [
+      "Who in this group would give the best dating advice?",
+      "Who in this group is least likely to follow their own dating advice?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a player name",
+    "tags": ["group", "people"]
+  },
+  {
+    "id": "relationships_007",
+    "categoryId": "relationships",
+    "questions": [
+      "How important is physical attraction in a relationship?",
+      "How jealous are you in a relationship?"
+    ],
+    "answerType": "rating",
+    "placeholder": "Rate from 1 to 10",
+    "tags": ["rating"]
+  },
+  {
+    "id": "relationships_008",
+    "categoryId": "relationships",
+    "questions": [
+      "What is the best place for a first date?",
+      "What place would make the most awkward first date?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a place",
+    "tags": ["dating"]
+  }
+]

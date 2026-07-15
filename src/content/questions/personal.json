@@ -1,0 +1,90 @@
+[
+  {
+    "id": "personal_001",
+    "categoryId": "personal",
+    "questions": [
+      "What is your worst habit?",
+      "Which habit in other people annoys you most?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a habit",
+    "tags": ["habits"]
+  },
+  {
+    "id": "personal_002",
+    "categoryId": "personal",
+    "questions": [
+      "Who in this group would you trust with a secret?",
+      "Who in this group would accidentally reveal a secret?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a player name",
+    "tags": ["group", "people"]
+  },
+  {
+    "id": "personal_003",
+    "categoryId": "personal",
+    "questions": [
+      "How many times have you lied this week?",
+      "How many plans have you cancelled this month?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "tags": ["number", "confession"]
+  },
+  {
+    "id": "personal_004",
+    "categoryId": "personal",
+    "questions": [
+      "Which personality trait are you most proud of?",
+      "Which personality trait gets you into trouble?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a trait",
+    "tags": ["personality"]
+  },
+  {
+    "id": "personal_005",
+    "categoryId": "personal",
+    "questions": [
+      "What do people usually misunderstand about you?",
+      "What do you pretend not to care about?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Keep it short",
+    "tags": ["honesty"]
+  },
+  {
+    "id": "personal_006",
+    "categoryId": "personal",
+    "questions": [
+      "How confident are you in a room full of strangers?",
+      "How good are you at hiding when you dislike someone?"
+    ],
+    "answerType": "rating",
+    "placeholder": "Rate from 1 to 10",
+    "tags": ["rating", "social"]
+  },
+  {
+    "id": "personal_007",
+    "categoryId": "personal",
+    "questions": [
+      "Which compliment do you remember most clearly?",
+      "Which criticism do you remember most clearly?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a short answer",
+    "tags": ["memory"]
+  },
+  {
+    "id": "personal_008",
+    "categoryId": "personal",
+    "questions": [
+      "Who in this group would handle fame best?",
+      "Who in this group would let fame go to their head?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a player name",
+    "tags": ["group", "people"]
+  }
+]

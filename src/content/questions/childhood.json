@@ -1,0 +1,90 @@
+[
+  {
+    "id": "childhood_001",
+    "categoryId": "childhood",
+    "questions": [
+      "How old were you when you got your first phone?",
+      "How old were you when you first stayed home alone?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter an age",
+    "tags": ["milestone", "number"]
+  },
+  {
+    "id": "childhood_002",
+    "categoryId": "childhood",
+    "questions": [
+      "What was your favourite school subject?",
+      "Which school subject caused you the most stress?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a subject",
+    "tags": ["school"]
+  },
+  {
+    "id": "childhood_003",
+    "categoryId": "childhood",
+    "questions": [
+      "Which cartoon did you love most as a child?",
+      "Which cartoon character scared you as a child?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a cartoon",
+    "tags": ["television"]
+  },
+  {
+    "id": "childhood_004",
+    "categoryId": "childhood",
+    "questions": [
+      "What job did you want as a child?",
+      "What job sounded most boring to you as a child?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a job",
+    "tags": ["dreams"]
+  },
+  {
+    "id": "childhood_005",
+    "categoryId": "childhood",
+    "questions": [
+      "How many pets did you have growing up?",
+      "How many close friends did you have in primary school?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "tags": ["number"]
+  },
+  {
+    "id": "childhood_006",
+    "categoryId": "childhood",
+    "questions": [
+      "What game did you play most during school breaks?",
+      "What game caused the most arguments among your friends?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a game",
+    "tags": ["games", "school"]
+  },
+  {
+    "id": "childhood_007",
+    "categoryId": "childhood",
+    "questions": [
+      "Which family member spoiled you most as a child?",
+      "Which family member was strictest with you?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a person",
+    "tags": ["family"]
+  },
+  {
+    "id": "childhood_008",
+    "categoryId": "childhood",
+    "questions": [
+      "What snack did you always want after school?",
+      "What food did you refuse to eat as a child?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a food",
+    "tags": ["food"]
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "everyday",
+    "name": "Everyday",
+    "description": "Easy questions that work with any group",
+    "emoji": "☀️",
+    "defaultEnabled": true,
+    "ageRating": 0
+  },
+  {
+    "id": "childhood",
+    "name": "Childhood",
+    "description": "School, family and growing up",
+    "emoji": "🛝",
+    "defaultEnabled": true,
+    "ageRating": 0
+  },
+  {
+    "id": "hypothetical",
+    "name": "What if?",
+    "description": "Strange choices and imaginary situations",
+    "emoji": "🪄",
+    "defaultEnabled": true,
+    "ageRating": 0
+  },
+  {
+    "id": "personal",
+    "name": "Personal",
+    "description": "Opinions, habits and honest confessions",
+    "emoji": "🫣",
+    "defaultEnabled": false,
+    "ageRating": 13
+  },
+  {
+    "id": "relationships",
+    "name": "Relationships",
+    "description": "Crushes, dating and attraction",
+    "emoji": "💘",
+    "defaultEnabled": false,
+    "ageRating": 16
+  },
+  {
+    "id": "after-dark",
+    "name": "After Dark",
+    "description": "Bolder questions for adult groups",
+    "emoji": "🌙",
+    "defaultEnabled": false,
+    "ageRating": 18
+  }
+]

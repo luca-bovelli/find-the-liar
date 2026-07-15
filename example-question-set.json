@@ -1,0 +1,43 @@
+{
+  "categories": [
+    {
+      "id": "movie-night",
+      "name": "Movie Night",
+      "description": "Films, actors and cinema arguments",
+      "emoji": "🎬",
+      "ageRating": 0
+    }
+  ],
+  "questions": [
+    {
+      "id": "everyday-import-example",
+      "categoryId": "everyday",
+      "questions": [
+        "How many alarms do you set in the morning?",
+        "How many unread messages are currently on your phone?"
+      ],
+      "answerType": "number",
+      "placeholder": "Enter a number"
+    },
+    {
+      "id": "movie-night-001",
+      "categoryId": "movie-night",
+      "questions": [
+        "Which film deserves a sequel?",
+        "Which film should never have received a sequel?"
+      ],
+      "answerType": "shortText",
+      "placeholder": "Enter a film"
+    },
+    {
+      "id": "movie-night-002",
+      "categoryId": "movie-night",
+      "questions": [
+        "Which actor would play you in a film?",
+        "Which actor would make the best movie villain?"
+      ],
+      "answerType": "name",
+      "placeholder": "Enter an actor"
+    }
+  ]
+}
