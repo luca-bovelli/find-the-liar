@@ -22,7 +22,9 @@
       "package": "com.lucabovelli.findtheliar"
     },
     "web": {
-      "favicon": "./assets/favicon.png"
+      "favicon": "./assets/favicon.png",
+      "output": "single",
+      "bundler": "metro"
     },
     "extra": {
       "eas": {
@@ -31,6 +33,9 @@
     },
     "plugins": [
       "expo-font"
-    ]
+    ],
+    "experiments": {
+      "baseUrl": "/find-the-liar"
+    }
   }
 }

@@ -2,6 +2,8 @@
 
 An offline pass-the-phone party game built with Expo and React Native.
 
+**Play it in the browser: <https://luca-bovelli.github.io/find-the-liar/>**
+
 Most players receive one question. The configured impostors receive a different,
 answer-compatible question without being told that they are impostors. Everyone
 answers privately, then the app reveals the majority question and all answers.
