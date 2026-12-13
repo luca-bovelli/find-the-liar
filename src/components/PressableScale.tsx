@@ -1,51 +1,65 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import {
   Animated,
+  Easing,
   Pressable,
   type PressableProps,
   type StyleProp,
   type ViewStyle,
 } from 'react-native';
+import { layout, motion } from '../theme';
 
 type PressableScaleProps = PressableProps & {
   // Visual styles go on the inner animated view, not the Pressable itself.
   style?: StyleProp<ViewStyle>;
-  scaleTo?: number;
+  // Layout of the Pressable within its parent (flex, alignment, margins).
+  containerStyle?: StyleProp<ViewStyle>;
+  // Pixels the control grows on its longer side while pressed.
+  grow?: number;
 };
 
-// Shared touch feedback: everything tappable squishes down with a spring
-// instead of snapping between two static styles.
+// Fallboard's press feedback: a pressed control grows by the same 2 px on
+// its longer side, whatever its size, over 120 ms.
 export function PressableScale({
   style,
-  scaleTo = 0.94,
+  containerStyle,
+  grow = layout.pressGrow,
   disabled,
   children,
   onPressIn,
   onPressOut,
+  onLayout,
   ...pressableProps
 }: PressableScaleProps) {
   const scale = useRef(new Animated.Value(1)).current;
+  const [longer, setLonger] = useState(layout.round);
 
-  const springTo = (toValue: number) =>
-    Animated.spring(scale, {
+  const scaleTo = (toValue: number) =>
+    Animated.timing(scale, {
       toValue,
-      speed: 40,
-      bounciness: 5,
+      duration: motion.press,
+      easing: Easing.out(Easing.quad),
       useNativeDriver: true,
     }).start();
 
   return (
     <Pressable
       {...pressableProps}
+      style={containerStyle}
       disabled={disabled}
+      onLayout={(event) => {
+        const { width, height } = event.nativeEvent.layout;
+        setLonger(Math.max(width, height, 1));
+        onLayout?.(event);
+      }}
       onPressIn={(event) => {
         if (!disabled) {
-          springTo(scaleTo);
+          scaleTo(1 + grow / longer);
         }
         onPressIn?.(event);
       }}
       onPressOut={(event) => {
-        springTo(1);
+        scaleTo(1);
         onPressOut?.(event);
       }}
     >

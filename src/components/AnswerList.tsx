@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Animated, Easing, Pressable, StyleSheet, Text, View } from 'react-native';
-import { colors, font, gradients, radii, spacing } from '../theme';
+import { colors, font, gradients, layout, radii, type } from '../theme';
 import type { Player, Round } from '../types';
 import { Avatar } from './Avatar';
 import { Burst } from './Burst';
@@ -297,16 +297,16 @@ function AnswerRow({
               name={player.name}
               seed={player.id}
               avatarIndex={round.avatarIndexByPlayerId[player.id]}
-              size={46}
+              size={layout.cover}
             />
             <View style={styles.copy}>
               <View style={styles.nameRow}>
-                <Text style={[styles.name, font(13, 500)]}>{player.name}</Text>
+                <Text style={[styles.name, font(type.s, 500)]}>{player.name}</Text>
                 {showLiar ? (
                   <Animated.Text
                     style={[
                       styles.liarBadge,
-                      font(10, 700),
+                      font(type.xs, 700),
                       checked === 'liar' && { transform: [{ scale: badgePop }] },
                     ]}
                   >
@@ -317,7 +317,7 @@ function AnswerRow({
                   <Animated.Text
                     style={[
                       styles.clearedBadge,
-                      font(10, 700),
+                      font(type.xs, 700),
                       { transform: [{ scale: badgePop }] },
                     ]}
                   >
@@ -325,7 +325,7 @@ function AnswerRow({
                   </Animated.Text>
                 ) : null}
               </View>
-              <Text style={[styles.answer, font(18, 600)]}>
+              <Text style={[styles.answer, font(type.card, 650)]}>
                 {round.answers[player.id] ?? '—'}
               </Text>
             </View>
@@ -408,26 +408,24 @@ export function AnswerList({
 }
 
 const styles = StyleSheet.create({
+  // Fallboard's flat surfaces: lane-grey cards on the black page.
   list: {
-    gap: spacing.sm,
+    gap: layout.gap,
   },
   row: {
-    minHeight: 72,
-    borderRadius: radii.md,
-    backgroundColor: colors.surface,
-    borderWidth: 1.5,
-    borderColor: colors.surface,
+    minHeight: 68,
+    borderRadius: layout.rCard,
+    backgroundColor: colors.lane,
     overflow: 'hidden',
   },
   impostorRow: {
-    borderColor: colors.danger,
-    backgroundColor: '#2A1A21',
+    backgroundColor: '#2B0F15',
   },
   content: {
     flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 14,
+    paddingHorizontal: 12,
     paddingVertical: 12,
   },
   clearedContent: {
@@ -443,7 +441,7 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   name: {
-    color: colors.inkMuted,
+    color: colors.t2,
   },
   liarBadge: {
     color: colors.white,
@@ -455,8 +453,8 @@ const styles = StyleSheet.create({
     paddingVertical: 2,
   },
   clearedBadge: {
-    color: colors.inkMuted,
-    backgroundColor: colors.surfaceRaised,
+    color: colors.t2,
+    backgroundColor: colors.fill,
     borderRadius: radii.pill,
     overflow: 'hidden',
     letterSpacing: 0.8,
@@ -464,7 +462,7 @@ const styles = StyleSheet.create({
     paddingVertical: 2,
   },
   answer: {
-    color: colors.ink,
+    color: colors.t1,
     lineHeight: 23,
     marginTop: 2,
   },
@@ -474,7 +472,7 @@ const styles = StyleSheet.create({
     right: 0,
     bottom: 0,
     left: 0,
-    backgroundColor: 'rgba(255, 255, 255, 0.14)',
+    backgroundColor: colors.wash,
     transformOrigin: 'left',
   },
   flashOverlay: {
@@ -485,7 +483,7 @@ const styles = StyleSheet.create({
     left: 0,
   },
   flashLiar: {
-    backgroundColor: 'rgba(255, 46, 99, 0.55)',
+    backgroundColor: 'rgba(240, 71, 90, 0.55)',
   },
   flashClear: {
     backgroundColor: 'rgba(12, 12, 14, 0.55)',

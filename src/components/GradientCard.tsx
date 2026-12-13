@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
-import { colors, font, radii, shadows, type GradientPair } from '../theme';
+import { brandFont, colors, radii, shadows, type GradientPair } from '../theme';
 
 // Scattered "?" glyphs drawn faintly over card gradients.
 const patternMarks = [
@@ -62,7 +62,7 @@ export function GradientCard({
               selectable={false}
               style={[
                 styles.patternMark,
-                font(mark.size, 700),
+                brandFont(mark.size),
                 {
                   top: mark.top,
                   left: mark.left,

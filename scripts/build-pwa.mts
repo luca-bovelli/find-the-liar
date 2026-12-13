@@ -13,7 +13,7 @@ import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
 import { logoPlate, logoRing, logoText, logoViewBox } from '../src/components/logoPaths';
-import { colors, gradients } from '../src/theme';
+import { colors, gradients } from '../src/theme/tokens';
 
 const root = path.resolve(import.meta.dirname, '..');
 const dist = path.join(root, 'dist');
@@ -24,11 +24,6 @@ const baseUrl: string = appJson.expo.experiments?.baseUrl ?? '';
 const BASE = `${baseUrl.replace(/\/+$/, '')}/`;
 const description =
   'A pass-the-phone party game: everyone answers the same question, except the liar, who got a different one.';
-
-// Icon fonts from @expo/vector-icons that the app actually renders. The export
-// ships every family, but precaching ~4 MB of unused glyphs would only slow the
-// first install; anything else still gets cached the first time it is fetched.
-const PRECACHED_ICON_FONTS = ['Ionicons'];
 
 // --- icons -----------------------------------------------------------------
 
@@ -41,7 +36,7 @@ function logoSvg(size: number, logoWidthRatio: number): string {
   const glyphs = logoText
     .map(
       (glyph) =>
-        `<path d="${glyph.d}" fill="${colors.ink}" fill-rule="${glyph.evenodd ? 'evenodd' : 'nonzero'}"/>`,
+        `<path d="${glyph.d}" fill="${colors.t1}" fill-rule="${glyph.evenodd ? 'evenodd' : 'nonzero'}"/>`,
     )
     .join('');
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
@@ -54,7 +49,7 @@ function logoSvg(size: number, logoWidthRatio: number): string {
       </linearGradient>
     </defs>
     <path d="${logoPlate.d}" fill="url(#plate)"/>
-    <path d="${logoRing.d}" fill="${colors.ink}"/>
+    <path d="${logoRing.d}" fill="${colors.t1}"/>
     ${glyphs}
   </svg>
 </svg>`;
@@ -173,15 +168,9 @@ function listFiles(dir: string): string[] {
   });
 }
 
-const isUnusedIconFont = (relative: string) =>
-  relative.includes('@expo/vector-icons/') &&
-  relative.endsWith('.ttf') &&
-  !PRECACHED_ICON_FONTS.some((family) => path.posix.basename(relative).startsWith(`${family}.`));
-
 const precacheFiles = listFiles(dist)
   .map((file) => path.relative(dist, file).split(path.sep).join('/'))
   .filter((relative) => relative !== 'sw.js' && relative !== 'metadata.json')
-  .filter((relative) => !isUnusedIconFont(relative))
   .sort();
 
 const hash = createHash('sha256');

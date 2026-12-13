@@ -6,10 +6,10 @@ import {
   Platform,
   Pressable,
   StyleSheet,
-  View,
 } from 'react-native';
-import { colors, spacing } from '../theme';
-import { Material } from './Material';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { layout, motion } from '../theme';
+import { Glass } from './Glass';
 
 type BottomSheetProps = {
   visible: boolean;
@@ -17,23 +17,24 @@ type BottomSheetProps = {
   onClose: () => void;
 };
 
-// iOS-style sheet: slides up from the bottom edge, rounded top corners,
-// grabber handle, scrim tap to dismiss.
+// A sheet of reading glass floating an edge above the foot of the screen
+// (as Fallboard's sheets float, never touching the screen's edges), rising
+// on Fallboard's curve. A tap on the dimmed page closes it.
 export function BottomSheet({ visible, children, onClose }: BottomSheetProps) {
-  const slide = useRef(new Animated.Value(0)).current;
+  const insets = useSafeAreaInsets();
+  const rise = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
     if (visible) {
-      slide.setValue(0);
-      Animated.spring(slide, {
+      rise.setValue(0);
+      Animated.timing(rise, {
         toValue: 1,
-        friction: 10,
-        tension: 60,
+        duration: motion.move,
+        easing: motion.ease,
         useNativeDriver: true,
       }).start();
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [visible]);
+  }, [visible, rise]);
 
   if (!visible) {
     return null;
@@ -42,31 +43,29 @@ export function BottomSheet({ visible, children, onClose }: BottomSheetProps) {
   return (
     <Modal transparent animationType="fade" visible onRequestClose={onClose}>
       <KeyboardAvoidingView
-        style={styles.keyboardView}
+        style={styles.fill}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       >
-        <Pressable style={styles.scrim} onPress={onClose}>
+        <Pressable
+          style={[styles.scrim, { paddingBottom: insets.bottom + layout.gap }]}
+          onPress={onClose}
+        >
           <Animated.View
             style={[
-              styles.sheet,
+              styles.sheetWrap,
               {
+                opacity: rise,
                 transform: [
-                  {
-                    translateY: slide.interpolate({
-                      inputRange: [0, 1],
-                      outputRange: [400, 0],
-                    }),
-                  },
+                  { translateY: rise.interpolate({ inputRange: [0, 1], outputRange: [48, 0] }) },
                 ],
               },
             ]}
           >
-            <Material style={styles.innerShape} tintOpacity={0.72}>
+            <Glass read elevation="pop" style={styles.sheet}>
               <Pressable onPress={() => {}} style={styles.inner}>
-                <View style={styles.grabber} />
                 {children}
               </Pressable>
-            </Material>
+            </Glass>
           </Animated.View>
         </Pressable>
       </KeyboardAvoidingView>
@@ -75,32 +74,24 @@ export function BottomSheet({ visible, children, onClose }: BottomSheetProps) {
 }
 
 const styles = StyleSheet.create({
-  keyboardView: {
+  fill: {
     flex: 1,
   },
   scrim: {
     flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
     justifyContent: 'flex-end',
+    alignItems: 'center',
+    paddingHorizontal: layout.gap,
+    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+  },
+  sheetWrap: {
+    width: '100%',
+    maxWidth: 560,
   },
   sheet: {
-    width: '100%',
-  },
-  innerShape: {
-    borderTopLeftRadius: 16,
-    borderTopRightRadius: 16,
+    borderRadius: 28,
   },
   inner: {
-    paddingHorizontal: spacing.lg,
-    paddingBottom: spacing.xl,
-    paddingTop: 8,
-  },
-  grabber: {
-    alignSelf: 'center',
-    width: 36,
-    height: 5,
-    borderRadius: 3,
-    backgroundColor: colors.line,
-    marginBottom: spacing.md,
+    padding: 20,
   },
 });

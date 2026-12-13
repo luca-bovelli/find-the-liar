@@ -11,13 +11,14 @@ import {
   View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { avatarImages } from '../avatars';
+import { RoundButton } from '../components/Button';
 import { FlipCard } from '../components/FlipCard';
 import { GradientCard } from '../components/GradientCard';
+import { Icon } from '../components/Icon';
 import { PressableScale } from '../components/PressableScale';
-import { colors, dimmedCardColor, font, gradients, spacing } from '../theme';
+import { colors, dimmedCardColor, font, gradients, layout, type } from '../theme';
 import type { Player } from '../types';
 
 type PlayScreenProps = {
@@ -85,7 +86,7 @@ export function PlayScreen({
       // Give a possible window resize a beat to settle before measuring.
       setTimeout(() => {
         submitAnchorRef.current?.measureInWindow((x, y, width, height) => {
-          const overlap = y + height + spacing.sm - keyboardTop;
+          const overlap = y + height + 10 - keyboardTop;
           if (overlap > 0) {
             Animated.spring(submitLift, {
               toValue: -overlap,
@@ -120,16 +121,7 @@ export function PlayScreen({
       >
         <View style={styles.shell}>
           <View style={styles.topRow}>
-            <PressableScale
-              accessibilityRole="button"
-              accessibilityLabel="Leave this round"
-              hitSlop={12}
-              onPress={onQuit}
-              scaleTo={0.88}
-              style={styles.quitButton}
-            >
-              <Ionicons name="close" size={20} color={colors.inkMuted} />
-            </PressableScale>
+            <RoundButton icon="close" label="Leave this round" onPress={onQuit} />
           </View>
 
           <View style={styles.cardArea}>
@@ -167,7 +159,7 @@ export function PlayScreen({
                         style={styles.nameFade}
                         pointerEvents="none"
                       />
-                      <Text style={[styles.flipHint, font(13, 500)]}>{flipHint}</Text>
+                      <Text style={[styles.flipHint, font(type.s, 500)]}>{flipHint}</Text>
                       <Text style={[styles.frontName, font(34, 700)]} numberOfLines={1}>
                         {player.name}
                       </Text>
@@ -216,10 +208,9 @@ export function PlayScreen({
                             accessibilityLabel="Lock in answer"
                             disabled={!canSubmit}
                             onPress={() => onSubmit(answer)}
-                            scaleTo={0.86}
                             style={[styles.submitButton, !canSubmit && styles.submitDisabled]}
                           >
-                            <Ionicons name="arrow-up" size={24} color={arrowColor} />
+                            <Icon name="arrowUp" size={24} color={arrowColor} />
                           </PressableScale>
                         </Animated.View>
                       </View>
@@ -239,7 +230,7 @@ export function PlayScreen({
                 ]}
               />
             </View>
-            <Text style={[styles.progressCount, font(14, 500)]}>
+            <Text style={[styles.progressCount, font(type.m, 500)]}>
               {currentIndex + 1} / {totalPlayers}
             </Text>
           </View>
@@ -257,29 +248,22 @@ const styles = StyleSheet.create({
   keyboardView: {
     flex: 1,
   },
+  // The close button floats 16 px from the corner, as every page's controls do.
   shell: {
     flex: 1,
-    paddingHorizontal: spacing.lg,
-    paddingTop: spacing.sm,
-    paddingBottom: spacing.md,
+    paddingHorizontal: layout.edge,
+    paddingTop: layout.edge,
+    paddingBottom: layout.edge,
   },
   topRow: {
     flexDirection: 'row',
     alignItems: 'center',
   },
-  quitButton: {
-    width: 38,
-    height: 38,
-    borderRadius: 19,
-    backgroundColor: colors.surface,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
   cardArea: {
     flex: 1,
     justifyContent: 'flex-start',
-    paddingTop: spacing.md,
-    paddingBottom: spacing.lg,
+    paddingTop: layout.edge,
+    paddingBottom: 24,
   },
   cardWrap: {
     flex: 1,
@@ -317,14 +301,14 @@ const styles = StyleSheet.create({
   flipHint: {
     color: 'rgba(255, 255, 255, 0.65)',
     position: 'absolute',
-    top: spacing.md,
+    top: layout.edge,
     alignSelf: 'center',
   },
   frontName: {
     color: colors.white,
     textAlign: 'center',
-    marginBottom: spacing.lg,
-    paddingHorizontal: spacing.md,
+    marginBottom: 24,
+    paddingHorizontal: layout.edge,
   },
   backContent: {
     flex: 1,
@@ -333,8 +317,8 @@ const styles = StyleSheet.create({
     color: 'rgba(255, 255, 255, 0.92)',
     lineHeight: 24,
     textAlign: 'center',
-    paddingTop: spacing.md,
-    paddingHorizontal: spacing.lg,
+    paddingTop: layout.edge,
+    paddingHorizontal: 24,
   },
   inputWrap: {
     // Centers the auto-growing input in the space between the question
@@ -346,7 +330,7 @@ const styles = StyleSheet.create({
   input: {
     color: colors.white,
     textAlign: 'center',
-    paddingHorizontal: spacing.lg,
+    paddingHorizontal: 24,
     paddingVertical: 0,
     // Removes the browser focus ring on web (its default outline-style
     // "auto" draws a ring even at width 0); ignored on native.
@@ -355,14 +339,14 @@ const styles = StyleSheet.create({
   },
   submitAnchor: {
     position: 'absolute',
-    right: spacing.md,
-    bottom: spacing.md,
+    right: layout.edge,
+    bottom: layout.edge,
   },
   submitButton: {
-    width: 52,
-    height: 52,
-    borderRadius: 26,
-    backgroundColor: colors.white,
+    width: layout.play,
+    height: layout.play,
+    borderRadius: layout.play / 2,
+    backgroundColor: colors.t1,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -372,21 +356,22 @@ const styles = StyleSheet.create({
   bottomRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: spacing.md,
+    gap: layout.edge,
   },
   progressTrack: {
     flex: 1,
     height: 4,
     borderRadius: 2,
-    backgroundColor: colors.surfaceRaised,
+    backgroundColor: colors.grid2,
     overflow: 'hidden',
   },
   progressFill: {
     height: 4,
     borderRadius: 2,
-    backgroundColor: colors.ink,
+    backgroundColor: colors.t1,
   },
   progressCount: {
-    color: colors.inkMuted,
+    color: colors.t2,
+    fontVariant: ['tabular-nums'],
   },
 });

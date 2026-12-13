@@ -1,11 +1,14 @@
 import { useEffect, useRef } from 'react';
 import { Animated, Modal, Pressable, StyleSheet, Text, View } from 'react-native';
-import { colors, font, spacing } from '../theme';
-import { Material } from './Material';
+import { colors, font, layout, motion, type } from '../theme';
+import { Button, type ButtonVariant } from './Button';
+import { Glass } from './Glass';
 
 export type DialogAction = {
   label: string;
   onPress?: () => void;
+  // 'primary' is the main (white) action, 'reveal' a destructive one, and
+  // 'secondary' / 'ghost' the flat ones.
   variant?: 'primary' | 'reveal' | 'secondary' | 'ghost';
   // When true the dialog stays open after the action (e.g. copy feedback).
   keepOpen?: boolean;
@@ -22,51 +25,28 @@ type AppDialogProps = {
   onClose: () => void;
 };
 
-// The card pops in with a little spring on top of the modal fade.
-export function DialogCardEntrance({ children }: { children: React.ReactNode }) {
+function buttonVariant(action: DialogAction, only: boolean): ButtonVariant {
+  if (action.variant === 'reveal') return 'danger';
+  if (action.variant === 'primary' || only) return 'main';
+  return 'flat';
+}
+
+// Every alert in the app: a card of reading glass that pops in (Fallboard's
+// pop: scale 0.94 → 1), its actions pills side by side.
+export function AppDialog({ config, onClose }: AppDialogProps) {
   const pop = useRef(new Animated.Value(0)).current;
   useEffect(() => {
-    const animation = Animated.spring(pop, {
-      toValue: 1,
-      friction: 7,
-      tension: 120,
-      useNativeDriver: true,
-    });
-    animation.start();
-    return () => animation.stop();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-  return (
-    <Animated.View
-      style={{
-        width: '100%',
-        alignItems: 'center',
-        opacity: pop,
-        transform: [
-          {
-            scale: pop.interpolate({ inputRange: [0, 1], outputRange: [0.92, 1] }),
-          },
-        ],
-      }}
-    >
-      {children}
-    </Animated.View>
-  );
-}
+    if (config) {
+      pop.setValue(0);
+      Animated.timing(pop, {
+        toValue: 1,
+        duration: motion.state,
+        easing: motion.ease,
+        useNativeDriver: true,
+      }).start();
+    }
+  }, [config, pop]);
 
-function actionTextStyle(action: DialogAction) {
-  if (action.variant === 'reveal') {
-    return [styles.actionLabel, styles.destructiveLabel, font(17, 500)];
-  }
-  if (action.variant === 'ghost' || action.variant === 'secondary') {
-    return [styles.actionLabel, font(17, 400)];
-  }
-  return [styles.actionLabel, font(17, 600)];
-}
-
-// iOS-style alert replacing every Alert.alert: narrow centered card,
-// hairline-separated text buttons. Any action press dismisses the dialog.
-export function AppDialog({ config, onClose }: AppDialogProps) {
   if (!config) {
     return null;
   }
@@ -77,47 +57,41 @@ export function AppDialog({ config, onClose }: AppDialogProps) {
     }
     action.onPress?.();
   };
-
-  // Two actions sit side by side like a native alert; any other count
-  // stacks them vertically.
-  const horizontal = config.actions.length === 2;
+  const only = config.actions.length === 1;
+  const sideBySide = config.actions.length === 2;
 
   return (
     <Modal transparent animationType="fade" visible onRequestClose={onClose}>
       <Pressable style={styles.scrim} onPress={onClose}>
-        <DialogCardEntrance>
-          <Material style={styles.card} tintOpacity={0.72}>
+        <Animated.View
+          style={[
+            styles.cardWrap,
+            {
+              opacity: pop,
+              transform: [{ scale: pop.interpolate({ inputRange: [0, 1], outputRange: [0.94, 1] }) }],
+            },
+          ]}
+        >
+          <Glass read elevation="pop" style={styles.card}>
             <Pressable onPress={() => {}}>
-            <View style={styles.copy}>
-              <Text style={[styles.title, font(17, 600)]}>{config.title}</Text>
+              <Text style={[styles.title, font(17, 650)]}>{config.title}</Text>
               {config.message ? (
-                <Text style={[styles.message, font(13, 400)]}>{config.message}</Text>
+                <Text style={[styles.message, font(type.m)]}>{config.message}</Text>
               ) : null}
-            </View>
-            <View style={styles.separator} />
-            <View style={horizontal ? styles.actionsRow : undefined}>
-              {config.actions.map((action, index) => (
-                <View key={index} style={horizontal ? styles.actionCellWrap : undefined}>
-                  {horizontal && index > 0 ? (
-                    <View style={styles.verticalSeparator} />
-                  ) : null}
-                  {!horizontal && index > 0 ? <View style={styles.separator} /> : null}
-                  <Pressable
-                    accessibilityRole="button"
+              <View style={[styles.actions, sideBySide && styles.actionsRow]}>
+                {config.actions.map((action, index) => (
+                  <Button
+                    key={index}
+                    title={action.label}
+                    variant={buttonVariant(action, only)}
                     onPress={() => runAction(action)}
-                    style={({ pressed }) => [
-                      styles.action,
-                      pressed && styles.actionPressed,
-                    ]}
-                  >
-                    <Text style={actionTextStyle(action)}>{action.label}</Text>
-                  </Pressable>
-                </View>
-              ))}
-            </View>
+                    style={sideBySide ? styles.half : undefined}
+                  />
+                ))}
+              </View>
             </Pressable>
-          </Material>
-        </DialogCardEntrance>
+          </Glass>
+        </Animated.View>
       </Pressable>
     </Modal>
   );
@@ -126,67 +100,37 @@ export function AppDialog({ config, onClose }: AppDialogProps) {
 const styles = StyleSheet.create({
   scrim: {
     flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.55)',
     alignItems: 'center',
     justifyContent: 'center',
-    padding: spacing.lg,
+    padding: layout.edge,
+    backgroundColor: 'rgba(0, 0, 0, 0.55)',
+  },
+  cardWrap: {
+    width: '100%',
+    maxWidth: 340,
   },
   card: {
-    width: 286,
-    borderRadius: 14,
-    backgroundColor: colors.surfaceRaised,
-    overflow: 'hidden',
-  },
-  copy: {
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.lg,
-    alignItems: 'center',
+    padding: 20,
+    borderRadius: 28,
   },
   title: {
-    color: colors.ink,
+    color: colors.t1,
     textAlign: 'center',
   },
   message: {
-    color: colors.inkMuted,
+    color: colors.t2,
     textAlign: 'center',
-    lineHeight: 18,
-    marginTop: 5,
+    lineHeight: 20,
+    marginTop: 6,
+  },
+  actions: {
+    marginTop: 20,
+    gap: layout.gap,
   },
   actionsRow: {
     flexDirection: 'row',
   },
-  actionCellWrap: {
+  half: {
     flex: 1,
-    flexDirection: 'column',
-    position: 'relative',
-  },
-  separator: {
-    height: StyleSheet.hairlineWidth,
-    backgroundColor: colors.separator,
-  },
-  verticalSeparator: {
-    position: 'absolute',
-    left: 0,
-    top: 0,
-    bottom: 0,
-    width: StyleSheet.hairlineWidth,
-    backgroundColor: colors.separator,
-    zIndex: 1,
-  },
-  action: {
-    minHeight: 46,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: 8,
-  },
-  actionPressed: {
-    backgroundColor: colors.line,
-  },
-  actionLabel: {
-    color: colors.accent,
-    textAlign: 'center',
-  },
-  destructiveLabel: {
-    color: colors.danger,
   },
 });

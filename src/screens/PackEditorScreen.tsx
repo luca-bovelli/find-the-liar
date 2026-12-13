@@ -1,19 +1,18 @@
 import { useState } from 'react';
-import { ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { StyleSheet, Text, TextInput, View } from 'react-native';
 import { AppDialog, type DialogConfig } from '../components/AppDialog';
+import { RoundButton } from '../components/Button';
 import { FadeInView } from '../components/FadeInView';
-import { FloatingHeader } from '../components/FloatingHeader';
-import { ListGroup, ListRow } from '../components/ListGroup';
-import { PressableScale } from '../components/PressableScale';
+import { Icon } from '../components/Icon';
+import { Page } from '../components/Page';
 import {
   QuestionEditorModal,
   type QuestionDraft,
 } from '../components/QuestionEditorModal';
+import { CoverTile, Row, Section } from '../components/Rows';
 import type { UIStrings } from '../i18n';
-import { colors, font, radii, spacing, webInputReset } from '../theme';
+import { colors, font, layout, type, webInputReset } from '../theme';
 import type { Category, Language, QuestionPair } from '../types';
-import { VariableBlurContainer } from '../../modules/variable-blur';
 
 type PackEditorScreenProps = {
   category: Category;
@@ -29,6 +28,8 @@ type PackEditorScreenProps = {
 
 type EditorState = { pair: QuestionPair | null } | null;
 
+// A pack's page: its emoji and name head it as a large title you can edit,
+// its questions are rows, and each opens the question sheet.
 export function PackEditorScreen({
   category,
   pairs,
@@ -42,127 +43,86 @@ export function PackEditorScreen({
 }: PackEditorScreenProps) {
   const [editor, setEditor] = useState<EditorState>(null);
   const [dialog, setDialog] = useState<DialogConfig | null>(null);
-  const [headerHeight, setHeaderHeight] = useState(64);
+  const name = category.translations?.[language]?.name ?? category.name;
 
   const confirmDeleteQuestion = (pairId: string) => {
     setDialog({
       title: strings.deleteQuestionTitle,
       actions: [
         { label: strings.cancel, variant: 'ghost' },
-        {
-          label: strings.deleteAction,
-          variant: 'reveal',
-          onPress: () => onDeleteQuestion(pairId),
-        },
+        { label: strings.deleteAction, variant: 'reveal', onPress: () => onDeleteQuestion(pairId) },
       ],
     });
   };
 
   return (
     <View style={styles.shell}>
-      <VariableBlurContainer style={styles.shell} topHeight={headerHeight + 44}>
-      <ScrollView
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={[styles.content, { paddingTop: headerHeight + 48 }]}
+      <Page
+        keyboardAvoiding
         keyboardShouldPersistTaps="handled"
+        barTitle={name || strings.packNamePlaceholder}
+        left={<RoundButton icon="back" label={strings.back} onPress={onBack} />}
+        right={
+          <RoundButton
+            icon="share"
+            label={`Share ${name || strings.packNamePlaceholder}`}
+            onPress={() => onShare(category.id)}
+          />
+        }
+        header={
+          <View style={styles.head}>
+            <TextInput
+              accessibilityLabel="Pack emoji"
+              maxLength={4}
+              onChangeText={(emoji) => onUpdatePack(category.id, { emoji })}
+              style={styles.emoji}
+              value={category.emoji}
+            />
+            <TextInput
+              accessibilityLabel="Pack name"
+              maxLength={40}
+              onChangeText={(text) => onUpdatePack(category.id, { name: text })}
+              placeholder={strings.packNamePlaceholder}
+              placeholderTextColor={colors.t2}
+              style={[styles.name, font(type.title, 700)]}
+              value={category.name}
+            />
+            <Text style={[styles.count, font(type.m)]}>{strings.questionCount(pairs.length)}</Text>
+          </View>
+        }
       >
         <FadeInView delay={0}>
-          <ListGroup>
-            <ListRow
+          <Section>
+            <Row
+              title={strings.addQuestion}
               onPress={() => setEditor({ pair: null })}
-              accessibilityLabel={strings.addQuestion}
-            >
-              <Ionicons
-                name="add-circle-outline"
-                size={22}
-                color={colors.accent}
-                style={styles.editIcon}
-              />
-              <Text style={[styles.tintedText, font(16, 500)]}>
-                {strings.addQuestion}
-              </Text>
-            </ListRow>
+              cover={
+                <CoverTile>
+                  <Icon name="plus" />
+                </CoverTile>
+              }
+            />
             {pairs.map((pair) => {
               const localized = pair.translations?.[language]?.questions ?? pair.questions;
+              const meta = [
+                strings.questionTypeLabels[pair.answerType],
+                'EN',
+                pair.translations?.de ? 'DE' : '',
+              ]
+                .filter(Boolean)
+                .join(' · ');
               return (
-                <ListRow
-                  key={pair.id}
-                  onPress={() => setEditor({ pair })}
-                  accessory="chevron"
-                  minHeight={62}
-                >
-                  <PressableScale
-                    accessibilityRole="button"
-                    accessibilityLabel="Delete question"
-                    hitSlop={8}
-                    onPress={() => confirmDeleteQuestion(pair.id)}
-                    scaleTo={0.85}
-                    style={styles.editIcon}
-                  >
-                    <Ionicons name="remove-circle" size={22} color={colors.danger} />
-                  </PressableScale>
-                  <View style={styles.questionCopy}>
-                    <Text style={[styles.questionText, font(15, 400)]} numberOfLines={2}>
-                      {localized[0]}
-                    </Text>
-                    <View style={styles.metaRow}>
-                      <Text style={[styles.metaChip, font(11, 500)]}>
-                        {strings.questionTypeLabels[pair.answerType]}
-                      </Text>
-                      <Text style={[styles.metaChip, font(11, 500)]}>EN</Text>
-                      {pair.translations?.de ? (
-                        <Text style={[styles.metaChip, font(11, 500)]}>DE</Text>
-                      ) : null}
-                    </View>
-                  </View>
-                </ListRow>
+                <Row key={pair.id} onPress={() => setEditor({ pair })} chevron accessibilityLabel={localized[0]}>
+                  <Text style={[styles.question, font(type.l, 600)]} numberOfLines={2}>
+                    {localized[0]}
+                  </Text>
+                  <Text style={[styles.meta, font(type.s)]}>{meta}</Text>
+                </Row>
               );
             })}
-          </ListGroup>
+          </Section>
         </FadeInView>
-      </ScrollView>
-      </VariableBlurContainer>
-
-      <FloatingHeader onHeight={setHeaderHeight}>
-      <View style={styles.header}>
-        <PressableScale
-          accessibilityRole="button"
-          accessibilityLabel="Go back"
-          hitSlop={12}
-          onPress={onBack}
-          scaleTo={0.88}
-          style={styles.backButton}
-        >
-          <Ionicons name="chevron-back" size={26} color={colors.accent} />
-        </PressableScale>
-        <TextInput
-          accessibilityLabel="Pack emoji"
-          maxLength={4}
-          onChangeText={(emoji) => onUpdatePack(category.id, { emoji })}
-          style={[styles.emojiInput, { fontSize: 20 }]}
-          value={category.emoji}
-        />
-        <TextInput
-          accessibilityLabel="Pack name"
-          maxLength={40}
-          onChangeText={(name) => onUpdatePack(category.id, { name })}
-          placeholder={strings.packNamePlaceholder}
-          placeholderTextColor={colors.inkFaint}
-          style={[styles.nameInput, font(19, 600)]}
-          value={category.name}
-        />
-        <PressableScale
-          accessibilityRole="button"
-          accessibilityLabel={`Share ${category.name}`}
-          hitSlop={10}
-          onPress={() => onShare(category.id)}
-          scaleTo={0.85}
-          style={styles.shareButton}
-        >
-          <Ionicons name="share-outline" size={20} color={colors.accent} />
-        </PressableScale>
-      </View>
-      </FloatingHeader>
+      </Page>
 
       <QuestionEditorModal
         visible={Boolean(editor)}
@@ -171,6 +131,7 @@ export function PackEditorScreen({
         strings={strings}
         initialLanguage={language}
         onSave={onSaveQuestion}
+        onDelete={(pairId) => confirmDeleteQuestion(pairId)}
         onClose={() => setEditor(null)}
       />
       <AppDialog config={dialog} onClose={() => setDialog(null)} />
@@ -181,74 +142,38 @@ export function PackEditorScreen({
 const styles = StyleSheet.create({
   shell: {
     flex: 1,
+    backgroundColor: colors.bg,
   },
-  header: {
-    minHeight: 60,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-    paddingVertical: 6,
-    paddingHorizontal: spacing.md,
+  head: {
+    gap: 6,
+    paddingBottom: 24,
   },
-  backButton: {
-    width: 32,
-    height: 36,
-    alignItems: 'flex-start',
-    justifyContent: 'center',
-  },
-  shareButton: {
-    width: 36,
-    height: 36,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  emojiInput: {
-    width: 40,
-    height: 40,
-    borderRadius: radii.control,
-    backgroundColor: colors.surface,
+  emoji: {
+    width: 72,
+    height: 72,
+    borderRadius: layout.rCard,
+    backgroundColor: colors.lane,
+    color: colors.t1,
+    fontSize: 36,
     textAlign: 'center',
-    color: colors.ink,
+    padding: 0,
+    marginBottom: 10,
+    ...webInputReset,
+  },
+  name: {
+    color: colors.t1,
     padding: 0,
     ...webInputReset,
   },
-  nameInput: {
-    flex: 1,
-    color: colors.ink,
-    paddingHorizontal: 8,
-    paddingVertical: 8,
-    ...webInputReset,
+  count: {
+    color: colors.t2,
   },
-  content: {
-    paddingBottom: spacing.xxl,
-    paddingTop: spacing.xs,
-  },
-  editIcon: {
-    marginRight: 10,
-  },
-  tintedText: {
-    color: colors.accent,
-  },
-  questionCopy: {
-    flex: 1,
-    paddingRight: 8,
-  },
-  questionText: {
-    color: colors.ink,
+  question: {
+    color: colors.t1,
     lineHeight: 20,
   },
-  metaRow: {
-    flexDirection: 'row',
-    gap: 6,
-    marginTop: 5,
-  },
-  metaChip: {
-    color: colors.inkMuted,
-    backgroundColor: colors.surfaceRaised,
-    borderRadius: 999,
-    overflow: 'hidden',
-    paddingHorizontal: 7,
-    paddingVertical: 2,
-    letterSpacing: 0.5,
+  meta: {
+    color: colors.t2,
+    marginTop: 3,
   },
 });

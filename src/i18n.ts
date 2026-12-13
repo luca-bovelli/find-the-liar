@@ -79,6 +79,16 @@ export type UIStrings = {
   removeImportedMessage: string;
   removeAll: string;
   ok: string;
+  players: string;
+  gameSection: string;
+  appSection: string;
+  questionCount: (count: number) => string;
+  doneEditing: string;
+  moreActions: string;
+  back: string;
+  removePlayer: (name: string) => string;
+  repeatsAllowed: string;
+  builtInsRestored: string;
 };
 
 const en: UIStrings = {
@@ -173,6 +183,16 @@ const en: UIStrings = {
     'Every question set imported on this device is deleted. Built-in packs stay.',
   removeAll: 'Remove all',
   ok: 'OK',
+  players: 'Players',
+  gameSection: 'Game',
+  appSection: 'App',
+  questionCount: (count) => `${count} ${count === 1 ? 'question' : 'questions'}`,
+  doneEditing: 'Done',
+  moreActions: 'More',
+  back: 'Back',
+  removePlayer: (name) => `Remove ${name}`,
+  repeatsAllowed: 'Questions can repeat again',
+  builtInsRestored: 'Built-in packs restored',
 };
 
 const de: UIStrings = {
@@ -268,6 +288,16 @@ const de: UIStrings = {
     'Alle auf diesem Gerät importierten Fragensets werden gelöscht. Eingebaute Pakete bleiben.',
   removeAll: 'Alle entfernen',
   ok: 'OK',
+  players: 'Spieler',
+  gameSection: 'Spiel',
+  appSection: 'App',
+  questionCount: (count) => `${count} ${count === 1 ? 'Frage' : 'Fragen'}`,
+  doneEditing: 'Fertig',
+  moreActions: 'Mehr',
+  back: 'Zurück',
+  removePlayer: (name) => `${name} entfernen`,
+  repeatsAllowed: 'Fragen können sich wieder wiederholen',
+  builtInsRestored: 'Eingebaute Pakete wiederhergestellt',
 };
 
 export const uiStrings: Record<Language, UIStrings> = { en, de };

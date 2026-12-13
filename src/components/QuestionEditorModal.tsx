@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
-import { ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { languageNames, type UIStrings } from '../i18n';
-import { colors, font, radii, spacing, webInputReset } from '../theme';
+import { colors, font, layout, type, webInputReset } from '../theme';
 import type { AnswerType, Language, QuestionPair } from '../types';
 import { BottomSheet } from './BottomSheet';
-import { PrimaryButton } from './PrimaryButton';
+import { Button } from './Button';
+import { Icon } from './Icon';
 import { SegmentedControl } from './SegmentedControl';
 
 // A saved question; `id` is missing while the question is still new.
@@ -18,6 +19,8 @@ type QuestionEditorModalProps = {
   strings: UIStrings;
   initialLanguage: Language;
   onSave: (draft: QuestionDraft) => void;
+  // Offered for a saved question; the sheet closes and the caller confirms.
+  onDelete?: (pairId: string) => void;
   onClose: () => void;
 };
 
@@ -60,6 +63,7 @@ export function QuestionEditorModal({
   strings,
   initialLanguage,
   onSave,
+  onDelete,
   onClose,
 }: QuestionEditorModalProps) {
   const [tab, setTab] = useState<Language>(initialLanguage);
@@ -119,55 +123,38 @@ export function QuestionEditorModal({
   };
 
   const active = fields[tab];
+  const field = (label: string, key: keyof LanguageFields, multiline: boolean, placeholder?: string) => (
+    <View style={styles.fieldGroup}>
+      <Text style={[styles.fieldLabel, font(type.s, 500)]}>{label}</Text>
+      <TextInput
+        multiline={multiline}
+        onChangeText={(value) => setField(tab, key, value)}
+        placeholder={placeholder}
+        placeholderTextColor={colors.t2}
+        style={[styles.field, font(type.field)]}
+        value={active[key]}
+      />
+    </View>
+  );
 
   return (
     <BottomSheet visible={visible} onClose={onClose}>
-      <View style={styles.tabWrap}>
-        <SegmentedControl
-          options={languageTabs}
-          labels={languageNames}
-          selected={tab}
-          onSelect={setTab}
-          stretch
-        />
-      </View>
+      <SegmentedControl
+        options={languageTabs}
+        labels={languageNames}
+        selected={tab}
+        onSelect={setTab}
+        stretch
+      />
 
       <ScrollView
         style={styles.fieldScroll}
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
       >
-        <Text style={[styles.fieldLabel, font(12, 500)]}>
-          {strings.majorityQuestionLabel.toUpperCase()}
-        </Text>
-        <TextInput
-          multiline
-          onChangeText={(value) => setField(tab, 'majority', value)}
-          placeholderTextColor={colors.inkFaint}
-          style={[styles.field, font(15, 400)]}
-          value={active.majority}
-        />
-        <Text style={[styles.fieldLabel, font(12, 500)]}>
-          {strings.impostorQuestionLabel.toUpperCase()}
-        </Text>
-        <TextInput
-          multiline
-          onChangeText={(value) => setField(tab, 'impostor', value)}
-          placeholderTextColor={colors.inkFaint}
-          style={[styles.field, font(15, 400)]}
-          value={active.impostor}
-        />
-        <Text style={[styles.fieldLabel, font(12, 500)]}>
-          {strings.placeholderLabel.toUpperCase()}
-        </Text>
-        <TextInput
-          onChangeText={(value) => setField(tab, 'placeholder', value)}
-          placeholder={strings.answerPlaceholders[answerType]}
-          placeholderTextColor={colors.inkFaint}
-          style={[styles.field, font(15, 400)]}
-          value={active.placeholder}
-        />
-
+        {field(strings.majorityQuestionLabel, 'majority', true)}
+        {field(strings.impostorQuestionLabel, 'impostor', true)}
+        {field(strings.placeholderLabel, 'placeholder', false, strings.answerPlaceholders[answerType])}
         <View style={styles.typeWrap}>
           <SegmentedControl
             options={answerTypeOptions}
@@ -180,54 +167,70 @@ export function QuestionEditorModal({
       </ScrollView>
 
       <View style={styles.actions}>
-        <PrimaryButton
-          title={strings.save}
-          disabled={!canSave}
-          onPress={save}
-          style={styles.action}
-        />
-        <PrimaryButton
-          title={strings.cancel}
-          variant="ghost"
-          onPress={onClose}
-          style={styles.action}
-        />
+        {pair && onDelete ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={strings.deleteAction}
+            onPress={() => {
+              onClose();
+              onDelete(pair.id);
+            }}
+            style={({ pressed }) => [styles.delete, pressed && styles.deletePressed]}
+          >
+            <Icon name="trash" color={colors.danger} />
+          </Pressable>
+        ) : null}
+        <View style={styles.spacer} />
+        <Button title={strings.cancel} onPress={onClose} />
+        <Button title={strings.save} variant="main" disabled={!canSave} onPress={save} />
       </View>
     </BottomSheet>
   );
 }
 
 const styles = StyleSheet.create({
-  tabWrap: {
-    marginBottom: 4,
-  },
   fieldScroll: {
-    maxHeight: 380,
+    maxHeight: 400,
+    marginTop: 4,
+  },
+  fieldGroup: {
+    marginTop: 16,
+    gap: 6,
   },
   fieldLabel: {
-    color: colors.inkMuted,
-    letterSpacing: 0.6,
-    marginTop: spacing.md,
-    marginBottom: 6,
+    color: colors.t2,
     paddingHorizontal: 4,
   },
   field: {
-    borderRadius: radii.control,
-    backgroundColor: colors.surface,
-    color: colors.ink,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
+    borderRadius: layout.rRow,
+    backgroundColor: colors.field,
+    color: colors.t1,
+    paddingHorizontal: 14,
+    paddingVertical: 11,
     textAlignVertical: 'top',
     ...webInputReset,
   },
   typeWrap: {
-    marginTop: spacing.md,
+    marginTop: 20,
   },
   actions: {
-    marginTop: spacing.md,
-    gap: spacing.sm,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: layout.gap,
+    marginTop: 20,
   },
-  action: {
-    minHeight: 50,
+  spacer: {
+    flex: 1,
+  },
+  delete: {
+    width: layout.control,
+    height: layout.control,
+    borderRadius: layout.control / 2,
+    backgroundColor: colors.lane,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  deletePressed: {
+    backgroundColor: colors.fill,
   },
 });

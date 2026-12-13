@@ -3,17 +3,13 @@ import * as DocumentPicker from 'expo-document-picker';
 import { File } from 'expo-file-system';
 import * as Haptics from 'expo-haptics';
 import { StatusBar } from 'expo-status-bar';
-import {
-  Jost_400Regular,
-  Jost_500Medium,
-  Jost_600SemiBold,
-  Jost_700Bold,
-  useFonts,
-} from '@expo-google-fonts/jost';
+import { Jost_700Bold } from '@expo-google-fonts/jost/700Bold';
+import { useFonts } from 'expo-font';
 import {
   ActivityIndicator,
   AppState,
   BackHandler,
+  Platform,
   Share,
   StyleSheet,
   Text,
@@ -25,6 +21,7 @@ import {
 } from 'react-native-safe-area-context';
 import { AppDialog, type DialogConfig } from './src/components/AppDialog';
 import { Logo } from './src/components/Logo';
+import { PageStack } from './src/components/PageStack';
 import { type QuestionDraft } from './src/components/QuestionEditorModal';
 import {
   categories as builtInCategories,
@@ -60,7 +57,7 @@ import {
   makeDefaultPlayer,
   saveAppState,
 } from './src/storage';
-import { colors, font } from './src/theme';
+import { colors, font, type } from './src/theme';
 import type {
   Category,
   PersistedAppState,
@@ -72,6 +69,56 @@ import type {
 
 type AppScreen = 'home' | 'settings';
 
+// Keeps one browser history entry per step into the app (web only): a step
+// deeper pushes one, the browser's back calls `onBack`, and a step back
+// taken in the app (its back buttons) goes back in the history to match.
+function useBrowserBack(depth: number, onBack: () => void) {
+  const onBackRef = useRef(onBack);
+  onBackRef.current = onBack;
+  const depthRef = useRef(depth);
+  depthRef.current = depth;
+  // Entries pushed beyond the page's own, and pops we caused ourselves.
+  const entries = useRef(0);
+  const ownPops = useRef(0);
+
+  useEffect(() => {
+    if (Platform.OS !== 'web' || typeof window === 'undefined') return;
+    const onPop = () => {
+      if (ownPops.current > 0) {
+        ownPops.current -= 1;
+        return;
+      }
+      entries.current = Math.max(0, entries.current - 1);
+      onBackRef.current();
+      // The app may have stayed where it was (a dialog closed, or it asked
+      // before leaving a round): put the entry back so back still works.
+      setTimeout(() => {
+        while (entries.current < depthRef.current) {
+          entries.current += 1;
+          window.history.pushState({ findTheLiar: entries.current }, '');
+        }
+      }, 0);
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
+
+  useEffect(() => {
+    if (Platform.OS !== 'web' || typeof window === 'undefined') return;
+    if (depth > entries.current) {
+      while (entries.current < depth) {
+        entries.current += 1;
+        window.history.pushState({ findTheLiar: entries.current }, '');
+      }
+    } else if (depth < entries.current) {
+      const steps = entries.current - depth;
+      entries.current = depth;
+      ownPops.current += 1;
+      window.history.go(-steps);
+    }
+  }, [depth]);
+}
+
 function GameApp({ fontsLoaded }: { fontsLoaded: boolean }) {
   const [appData, setAppData] = useState<PersistedAppState | null>(null);
   const [screen, setScreen] = useState<AppScreen>('home');
@@ -80,6 +127,8 @@ function GameApp({ fontsLoaded }: { fontsLoaded: boolean }) {
   const [appIsActive, setAppIsActive] = useState(AppState.currentState === 'active');
   const [homeAvatars, setHomeAvatars] = useState<Record<string, number>>({});
   const settingsBackRef = useRef<(() => boolean) | null>(null);
+  // How deep settings is: 1 on its list, 2 inside a pack.
+  const [settingsDepth, setSettingsDepth] = useState(1);
 
   // Reshuffle the avatar cast every time the players screen is (re)opened;
   // the same assignment is then carried into the next round.
@@ -180,41 +229,54 @@ function GameApp({ fontsLoaded }: { fontsLoaded: boolean }) {
   const quitRoundRef = useRef(quitRound);
   quitRoundRef.current = quitRound;
 
-  // Android hardware back: never falls through to closing the app unless
-  // the home screen is already showing.
-  useEffect(() => {
-    const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
-      if (dialog) {
-        setDialog(null);
-        return true;
-      }
-      if (round) {
-        if (round.phase === 'impostorReveal') {
-          setRound(null);
-          setScreen('home');
-        } else {
-          quitRoundRef.current();
-        }
-        return true;
-      }
-      if (screen === 'settings') {
-        // Settings gets first refusal (closes pack view / edit mode).
-        if (settingsBackRef.current?.()) {
-          return true;
-        }
+  // One step back, from whichever back there is: Android's back button,
+  // or the browser's (Android's back gesture and iOS's swipe back in the
+  // installed web app). Never falls through to closing the app unless the
+  // home screen is already showing.
+  const handleBack = (): boolean => {
+    if (dialog) {
+      setDialog(null);
+      return true;
+    }
+    if (round) {
+      if (round.phase === 'impostorReveal') {
+        setRound(null);
         setScreen('home');
+      } else {
+        quitRoundRef.current();
+      }
+      return true;
+    }
+    if (screen === 'settings') {
+      // Settings gets first refusal (closes pack view / edit mode).
+      if (settingsBackRef.current?.()) {
         return true;
       }
-      return false;
-    });
+      setScreen('home');
+      return true;
+    }
+    return false;
+  };
+  const handleBackRef = useRef(handleBack);
+  handleBackRef.current = handleBack;
+
+  useEffect(() => {
+    const subscription = BackHandler.addEventListener('hardwareBackPress', () =>
+      handleBackRef.current(),
+    );
     return () => subscription.remove();
-  }, [dialog, round, screen]);
+  }, []);
+
+  // Every step into the app is an entry on the browser's history, so its
+  // back steps back the same way the app's back buttons do (as in Fallboard).
+  const navDepth = round ? 1 : screen === 'settings' ? settingsDepth : 0;
+  useBrowserBack(navDepth, () => handleBackRef.current());
 
   if (!appData || !fontsLoaded) {
     return (
       <View style={styles.loadingScreen}>
         <Logo width={168} />
-        <ActivityIndicator color={colors.inkMuted} size="small" />
+        <ActivityIndicator color={colors.t2} size="small" />
       </View>
     );
   }
@@ -541,6 +603,7 @@ function GameApp({ fontsLoaded }: { fontsLoaded: boolean }) {
           );
         }}
         backHandlerRef={settingsBackRef}
+        onDepthChange={setSettingsDepth}
         onClose={() => setScreen('home')}
       />
     );
@@ -642,12 +705,17 @@ function GameApp({ fontsLoaded }: { fontsLoaded: boolean }) {
 
   return (
     <View style={styles.appRoot}>
-      {content}
+      <PageStack
+        pageKey={round ? 'round' : screen}
+        depth={!round && screen === 'settings' ? 1 : 0}
+      >
+        {content}
+      </PageStack>
       <AppDialog config={dialog} onClose={() => setDialog(null)} />
       {!appIsActive && isPrivatePhase ? (
         <View style={styles.privacyCover}>
           <Logo width={168} />
-          <Text style={[styles.privacyTitle, font(15, 500)]}>{s.roundInProgress}</Text>
+          <Text style={[styles.privacyTitle, font(type.l, 500)]}>{s.roundInProgress}</Text>
         </View>
       ) : null}
     </View>
@@ -655,12 +723,9 @@ function GameApp({ fontsLoaded }: { fontsLoaded: boolean }) {
 }
 
 export default function App() {
-  const [fontsLoaded] = useFonts({
-    Jost_400Regular,
-    Jost_500Medium,
-    Jost_600SemiBold,
-    Jost_700Bold,
-  });
+  // The interface uses the system face (Fallboard's); Jost Bold stays for
+  // the "?" marks on the game's cards.
+  const [fontsLoaded] = useFonts({ Jost_700Bold });
 
   return (
     <SafeAreaProvider initialMetrics={initialWindowMetrics}>
@@ -692,5 +757,5 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: 20,
   },
-  privacyTitle: { color: colors.inkMuted },
+  privacyTitle: { color: colors.t2 },
 });

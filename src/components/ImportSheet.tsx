@@ -3,9 +3,9 @@ import { StyleSheet, Text, TextInput, View } from 'react-native';
 import * as Clipboard from 'expo-clipboard';
 import { questionSetPrompt } from '../content/llmPrompt';
 import type { UIStrings } from '../i18n';
-import { colors, font, radii, spacing, webInputReset } from '../theme';
+import { colors, font, layout, type, webInputReset } from '../theme';
 import { BottomSheet } from './BottomSheet';
-import { PrimaryButton } from './PrimaryButton';
+import { Button } from './Button';
 
 type ImportSheetProps = {
   visible: boolean;
@@ -50,8 +50,8 @@ export function ImportSheet({
 
   return (
     <BottomSheet visible={visible} onClose={onClose}>
-      <Text style={[styles.title, font(20, 600)]}>{strings.importDialogTitle}</Text>
-      <Text style={[styles.message, font(14, 400)]}>{strings.importDialogMessage}</Text>
+      <Text style={[styles.title, font(type.h, 650)]}>{strings.importDialogTitle}</Text>
+      <Text style={[styles.message, font(type.m)]}>{strings.importDialogMessage}</Text>
       <TextInput
         accessibilityLabel={strings.pasteJsonPlaceholder}
         autoCapitalize="none"
@@ -59,32 +59,26 @@ export function ImportSheet({
         multiline
         onChangeText={setText}
         placeholder={strings.pasteJsonPlaceholder}
-        placeholderTextColor={colors.inkFaint}
-        style={[styles.pasteField, font(13, 400)]}
+        placeholderTextColor={colors.t2}
+        style={[styles.pasteField, font(type.field)]}
         value={text}
       />
       <View style={styles.actions}>
-        <PrimaryButton
+        <Button
           title={strings.importAction}
+          variant="main"
+          icon="import"
           disabled={!text.trim()}
           loading={importing}
           onPress={() => void submitText()}
-          style={styles.action}
         />
-        <PrimaryButton
-          title={strings.chooseFile}
-          variant="secondary"
-          onPress={onChooseFile}
-          style={styles.action}
-        />
-        <PrimaryButton
+        <Button title={strings.chooseFile} onPress={onChooseFile} />
+        <Button
           title={promptCopied ? strings.copied : strings.copyPrompt}
-          variant="ghost"
           onPress={() => {
             void Clipboard.setStringAsync(questionSetPrompt);
             setPromptCopied(true);
           }}
-          style={styles.action}
         />
       </View>
     </BottomSheet>
@@ -93,30 +87,27 @@ export function ImportSheet({
 
 const styles = StyleSheet.create({
   title: {
-    color: colors.ink,
+    color: colors.t1,
   },
   message: {
-    color: colors.inkMuted,
+    color: colors.t2,
     lineHeight: 20,
-    marginTop: spacing.xs,
+    marginTop: 6,
   },
   pasteField: {
     minHeight: 110,
     maxHeight: 200,
-    marginTop: spacing.md,
-    borderRadius: radii.sm,
-    backgroundColor: colors.surface,
-    color: colors.ink,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
+    marginTop: 16,
+    borderRadius: layout.rRow,
+    backgroundColor: colors.field,
+    color: colors.t1,
+    paddingHorizontal: 14,
+    paddingVertical: 11,
     textAlignVertical: 'top',
     ...webInputReset,
   },
   actions: {
-    marginTop: spacing.md,
-    gap: spacing.sm,
-  },
-  action: {
-    minHeight: 50,
+    marginTop: 16,
+    gap: layout.gap,
   },
 });

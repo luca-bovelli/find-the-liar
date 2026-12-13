@@ -1,18 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
-import { Animated, Image, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { Animated, Image, StyleSheet, Text, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { avatarImages } from '../avatars';
 import { AnswerList } from '../components/AnswerList';
 import { Confetti } from '../components/Confetti';
-import { EdgeGlass } from '../components/EdgeGlass';
 import { FadeInView } from '../components/FadeInView';
 import { GradientCard } from '../components/GradientCard';
-import { PrimaryButton } from '../components/PrimaryButton';
+import { Button } from '../components/Button';
+import { Page } from '../components/Page';
 import type { UIStrings } from '../i18n';
-import { colors, font, gradients, radii, spacing } from '../theme';
+import { colors, font, gradients, layout, type } from '../theme';
 import type { Player, Round } from '../types';
-import { VariableBlurContainer } from '../../modules/variable-blur';
 
 type AvatarPlacement = {
   width: number;
@@ -71,7 +69,6 @@ export function ResultScreen({
     .filter((player): player is Player => Boolean(player));
   const plural = impostors.length !== 1;
   const [stage, setStage] = useState({ width: 0, height: 0 });
-  const [footerHeight, setFooterHeight] = useState(140);
   const liarNames = impostors.map((player) => player.name).join(' & ');
   // One line, always: shrink with length first (works on web too), let
   // native squeeze further via adjustsFontSizeToFit, then ellipsize.
@@ -92,168 +89,148 @@ export function ResultScreen({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  return (
-    <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right', 'bottom']}>
-      <View style={styles.shell}>
-        <VariableBlurContainer style={styles.shell} bottomHeight={footerHeight + 44}>
-        <ScrollView
-          showsVerticalScrollIndicator={false}
-          contentContainerStyle={[styles.content, { paddingBottom: footerHeight + 56 }]}
-        >
-          <Animated.View
-            style={{
-              opacity: entrance,
-              transform: [
-                {
-                  scale: entrance.interpolate({
-                    inputRange: [0, 1],
-                    outputRange: [0.5, 1],
-                  }),
-                },
-              ],
-            }}
-          >
-            <GradientCard
-              gradient={gradients.reveal}
-              pattern
-              outlined
-              tilt={-1.5}
-              style={styles.liarCard}
-            >
-              <View
-                style={styles.liarStage}
-                pointerEvents="none"
-                onLayout={(event) => setStage(event.nativeEvent.layout)}
-              >
-                {stage.width > 0
-                  ? impostors.map((player, index) => {
-                      const placement = buildLiarComposition(impostors.length)[index];
-                      // Everything in measured pixels — percentage widths +
-                      // aspectRatio silently fail here on web and render the
-                      // image at its natural height.
-                      const width = placement.width * stage.width;
-                      const height = width * 0.75;
-                      // Rotation (pivoting on the bottom edge) lifts a bottom
-                      // corner by half the width times sin(angle); sink at
-                      // least that far so the image's hard bottom edge stays
-                      // hidden below the card.
-                      const rotationLift =
-                        (width / 2) *
-                        Math.sin((Math.abs(placement.rotate) * Math.PI) / 180);
-                      const bottom = -(rotationLift + 10 + placement.depth * 0.05 * stage.height);
-                      return (
-                        <Image
-                          key={player.id}
-                          source={
-                            avatarImages[
-                              (round.avatarIndexByPlayerId[player.id] ?? 0) %
-                                avatarImages.length
-                            ]
-                          }
-                          style={{
-                            position: 'absolute',
-                            left: placement.left * stage.width,
-                            bottom,
-                            width,
-                            height,
-                            zIndex: placement.zIndex,
-                            transformOrigin: '50% 100%',
-                            transform: [{ rotate: `${placement.rotate}deg` }],
-                          }}
-                          resizeMode="contain"
-                          accessibilityIgnoresInvertColors
-                        />
-                      );
-                    })
-                  : null}
-              </View>
-              <LinearGradient
-                colors={['transparent', 'rgba(0, 0, 0, 0.82)']}
-                style={styles.liarFade}
-                pointerEvents="none"
-              />
-              <View style={styles.liarTextWrap}>
-                <Text style={[styles.liarBadge, font(12, 700)]}>
-                  {plural ? strings.theLiars : strings.theLiar}
-                </Text>
-                <Text
-                  style={[styles.liarNames, font(nameSize, 700)]}
-                  numberOfLines={1}
-                  adjustsFontSizeToFit
-                  minimumFontScale={0.7}
-                >
-                  {liarNames}
-                </Text>
-              </View>
-            </GradientCard>
-          </Animated.View>
-
-          <View style={styles.questionsGrid}>
-            <FadeInView delay={650}>
-              <View style={styles.questionCard}>
-                <Text style={[styles.questionLabel, font(11, 600)]}>{strings.everyone}</Text>
-                <Text style={[styles.question, font(17, 500)]}>{round.majorityQuestion}</Text>
-              </View>
-            </FadeInView>
-            <FadeInView delay={730}>
-              <View style={[styles.questionCard, styles.alternateCard]}>
-                <Text
-                  style={[styles.questionLabel, styles.alternateLabel, font(11, 600)]}
-                >
-                  {plural ? strings.theLiars : strings.theLiar}
-                </Text>
-                <Text style={[styles.question, font(17, 500)]}>{round.alternateQuestion}</Text>
-              </View>
-            </FadeInView>
-          </View>
-
-          <AnswerList
-            players={players}
-            round={round}
-            revealRoles
-            liarLabel={strings.liarBadge}
-            appearFrom={820}
-          />
-        </ScrollView>
-        </VariableBlurContainer>
-
+  const liarCard = (
+    <Animated.View
+      style={{
+        opacity: entrance,
+        transform: [
+          {
+            scale: entrance.interpolate({
+              inputRange: [0, 1],
+              outputRange: [0.5, 1],
+            }),
+          },
+        ],
+      }}
+    >
+      <GradientCard
+        gradient={gradients.reveal}
+        pattern
+        outlined
+        tilt={-1.5}
+        style={styles.liarCard}
+      >
         <View
-          style={styles.footer}
-          onLayout={(event) => setFooterHeight(event.nativeEvent.layout.height)}
+          style={styles.liarStage}
+          pointerEvents="none"
+          onLayout={(event) => setStage(event.nativeEvent.layout)}
         >
-          <EdgeGlass edge="bottom" extension={44} />
-          <View style={styles.footerInner}>
-            <PrimaryButton
+          {stage.width > 0
+            ? impostors.map((player, index) => {
+                const placement = buildLiarComposition(impostors.length)[index];
+                // Everything in measured pixels — percentage widths +
+                // aspectRatio silently fail here on web and render the
+                // image at its natural height.
+                const width = placement.width * stage.width;
+                const height = width * 0.75;
+                // Rotation (pivoting on the bottom edge) lifts a bottom
+                // corner by half the width times sin(angle); sink at
+                // least that far so the image's hard bottom edge stays
+                // hidden below the card.
+                const rotationLift =
+                  (width / 2) * Math.sin((Math.abs(placement.rotate) * Math.PI) / 180);
+                const bottom = -(rotationLift + 10 + placement.depth * 0.05 * stage.height);
+                return (
+                  <Image
+                    key={player.id}
+                    source={
+                      avatarImages[
+                        (round.avatarIndexByPlayerId[player.id] ?? 0) % avatarImages.length
+                      ]
+                    }
+                    style={{
+                      position: 'absolute',
+                      left: placement.left * stage.width,
+                      bottom,
+                      width,
+                      height,
+                      zIndex: placement.zIndex,
+                      transformOrigin: '50% 100%',
+                      transform: [{ rotate: `${placement.rotate}deg` }],
+                    }}
+                    resizeMode="contain"
+                    accessibilityIgnoresInvertColors
+                  />
+                );
+              })
+            : null}
+        </View>
+        <LinearGradient
+          colors={['transparent', 'rgba(0, 0, 0, 0.82)']}
+          style={styles.liarFade}
+          pointerEvents="none"
+        />
+        <View style={styles.liarTextWrap}>
+          <Text style={[styles.liarBadge, font(12, 700)]}>
+            {plural ? strings.theLiars : strings.theLiar}
+          </Text>
+          <Text
+            style={[styles.liarNames, font(nameSize, 700)]}
+            numberOfLines={1}
+            adjustsFontSizeToFit
+            minimumFontScale={0.7}
+          >
+            {liarNames}
+          </Text>
+        </View>
+      </GradientCard>
+    </Animated.View>
+  );
+
+  return (
+    <View style={styles.shell}>
+      <Page
+        header={<View style={styles.head}>{liarCard}</View>}
+        bottom={
+          <View style={styles.actions}>
+            <Button title={strings.exit} variant="glass" large onPress={onBackToPlayers} />
+            <Button
               title={strings.playAgain}
+              icon="play"
+              variant="main"
+              large
               onPress={onNextRound}
-              style={styles.primaryAction}
-            />
-            <PrimaryButton
-              title={strings.exit}
-              onPress={onBackToPlayers}
-              variant="ghost"
-              style={styles.secondaryAction}
             />
           </View>
+        }
+      >
+        <View style={styles.questions}>
+          <FadeInView delay={650}>
+            <View style={styles.questionCard}>
+              <Text style={[styles.questionLabel, font(type.xs, 700)]}>{strings.everyone}</Text>
+              <Text style={[styles.question, font(type.l, 500)]}>{round.majorityQuestion}</Text>
+            </View>
+          </FadeInView>
+          <FadeInView delay={730}>
+            <View style={[styles.questionCard, styles.alternateCard]}>
+              <Text style={[styles.questionLabel, styles.alternateLabel, font(type.xs, 700)]}>
+                {plural ? strings.theLiars : strings.theLiar}
+              </Text>
+              <Text style={[styles.question, font(type.l, 500)]}>{round.alternateQuestion}</Text>
+            </View>
+          </FadeInView>
         </View>
-      </View>
+
+        <AnswerList
+          players={players}
+          round={round}
+          revealRoles
+          liarLabel={strings.liarBadge}
+          appearFrom={820}
+        />
+      </Page>
       <Confetti delay={500} />
-    </SafeAreaView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  safeArea: {
+  shell: {
     flex: 1,
     backgroundColor: colors.bg,
   },
-  shell: {
-    flex: 1,
-  },
-  content: {
-    paddingTop: spacing.md,
-    paddingHorizontal: spacing.lg,
-    gap: spacing.md,
+  head: {
+    paddingBottom: 24,
   },
   liarCard: {
     minHeight: 300,
@@ -277,9 +254,9 @@ const styles = StyleSheet.create({
     position: 'absolute',
     left: 0,
     right: 0,
-    bottom: spacing.sm,
+    bottom: 10,
     alignItems: 'center',
-    paddingHorizontal: spacing.md,
+    paddingHorizontal: layout.edge,
   },
   liarBadge: {
     color: 'rgba(255, 255, 255, 0.85)',
@@ -290,46 +267,33 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     marginTop: 2,
   },
-  questionsGrid: {
-    gap: spacing.sm,
+  // Fallboard's facts: a small label above its value, on flat lane cards.
+  questions: {
+    gap: layout.gap,
+    marginBottom: 24,
   },
   questionCard: {
-    backgroundColor: colors.surface,
-    borderRadius: radii.md,
-    padding: spacing.md,
+    backgroundColor: colors.lane,
+    borderRadius: layout.rCard,
+    padding: layout.edge,
   },
   alternateCard: {
-    backgroundColor: '#2A1A21',
+    backgroundColor: '#2B0F15',
   },
   questionLabel: {
-    color: colors.inkMuted,
-    letterSpacing: 1.4,
+    color: colors.t2,
+    letterSpacing: 1.2,
   },
   alternateLabel: {
     color: colors.danger,
   },
   question: {
-    color: colors.ink,
-    lineHeight: 23,
-    marginTop: 5,
+    color: colors.t1,
+    lineHeight: 21,
+    marginTop: 6,
   },
-  footer: {
-    position: 'absolute',
-    bottom: 0,
-    left: 0,
-    right: 0,
-    zIndex: 20,
-  },
-  footerInner: {
-    paddingHorizontal: spacing.lg,
-    paddingTop: spacing.sm,
-    paddingBottom: spacing.md,
-    gap: spacing.xs,
-  },
-  primaryAction: {
-    minHeight: 60,
-  },
-  secondaryAction: {
-    minHeight: 48,
+  actions: {
+    flexDirection: 'row',
+    gap: layout.gap,
   },
 });

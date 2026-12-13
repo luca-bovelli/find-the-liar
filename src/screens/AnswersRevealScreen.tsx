@@ -1,15 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
-import { Animated, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { Animated, StyleSheet, Text } from 'react-native';
 import { AnswerList, type CheckResult, type HapticKind } from '../components/AnswerList';
-import { EdgeGlass } from '../components/EdgeGlass';
+import { Button } from '../components/Button';
 import { FadeInView } from '../components/FadeInView';
 import { GradientCard } from '../components/GradientCard';
-import { PrimaryButton } from '../components/PrimaryButton';
+import { Page } from '../components/Page';
 import type { UIStrings } from '../i18n';
-import { colors, font, gradientFor, spacing } from '../theme';
+import { colors, font, gradientFor, type } from '../theme';
 import type { Player, Round } from '../types';
-import { VariableBlurContainer } from '../../modules/variable-blur';
 
 type AnswersRevealScreenProps = {
   players: Player[];
@@ -32,7 +30,6 @@ export function AnswersRevealScreen({
 }: AnswersRevealScreenProps) {
   const questionGradient = gradientFor(round.questionPairId);
   const [checkedResults, setCheckedResults] = useState<Record<string, CheckResult>>({});
-  const [footerHeight, setFooterHeight] = useState(96);
   // Spotlight: while a row is held it drives this up and everything that
   // isn't the held row fades into the dark.
   const holdDim = useRef(new Animated.Value(0)).current;
@@ -66,107 +63,70 @@ export function AnswersRevealScreen({
   }, [checkedResults]);
 
   return (
-    <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right', 'bottom']}>
-      <View style={styles.shell}>
-        <VariableBlurContainer style={styles.shell} bottomHeight={footerHeight + 44}>
-        <ScrollView
-          showsVerticalScrollIndicator={false}
-          contentContainerStyle={[styles.content, { paddingBottom: footerHeight + 56 }]}
-        >
-          <FadeInView delay={0}>
-            <Animated.View style={dimmedStyle}>
-              <GradientCard
-                gradient={questionGradient}
-                pattern
-                outlined
-                style={styles.questionCard}
-              >
-                <Text style={[styles.question, font(23, 600)]}>{round.majorityQuestion}</Text>
-              </GradientCard>
-            </Animated.View>
-          </FadeInView>
-
-          <AnswerList
-            players={players}
-            round={round}
-            checkable
-            checkedResults={checkedResults}
-            onCheck={handleCheck}
-            holdDim={holdDim}
-            liarLabel={strings.liarBadge}
-            notLiarLabel={strings.notLiarBadge}
-            onHaptic={onHaptic}
-            appearFrom={120}
+    <Page
+      header={
+        <FadeInView delay={0}>
+          <Animated.View style={[styles.head, dimmedStyle]}>
+            <GradientCard gradient={questionGradient} pattern outlined style={styles.questionCard}>
+              <Text style={[styles.question, font(22, 650)]}>{round.majorityQuestion}</Text>
+            </GradientCard>
+          </Animated.View>
+        </FadeInView>
+      }
+      bottom={
+        <Animated.View style={dimmedStyle}>
+          <Button
+            title={round.impostorIds.length === 1 ? strings.revealOne : strings.revealMany}
+            variant="main"
+            large
+            onPress={onReveal}
+            style={styles.reveal}
           />
-
-          <FadeInView delay={360}>
-            <Animated.View style={dimmedStyle}>
-              <Text style={[styles.hint, font(13, 500)]}>{strings.holdToCheckHint}</Text>
-            </Animated.View>
-          </FadeInView>
-        </ScrollView>
-        </VariableBlurContainer>
-
-        <Animated.View
-          style={[styles.footer, dimmedStyle]}
-          onLayout={(event) => setFooterHeight(event.nativeEvent.layout.height)}
-        >
-          <EdgeGlass edge="bottom" extension={44} />
-          <View style={styles.footerInner}>
-            <PrimaryButton
-              title={round.impostorIds.length === 1 ? strings.revealOne : strings.revealMany}
-              onPress={onReveal}
-              variant="reveal"
-              style={styles.revealButton}
-            />
-          </View>
         </Animated.View>
-      </View>
-    </SafeAreaView>
+      }
+    >
+      <AnswerList
+        players={players}
+        round={round}
+        checkable
+        checkedResults={checkedResults}
+        onCheck={handleCheck}
+        holdDim={holdDim}
+        liarLabel={strings.liarBadge}
+        notLiarLabel={strings.notLiarBadge}
+        onHaptic={onHaptic}
+        appearFrom={120}
+      />
+
+      <FadeInView delay={360}>
+        <Animated.View style={dimmedStyle}>
+          <Text style={[styles.hint, font(type.s)]}>{strings.holdToCheckHint}</Text>
+        </Animated.View>
+      </FadeInView>
+    </Page>
   );
 }
 
 const styles = StyleSheet.create({
-  safeArea: {
-    flex: 1,
-    backgroundColor: colors.bg,
-  },
-  shell: {
-    flex: 1,
-  },
-  content: {
-    paddingTop: spacing.md,
-    paddingHorizontal: spacing.lg,
-    gap: spacing.md,
+  head: {
+    paddingBottom: 24,
   },
   questionCard: {
-    padding: spacing.lg,
+    padding: 24,
     minHeight: 130,
     justifyContent: 'center',
   },
   question: {
     color: colors.white,
-    lineHeight: 30,
+    lineHeight: 29,
     textAlign: 'center',
   },
   hint: {
-    color: colors.inkFaint,
+    color: colors.t2,
     textAlign: 'center',
-    marginTop: 2,
+    marginTop: 16,
   },
-  footer: {
-    position: 'absolute',
-    bottom: 0,
-    left: 0,
-    right: 0,
-    zIndex: 20,
-  },
-  footerInner: {
-    paddingHorizontal: spacing.lg,
-    paddingTop: spacing.sm,
-    paddingBottom: spacing.md,
-  },
-  revealButton: {
-    minHeight: 62,
+  reveal: {
+    minWidth: 220,
   },
 });
