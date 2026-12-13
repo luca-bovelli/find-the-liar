@@ -31,6 +31,29 @@ type PageProps = {
   keyboardShouldPersistTaps?: ScrollViewProps['keyboardShouldPersistTaps'];
 };
 
+// The fade at a page's edges: black at the edge easing to clear
+// (1 − smoothstep), sampled finely enough that it never bands.
+type Stops = {
+  colors: readonly [string, string, ...string[]];
+  locations: readonly [number, number, ...number[]];
+};
+function fadeStops(fromEdge: boolean): Stops {
+  const steps = 10;
+  const stops = Array.from({ length: steps + 1 }, (_, index) => {
+    const t = index / steps;
+    const alpha = 1 - t * t * (3 - 2 * t);
+    return { t, color: `rgba(0, 0, 0, ${alpha.toFixed(3)})` };
+  });
+  const colors = stops.map((stop) => stop.color);
+  return {
+    colors: (fromEdge ? colors : [...colors].reverse()) as unknown as Stops['colors'],
+    locations: stops.map((stop) => stop.t) as unknown as Stops['locations'],
+  };
+}
+// Top: from the edge down. Bottom: from clear down to the edge.
+const FADE_IN = fadeStops(true);
+const FADE_OUT = fadeStops(false);
+
 // The column's horizontal frame: edge to edge with 16 px margins until
 // 872 px, then 720 px, centred, so the corner buttons never sit over it.
 export function useColumn() {
@@ -102,24 +125,21 @@ export function Page({
         {children}
       </Animated.ScrollView>
 
-      {/* The content fades to black under the controls: solid behind them,
-          clear again where the content starts at rest. */}
+      {/* The content fades out towards the screen's edges: one eased
+          gradient from black at the edge to clear where the content starts
+          at rest, running on behind the controls, so what scrolls under
+          them still shows through, dimmer the nearer the edge. */}
       <LinearGradient
         pointerEvents="none"
-        colors={['#000000', '#000000', 'rgba(0, 0, 0, 0.9)', 'rgba(0, 0, 0, 0)']}
-        locations={hasBar ? [0, (insets.top + 58) / top, (insets.top + 68) / top, 1] : [0, 0.5, 0.75, 1]}
+        colors={FADE_IN.colors}
+        locations={FADE_IN.locations}
         style={[styles.fadeTop, { height: top }]}
       />
       {bottom ? (
         <LinearGradient
           pointerEvents="none"
-          colors={['rgba(0, 0, 0, 0)', 'rgba(0, 0, 0, 0.9)', '#000000', '#000000']}
-          locations={[
-            0,
-            layout.edge / (footTop + insets.bottom),
-            (layout.edge + bottomHeight * 0.34) / (footTop + insets.bottom),
-            1,
-          ]}
+          colors={FADE_OUT.colors}
+          locations={FADE_OUT.locations}
           style={[styles.fadeBottom, { height: footTop + insets.bottom }]}
         />
       ) : null}
