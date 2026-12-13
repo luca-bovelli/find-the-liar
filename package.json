@@ -37,7 +37,7 @@
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
-    "build:web": "expo export --platform web",
+    "build:web": "expo export --platform web && node --import tsx scripts/build-pwa.mts",
     "typecheck": "tsc --noEmit",
     "validate-content": "node --import tsx scripts/validate-content.ts",
     "test": "node --import tsx --test tests/*.test.ts",
