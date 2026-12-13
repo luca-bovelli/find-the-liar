@@ -1,5 +1,6 @@
 import categoriesJson from './categories.json';
 import afterDarkJson from './questions/after-dark.json';
+import brainrotJson from './questions/brainrot.json';
 import childhoodJson from './questions/childhood.json';
 import everydayJson from './questions/everyday.json';
 import hypotheticalJson from './questions/hypothetical.json';
@@ -23,6 +24,7 @@ export const questionPairs = [
   ...personalJson,
   ...relationshipsJson,
   ...afterDarkJson,
+  ...brainrotJson,
 ] as QuestionPair[];
 
 export function validateContent(

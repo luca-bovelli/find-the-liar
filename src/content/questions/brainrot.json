@@ -1,0 +1,990 @@
+[
+  {
+    "id": "brainrot_001",
+    "categoryId": "brainrot",
+    "questions": [
+      "Who in this group tries the hardest to aura farm in public?",
+      "Who in this group tries the hardest to look nonchalant in photos?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe versucht am härtesten, in der Öffentlichkeit Aura zu farmen?",
+          "Wer in dieser Gruppe versucht am härtesten, auf Fotos möglichst nonchalant auszusehen?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "brainrot_002",
+    "categoryId": "brainrot",
+    "questions": [
+      "Who in this group is most likely to fall down a looksmaxxing rabbit hole?",
+      "Who in this group checks themselves out in every reflective surface?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe würde am ehesten in ein Looksmaxxing-Rabbit-Hole fallen?",
+          "Wer in dieser Gruppe checkt sich in jeder spiegelnden Oberfläche ab?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "brainrot_003",
+    "categoryId": "brainrot",
+    "questions": [
+      "Who in this group has definitely tried mewing in the mirror?",
+      "Who in this group practices their best photo angle in the mirror?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe hat garantiert schon mal vorm Spiegel gemewt?",
+          "Wer in dieser Gruppe übt vorm Spiegel seinen besten Fotowinkel?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "brainrot_004",
+    "categoryId": "brainrot",
+    "questions": [
+      "Who in this group would lose their mind if they got framemogged in a photo?",
+      "Who in this group deletes a group photo if they don't look good in it?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe würde komplett durchdrehen, wenn er auf einem Foto geframemogged wird?",
+          "Wer in dieser Gruppe löscht ein Gruppenfoto, wenn er selbst darauf nicht gut aussieht?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "brainrot_005",
+    "categoryId": "brainrot",
+    "questions": [
+      "Who in this group is most likely to start jestermaxxing around their crush?",
+      "Who in this group tries way too hard to be the funny one in a new group?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe fängt bei seinem Crush am ehesten an zu jestermaxxen?",
+          "Wer in dieser Gruppe versucht in einer neuen Gruppe viel zu krass, der Lustige zu sein?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "brainrot_006",
+    "categoryId": "brainrot",
+    "questions": [
+      "Who in this group is most likely to get caught larping as a film critic?",
+      "Who in this group is the most performative about their music taste?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe würde am ehesten beim Larpen als Filmkritiker erwischt werden?",
+          "Wer in dieser Gruppe gibt mit seinem Musikgeschmack am meisten an?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "brainrot_007",
+    "categoryId": "brainrot",
+    "questions": [
+      "Who in this group gets genuinely jumpscared by the word j*b?",
+      "Who in this group would survive the shortest at a strict 9-to-5?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe kriegt beim Wort A*beit einen echten Jumpscare?",
+          "Wer in dieser Gruppe würde in einem strengen 9-to-5 am kürzesten durchhalten?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "brainrot_008",
+    "categoryId": "brainrot",
+    "questions": [
+      "Who in this group can lock in the fastest right before a deadline?",
+      "Who in this group pulls off the biggest clutch comeback at the last second?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe schafft es kurz vor einer Deadline am schnellsten, komplett locked in zu sein?",
+          "Wer in dieser Gruppe zieht in letzter Sekunde noch das krasseste Comeback durch?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "brainrot_009",
+    "categoryId": "brainrot",
+    "questions": [
+      "Who in this group falls for obvious ragebait the fastest?",
+      "Who in this group is most likely to crash out over a minor inconvenience?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe fällt am schnellsten auf offensichtlichen Ragebait rein?",
+          "Wer in dieser Gruppe hat am ehesten wegen einer Kleinigkeit einen kompletten Crash-out?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "brainrot_010",
+    "categoryId": "brainrot",
+    "questions": [
+      "Who in this group ragebaits the group chat just because they're bored?",
+      "Who in this group drops the hottest takes just to start an argument?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe ragebaitet den Gruppenchat einfach nur aus Langeweile?",
+          "Wer in dieser Gruppe haut nur für eine Diskussion die wildesten Hot Takes raus?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "brainrot_011",
+    "categoryId": "brainrot",
+    "questions": [
+      "Who in this group watches the most mindless slop on their feed?",
+      "Who in this group has the most cooked algorithm right now?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe schaut sich im Feed am meisten hirnlosen Slop an?",
+          "Wer in dieser Gruppe hat gerade den Algorithmus mit dem schlimmsten Brain Rot?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "brainrot_012",
+    "categoryId": "brainrot",
+    "questions": [
+      "Who in this group is most likely to get caught gooning instead of studying?",
+      "Who in this group spends the most suspicious amount of time 'taking a nap' in their room?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe wird am ehesten beim Gooning statt beim Lernen erwischt?",
+          "Wer in dieser Gruppe macht verdächtig oft angeblich nur 'kurz ein Nickerchen' im Zimmer?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "brainrot_013",
+    "categoryId": "brainrot",
+    "questions": [
+      "Who in this group did everyone think would get married before GTA 6?",
+      "Who in this group is most likely to settle down and buy a house first?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Bei wem in dieser Gruppe dachten alle, er heiratet noch vor GTA 6?",
+          "Wer in dieser Gruppe wird am ehesten als Erstes sesshaft und kauft ein Haus?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "brainrot_014",
+    "categoryId": "brainrot",
+    "questions": [
+      "Who in this group is always glazing their favorite artist like they're on payroll?",
+      "Who in this group has the most parasocial obsession with a celebrity?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe glazt seinen Lieblingskünstler, als würde er dafür bezahlt werden?",
+          "Wer in dieser Gruppe hat die parasozialste Obsession mit einem Promi?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "brainrot_015",
+    "categoryId": "brainrot",
+    "questions": [
+      "Who in this group can keep yapping for 30 minutes without anyone asking?",
+      "Who in this group sends the longest voice notes in the group chat?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe kann 30 Minuten am Stück yappen, ohne dass jemand gefragt hat?",
+          "Wer in dieser Gruppe schickt die längsten Sprachnachrichten im Gruppenchat?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "brainrot_016",
+    "categoryId": "brainrot",
+    "questions": [
+      "Who in this group is the most delulu about their big life plans?",
+      "Who in this group has the strongest main character syndrome?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe ist bei seinen großen Lebensplänen am meisten delulu?",
+          "Wer in dieser Gruppe hat das stärkste Main-Character-Syndrom?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "brainrot_017",
+    "categoryId": "brainrot",
+    "questions": [
+      "Who in this group is the most chronically online?",
+      "Who in this group needs to touch grass the most right now?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe ist am meisten chronisch online?",
+          "Wer in dieser Gruppe muss gerade am dringendsten mal wieder Gras anfassen?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "brainrot_018",
+    "categoryId": "brainrot",
+    "questions": [
+      "Who in this group is most likely to disappear on a random 2am side quest?",
+      "Who in this group has the wildest unprompted lore?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe verschwindet am ehesten um 2 Uhr nachts auf einer random Side Quest?",
+          "Wer in dieser Gruppe hat die wildeste ungefragte Lore?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "brainrot_019",
+    "categoryId": "brainrot",
+    "questions": [
+      "How many hours a day do you spend doomscrolling?",
+      "How many hours a day does your screen time say you're on your most-used app?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie viele Stunden am Tag verbringst du mit Doomscrolling?",
+          "Wie viele Stunden am Tag verbringst du laut Bildschirmzeit auf deiner meistgenutzten App?"
+        ],
+        "placeholder": "Zahl eingeben"
+      }
+    }
+  },
+  {
+    "id": "brainrot_020",
+    "categoryId": "brainrot",
+    "questions": [
+      "How many times this week did you lose aura in public?",
+      "How many times this week did you catch yourself aura farming for no reason?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie oft hast du diese Woche in der Öffentlichkeit Aura verloren?",
+          "Wie oft hast du dich diese Woche dabei erwischt, einfach so Aura zu farmen?"
+        ],
+        "placeholder": "Zahl eingeben"
+      }
+    }
+  },
+  {
+    "id": "brainrot_021",
+    "categoryId": "brainrot",
+    "questions": [
+      "How many minutes into applying for a j*b do you lose focus and start scrolling?",
+      "How many minutes can you stay locked in studying before checking your phone?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "translations": {
+      "de": {
+        "questions": [
+          "Nach wie vielen Minuten auf der Suche nach A*beit verlierst du den Fokus und fängst an zu scrollen?",
+          "Wie viele Minuten bleibst du beim Lernen locked in, bevor du wieder aufs Handy schaust?"
+        ],
+        "placeholder": "Zahl eingeben"
+      }
+    }
+  },
+  {
+    "id": "brainrot_022",
+    "categoryId": "brainrot",
+    "questions": [
+      "How many products are in your daily skincare or looksmaxxing routine?",
+      "How many times a day do you check yourself in a mirror?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie viele Produkte gehören zu deiner täglichen Skincare- oder Looksmaxxing-Routine?",
+          "Wie oft am Tag schaust du in den Spiegel?"
+        ],
+        "placeholder": "Zahl eingeben"
+      }
+    }
+  },
+  {
+    "id": "brainrot_023",
+    "categoryId": "brainrot",
+    "questions": [
+      "How many minutes could you keep a straight face while mewing before laughing?",
+      "How many minutes could you sit in total silence with this group before someone cracks?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie viele Minuten könntest du ernst bleiben und mewen, bevor du lachen musst?",
+          "Wie viele Minuten könnte diese Gruppe komplett still dasitzen, bevor jemand loslacht?"
+        ],
+        "placeholder": "Zahl eingeben"
+      }
+    }
+  },
+  {
+    "id": "brainrot_024",
+    "categoryId": "brainrot",
+    "questions": [
+      "How many days before a big deadline do you actually lock in?",
+      "How many days before a trip do you actually start packing?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie viele Tage vor einer wichtigen Deadline wirst du endlich richtig locked in?",
+          "Wie viele Tage vor einer Reise fängst du wirklich an zu packen?"
+        ],
+        "placeholder": "Zahl eingeben"
+      }
+    }
+  },
+  {
+    "id": "brainrot_025",
+    "categoryId": "brainrot",
+    "questions": [
+      "How many times a week do you fall for obvious ragebait online?",
+      "How many times a week do you type out an angry comment and then delete it?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie oft pro Woche fällst du online auf offensichtlichen Ragebait rein?",
+          "Wie oft pro Woche tippst du einen wütenden Kommentar und löschst ihn dann doch wieder?"
+        ],
+        "placeholder": "Zahl eingeben"
+      }
+    }
+  },
+  {
+    "id": "brainrot_026",
+    "categoryId": "brainrot",
+    "questions": [
+      "How many AI slop videos do you scroll past in a single day?",
+      "How many memes or reels do you send to friends in a single day?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "translations": {
+      "de": {
+        "questions": [
+          "An wie vielen AI-Slop-Videos scrollst du an einem einzigen Tag vorbei?",
+          "Wie viele Memes oder Reels schickst du Freunden an einem einzigen Tag?"
+        ],
+        "placeholder": "Zahl eingeben"
+      }
+    }
+  },
+  {
+    "id": "brainrot_027",
+    "categoryId": "brainrot",
+    "questions": [
+      "What's the longest you've spent bed rotting in hours on a weekend?",
+      "What's the longest you've binged one show in hours in a single sitting?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie viele Stunden am Stück hast du am Wochenende schon maximal mit Bed Rotting verbracht?",
+          "Wie viele Stunden am Stück hast du schon maximal eine Serie durchgesuchtet?"
+        ],
+        "placeholder": "Zahl eingeben"
+      }
+    }
+  },
+  {
+    "id": "brainrot_028",
+    "categoryId": "brainrot",
+    "questions": [
+      "At what phone battery percentage do you start feeling genuinely cooked?",
+      "At what phone battery percentage do you finally plug in your charger?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "translations": {
+      "de": {
+        "questions": [
+          "Ab wie viel Prozent Handyakku fühlst du dich wirklich cooked?",
+          "Ab wie viel Prozent Handyakku steckst du endlich das Ladekabel ein?"
+        ],
+        "placeholder": "Zahl eingeben"
+      }
+    }
+  },
+  {
+    "id": "brainrot_029",
+    "categoryId": "brainrot",
+    "questions": [
+      "How many times have you quietly crashed out over bad Wi-Fi this month?",
+      "How many times have you rage-quit a game or app this month?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie oft hattest du diesen Monat wegen schlechtem WLAN einen stillen Crash-out?",
+          "Wie oft hast du diesen Monat eine App oder ein Game aus Wut geschlossen?"
+        ],
+        "placeholder": "Zahl eingeben"
+      }
+    }
+  },
+  {
+    "id": "brainrot_030",
+    "categoryId": "brainrot",
+    "questions": [
+      "How many minutes of someone yapping about their dream can you handle politely?",
+      "How many minutes is the longest voice note you'll actually listen to at 1x speed?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie viele Minuten kannst du höflich zuhören, wenn jemand über seinen Traum yappt?",
+          "Wie viele Minuten darf eine Sprachnachricht maximal sein, damit du sie noch auf normaler Geschwindigkeit hörst?"
+        ],
+        "placeholder": "Zahl eingeben"
+      }
+    }
+  },
+  {
+    "id": "brainrot_031",
+    "categoryId": "brainrot",
+    "questions": [
+      "What's the most days in a row you've gone without touching grass?",
+      "What's the most days in a row you've stayed up past 3am?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie viele Tage am Stück warst du schon maximal drin, ohne einmal Gras anzufassen?",
+          "Wie viele Tage am Stück warst du schon maximal bis nach 3 Uhr wach?"
+        ],
+        "placeholder": "Zahl eingeben"
+      }
+    }
+  },
+  {
+    "id": "brainrot_032",
+    "categoryId": "brainrot",
+    "questions": [
+      "How many times have you replayed a song in one day when glazing a new album?",
+      "How many times have you rewatched your all-time favorite movie or comfort video?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie oft hast du an einem Tag schon denselben Song gehört, wenn du ein neues Album richtig glazt?",
+          "Wie oft hast du deinen absoluten Lieblingsfilm oder dein liebstes Comfort-Video schon geschaut?"
+        ],
+        "placeholder": "Zahl eingeben"
+      }
+    }
+  },
+  {
+    "id": "brainrot_033",
+    "categoryId": "brainrot",
+    "questions": [
+      "How many meme or brain rot accounts do you follow that you'd never show your parents?",
+      "How many muted group chats are sitting in your phone right now?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie vielen Meme- oder Brain-Rot-Accounts folgst du, die du niemals deinen Eltern zeigen würdest?",
+          "Wie viele stummgeschaltete Gruppenchats liegen gerade auf deinem Handy?"
+        ],
+        "placeholder": "Zahl eingeben"
+      }
+    }
+  },
+  {
+    "id": "brainrot_034",
+    "categoryId": "brainrot",
+    "questions": [
+      "From 1 to 10, how successful are you when you try to aura farm?",
+      "From 1 to 10, how confident are you when you walk into a party alone?"
+    ],
+    "answerType": "rating",
+    "placeholder": "Rate from 1 to 10",
+    "translations": {
+      "de": {
+        "questions": [
+          "Von 1 bis 10: Wie erfolgreich bist du, wenn du versuchst, Aura zu farmen?",
+          "Von 1 bis 10: Wie selbstbewusst bist du, wenn du alleine auf eine Party kommst?"
+        ],
+        "placeholder": "Bewerte von 1 bis 10"
+      }
+    }
+  },
+  {
+    "id": "brainrot_035",
+    "categoryId": "brainrot",
+    "questions": [
+      "From 1 to 10, how committed are you to your daily looksmaxxing or grooming routine?",
+      "From 1 to 10, how much effort do you put into your outfit on a normal weekday?"
+    ],
+    "answerType": "rating",
+    "placeholder": "Rate from 1 to 10",
+    "translations": {
+      "de": {
+        "questions": [
+          "Von 1 bis 10: Wie ernst nimmst du deine tägliche Looksmaxxing- oder Pflege-Routine?",
+          "Von 1 bis 10: Wie viel Mühe gibst du dir an einem normalen Wochentag mit deinem Outfit?"
+        ],
+        "placeholder": "Bewerte von 1 bis 10"
+      }
+    }
+  },
+  {
+    "id": "brainrot_036",
+    "categoryId": "brainrot",
+    "questions": [
+      "From 1 to 10, how hard do you lean into jestermaxxing to break awkward silences?",
+      "From 1 to 10, how funny do you genuinely think you are in a group?"
+    ],
+    "answerType": "rating",
+    "placeholder": "Rate from 1 to 10",
+    "translations": {
+      "de": {
+        "questions": [
+          "Von 1 bis 10: Wie sehr gehst du ins Jestermaxxing, um unangenehme Stille zu brechen?",
+          "Von 1 bis 10: Wie lustig findest du dich selbst in einer Gruppe wirklich?"
+        ],
+        "placeholder": "Bewerte von 1 bis 10"
+      }
+    }
+  },
+  {
+    "id": "brainrot_037",
+    "categoryId": "brainrot",
+    "questions": [
+      "From 1 to 10, how locked in are you right now on your actual life goals?",
+      "From 1 to 10, how organized is your weekly schedule right now?"
+    ],
+    "answerType": "rating",
+    "placeholder": "Rate from 1 to 10",
+    "translations": {
+      "de": {
+        "questions": [
+          "Von 1 bis 10: Wie locked in bist du gerade bei deinen echten Lebenszielen?",
+          "Von 1 bis 10: Wie gut organisiert ist dein Wochenplan gerade?"
+        ],
+        "placeholder": "Bewerte von 1 bis 10"
+      }
+    }
+  },
+  {
+    "id": "brainrot_038",
+    "categoryId": "brainrot",
+    "questions": [
+      "From 1 to 10, how cooked is your sleep schedule right now?",
+      "From 1 to 10, how cooked is your attention span right now?"
+    ],
+    "answerType": "rating",
+    "placeholder": "Rate from 1 to 10",
+    "translations": {
+      "de": {
+        "questions": [
+          "Von 1 bis 10: Wie cooked ist dein Schlafrhythmus gerade?",
+          "Von 1 bis 10: Wie cooked ist deine Aufmerksamkeitsspanne gerade?"
+        ],
+        "placeholder": "Bewerte von 1 bis 10"
+      }
+    }
+  },
+  {
+    "id": "brainrot_039",
+    "categoryId": "brainrot",
+    "questions": [
+      "From 1 to 10, how chronically online is your sense of humor?",
+      "From 1 to 10, how hard would it be to explain your favorite memes to your grandparents?"
+    ],
+    "answerType": "rating",
+    "placeholder": "Rate from 1 to 10",
+    "translations": {
+      "de": {
+        "questions": [
+          "Von 1 bis 10: Wie chronisch online ist dein Humor?",
+          "Von 1 bis 10: Wie schwer wäre es, deinen Großeltern deine Lieblingsmemes zu erklären?"
+        ],
+        "placeholder": "Bewerte von 1 bis 10"
+      }
+    }
+  },
+  {
+    "id": "brainrot_040",
+    "categoryId": "brainrot",
+    "questions": [
+      "From 1 to 10, how delulu are you when it comes to your crushes?",
+      "From 1 to 10, how much do you overthink a dry text reply?"
+    ],
+    "answerType": "rating",
+    "placeholder": "Rate from 1 to 10",
+    "translations": {
+      "de": {
+        "questions": [
+          "Von 1 bis 10: Wie delulu bist du, wenn es um deine Crushes geht?",
+          "Von 1 bis 10: Wie sehr overthinkst du eine trockene Antwort im Chat?"
+        ],
+        "placeholder": "Bewerte von 1 bis 10"
+      }
+    }
+  },
+  {
+    "id": "brainrot_041",
+    "categoryId": "brainrot",
+    "questions": [
+      "From 1 to 10, how often do you catch yourself giving pure NPC dialogue in small talk?",
+      "From 1 to 10, how awkward do you get when bumping into someone you barely know?"
+    ],
+    "answerType": "rating",
+    "placeholder": "Rate from 1 to 10",
+    "translations": {
+      "de": {
+        "questions": [
+          "Von 1 bis 10: Wie oft erwischst du dich bei reinem NPC-Dialog im Smalltalk?",
+          "Von 1 bis 10: Wie unangenehm wird es für dich, wenn du jemanden triffst, den du kaum kennst?"
+        ],
+        "placeholder": "Bewerte von 1 bis 10"
+      }
+    }
+  },
+  {
+    "id": "brainrot_042",
+    "categoryId": "brainrot",
+    "questions": [
+      "Which celebrity would you hate to get framemogged by in a selfie?",
+      "Which celebrity would you want on your team in a bar fight?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a celebrity",
+    "translations": {
+      "de": {
+        "questions": [
+          "Von welchem Promi würdest du auf einem Selfie ungern geframemogged werden?",
+          "Welchen Promi hättest du bei einer Kneipenschlägerei gern in deinem Team?"
+        ],
+        "placeholder": "Promi eingeben"
+      }
+    }
+  },
+  {
+    "id": "brainrot_043",
+    "categoryId": "brainrot",
+    "questions": [
+      "What type of person have you definitely caught yourself larping as?",
+      "What type of person do you secretly wish you were cool enough to be?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a type of person",
+    "translations": {
+      "de": {
+        "questions": [
+          "Als welche Art Mensch hast du definitiv schon mal gelarpt?",
+          "Welche Art Mensch wärst du heimlich gern?"
+        ],
+        "placeholder": "Typ Mensch eingeben"
+      }
+    }
+  },
+  {
+    "id": "brainrot_044",
+    "categoryId": "brainrot",
+    "questions": [
+      "What's a j*b you could never survive a single week doing?",
+      "What's a j*b that sounds way easier than it actually is?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a j*b",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welche A*beit würdest du keine einzige Woche durchhalten?",
+          "Welche A*beit klingt viel leichter, als sie wirklich ist?"
+        ],
+        "placeholder": "A*beit eingeben"
+      }
+    }
+  },
+  {
+    "id": "brainrot_045",
+    "categoryId": "brainrot",
+    "questions": [
+      "Which app feeds you the most shameless AI slop?",
+      "Which app has the most unhinged comment sections?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter an app",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welche App spült dir am meisten schamlosen AI-Slop in den Feed?",
+          "Welche App hat die gestörtesten Kommentarspalten?"
+        ],
+        "placeholder": "App eingeben"
+      }
+    }
+  },
+  {
+    "id": "brainrot_046",
+    "categoryId": "brainrot",
+    "questions": [
+      "What topic is guaranteed ragebait in almost any group chat?",
+      "What topic do you instantly mute or scroll past online?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a topic",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welches Thema ist in fast jedem Gruppenchat garantierter Ragebait?",
+          "Welches Thema schaltest du online sofort stumm oder scrollst weiter?"
+        ],
+        "placeholder": "Thema eingeben"
+      }
+    }
+  },
+  {
+    "id": "brainrot_047",
+    "categoryId": "brainrot",
+    "questions": [
+      "What's the wildest thing that actually happened before GTA 6?",
+      "What's something crazy from the last few years that still feels fake?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter an event",
+    "translations": {
+      "de": {
+        "questions": [
+          "Was ist das Wildeste, das tatsächlich noch vor GTA 6 passiert ist?",
+          "Was Verrücktes aus den letzten Jahren fühlt sich immer noch nicht echt an?"
+        ],
+        "placeholder": "Ereignis eingeben"
+      }
+    }
+  },
+  {
+    "id": "brainrot_048",
+    "categoryId": "brainrot",
+    "questions": [
+      "What's the best place to casually aura farm?",
+      "What's the best place to pretend you're in a music video?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a place",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wo kann man am besten ganz beiläufig Aura farmen?",
+          "Wo kann man am besten so tun, als wäre man in einem Musikvideo?"
+        ],
+        "placeholder": "Ort eingeben"
+      }
+    }
+  },
+  {
+    "id": "brainrot_049",
+    "categoryId": "brainrot",
+    "questions": [
+      "What drink do you grab when it's time to lock in?",
+      "What drink gets you through an all-nighter?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a drink",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welches Getränk holst du dir, wenn es Zeit für Lock-in ist?",
+          "Welches Getränk rettet dich durch eine durchgemachte Nacht?"
+        ],
+        "placeholder": "Getränk eingeben"
+      }
+    }
+  },
+  {
+    "id": "brainrot_050",
+    "categoryId": "brainrot",
+    "questions": [
+      "Which artist or celebrity will you defend and glaze no matter what?",
+      "Which artist or celebrity would you drop everything to see live?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a celebrity or artist",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welchen Künstler oder Promi wirst du für immer verteidigen und glazen?",
+          "Für welchen Künstler oder Promi würdest du sofort alles stehen lassen, um ihn live zu sehen?"
+        ],
+        "placeholder": "Promi oder Künstler eingeben"
+      }
+    }
+  },
+  {
+    "id": "brainrot_051",
+    "categoryId": "brainrot",
+    "questions": [
+      "What's the best place for a random midnight side quest with friends?",
+      "What's the best place to end up after a party at 2am?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a place",
+    "translations": {
+      "de": {
+        "questions": [
+          "Was ist der beste Ort für eine spontane Mitternachts-Side-Quest mit Freunden?",
+          "Wo landet man um 2 Uhr nachts nach einer Party am besten?"
+        ],
+        "placeholder": "Ort eingeben"
+      }
+    }
+  },
+  {
+    "id": "brainrot_052",
+    "categoryId": "brainrot",
+    "questions": [
+      "What brain rot word have you started saying out loud unironically?",
+      "What slang word do you use way too often in texts?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a word or phrase",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welches Brain-Rot-Wort sagst du inzwischen unironisch laut?",
+          "Welches Slang-Wort benutzt du in Chats viel zu oft?"
+        ],
+        "placeholder": "Wort oder Ausdruck eingeben"
+      }
+    }
+  }
+]

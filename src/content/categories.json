@@ -82,5 +82,19 @@
         "description": "Gewagtere Fragen für späte Stunden"
       }
     }
+  },
+  {
+    "id": "brainrot",
+    "name": "Brain Rot",
+    "description": "Internet slang for the chronically online",
+    "emoji": "🧠",
+    "defaultEnabled": false,
+    "ageRating": 16,
+    "translations": {
+      "de": {
+        "name": "Brain Rot",
+        "description": "Internet-Slang für alle, die zu viel online sind"
+      }
+    }
   }
 ]
