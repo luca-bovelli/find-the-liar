@@ -1,90 +1,1218 @@
 [
   {
-    "id": "everyday_001",
+    "id": "starters_001",
     "categoryId": "everyday",
     "questions": [
-      "How many hours do you usually sleep per night?",
-      "How many hours of screen time do you get on a normal day?"
+      "How many unread notifications are on your phone right now?",
+      "How many browser tabs do you have open right now?"
     ],
     "answerType": "number",
     "placeholder": "Enter a number",
-    "tags": ["routine", "number"]
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie viele ungelesene Benachrichtigungen hast du gerade auf deinem Handy?",
+          "Wie viele Tabs hast du gerade in deinem Browser offen?"
+        ],
+        "placeholder": "Zahl eingeben"
+      }
+    }
   },
   {
-    "id": "everyday_002",
+    "id": "starters_002",
     "categoryId": "everyday",
     "questions": [
-      "Which app do you open first in the morning?",
-      "Which app wastes most of your time?"
+      "How many times a day do you check the fridge?",
+      "How many times do you check your phone before 9am?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie oft am Tag schaust du in den Kühlschrank?",
+          "Wie oft schaust du vor 9 Uhr morgens schon auf dein Handy?"
+        ],
+        "placeholder": "Zahl eingeben"
+      }
+    }
+  },
+  {
+    "id": "starters_003",
+    "categoryId": "everyday",
+    "questions": [
+      "How many alarms do you set to wake up?",
+      "How many times do you hit snooze before getting up?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie viele Wecker stellst du dir zum Aufstehen?",
+          "Wie oft drückst du auf Schlummern, bevor du aufstehst?"
+        ],
+        "placeholder": "Zahl eingeben"
+      }
+    }
+  },
+  {
+    "id": "starters_004",
+    "categoryId": "everyday",
+    "questions": [
+      "How many cups of coffee do you drink in a week?",
+      "How many energy drinks do you drink in a week?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie viele Tassen Kaffee trinkst du in einer Woche?",
+          "Wie viele Energydrinks trinkst du in einer Woche?"
+        ],
+        "placeholder": "Zahl eingeben"
+      }
+    }
+  },
+  {
+    "id": "starters_005",
+    "categoryId": "everyday",
+    "questions": [
+      "How many apps are on your phone's home screen?",
+      "How many apps did you actually use yesterday?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie viele Apps hast du auf deinem Homescreen?",
+          "Wie viele Apps hast du gestern wirklich benutzt?"
+        ],
+        "placeholder": "Zahl eingeben"
+      }
+    }
+  },
+  {
+    "id": "starters_006",
+    "categoryId": "everyday",
+    "questions": [
+      "How many minutes are you usually late to things?",
+      "How many minutes are you usually early to things?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie viele Minuten kommst du normalerweise zu spät?",
+          "Wie viele Minuten bist du normalerweise zu früh dran?"
+        ],
+        "placeholder": "Zahl eingeben"
+      }
+    }
+  },
+  {
+    "id": "starters_007",
+    "categoryId": "everyday",
+    "questions": [
+      "How many unread text messages do you have right now?",
+      "How many unread emails do you have right now?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie viele ungelesene Nachrichten hast du gerade?",
+          "Wie viele ungelesene E-Mails hast du gerade?"
+        ],
+        "placeholder": "Zahl eingeben"
+      }
+    }
+  },
+  {
+    "id": "starters_008",
+    "categoryId": "everyday",
+    "questions": [
+      "How many shows are you currently in the middle of watching?",
+      "How many podcasts are you currently subscribed to?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie viele Serien schaust du gerade parallel?",
+          "Wie viele Podcasts hast du gerade abonniert?"
+        ],
+        "placeholder": "Zahl eingeben"
+      }
+    }
+  },
+  {
+    "id": "starters_009",
+    "categoryId": "everyday",
+    "questions": [
+      "How many items are sitting in your online shopping cart right now?",
+      "How many tabs do you have open because of online shopping?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie viele Artikel liegen gerade in deinem Online-Warenkorb?",
+          "Wie viele Tabs hast du wegen Online-Shopping offen?"
+        ],
+        "placeholder": "Zahl eingeben"
+      }
+    }
+  },
+  {
+    "id": "starters_010",
+    "categoryId": "everyday",
+    "questions": [
+      "How many minutes are you on your phone before you get out of bed?",
+      "How many minutes do you scroll before falling asleep?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie viele Minuten bist du am Handy, bevor du aufstehst?",
+          "Wie viele Minuten scrollst du, bevor du einschläfst?"
+        ],
+        "placeholder": "Zahl eingeben"
+      }
+    }
+  },
+  {
+    "id": "starters_011",
+    "categoryId": "everyday",
+    "questions": [
+      "How many remotes are in your living room?",
+      "How many chargers do you own?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie viele Fernbedienungen liegen bei euch im Wohnzimmer?",
+          "Wie viele Ladekabel besitzt du?"
+        ],
+        "placeholder": "Zahl eingeben"
+      }
+    }
+  },
+  {
+    "id": "starters_012",
+    "categoryId": "everyday",
+    "questions": [
+      "How many times have you reordered the same meal this month?",
+      "How many times have you cooked the same meal this month?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie oft hast du diesen Monat das gleiche Essen nachbestellt?",
+          "Wie oft hast du diesen Monat das gleiche Gericht gekocht?"
+        ],
+        "placeholder": "Zahl eingeben"
+      }
+    }
+  },
+  {
+    "id": "starters_013",
+    "categoryId": "everyday",
+    "questions": [
+      "How many umbrellas do you own?",
+      "How many pairs of headphones do you own?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie viele Regenschirme besitzt du?",
+          "Wie viele Kopfhörer besitzt du?"
+        ],
+        "placeholder": "Zahl eingeben"
+      }
+    }
+  },
+  {
+    "id": "starters_014",
+    "categoryId": "everyday",
+    "questions": [
+      "Which delivery app did you order from last?",
+      "Which app would you delete first if you had to drop one?"
     ],
     "answerType": "shortText",
     "placeholder": "Enter an app",
-    "tags": ["technology"]
+    "translations": {
+      "de": {
+        "questions": [
+          "Bei welcher Lieferdienst-App hast du zuletzt bestellt?",
+          "Welche App würdest du zuerst löschen, wenn du eine loswerden müsstest?"
+        ],
+        "placeholder": "App eingeben"
+      }
+    }
   },
   {
-    "id": "everyday_003",
+    "id": "starters_015",
     "categoryId": "everyday",
     "questions": [
-      "What food could you eat every week?",
-      "What food is most overrated?"
+      "What's the first thing you check when you wake up?",
+      "What's the last thing you check before falling asleep?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter an app",
+    "translations": {
+      "de": {
+        "questions": [
+          "Was checkst du als Erstes, wenn du aufwachst?",
+          "Was checkst du als Letztes, bevor du einschläfst?"
+        ],
+        "placeholder": "App eingeben"
+      }
+    }
+  },
+  {
+    "id": "starters_016",
+    "categoryId": "everyday",
+    "questions": [
+      "What time do you usually fall asleep on weekdays?",
+      "What time counts as staying up late on a weekday?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a time",
+    "translations": {
+      "de": {
+        "questions": [
+          "Um wie viel Uhr schläfst du an Wochentagen normalerweise ein?",
+          "Ab welcher Uhrzeit ist es an einem Wochentag schon spät?"
+        ],
+        "placeholder": "Uhrzeit eingeben"
+      }
+    }
+  },
+  {
+    "id": "starters_017",
+    "categoryId": "everyday",
+    "questions": [
+      "What's your go-to order at a coffee shop?",
+      "What's your go-to snack from a vending machine?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a food or drink",
+    "translations": {
+      "de": {
+        "questions": [
+          "Was ist deine Standardbestellung im Café?",
+          "Was ist dein Standard-Snack am Automaten?"
+        ],
+        "placeholder": "Essen oder Getränk eingeben"
+      }
+    }
+  },
+  {
+    "id": "starters_018",
+    "categoryId": "everyday",
+    "questions": [
+      "Which app secretly eats most of your time?",
+      "Which app do you open without even thinking?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter an app",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welche App frisst heimlich am meisten von deiner Zeit?",
+          "Welche App öffnest du, ohne überhaupt nachzudenken?"
+        ],
+        "placeholder": "App eingeben"
+      }
+    }
+  },
+  {
+    "id": "starters_019",
+    "categoryId": "everyday",
+    "questions": [
+      "What's your notification sound?",
+      "What's your alarm sound?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a sound",
+    "translations": {
+      "de": {
+        "questions": [
+          "Was ist dein Benachrichtigungston?",
+          "Was ist dein Weckerton?"
+        ],
+        "placeholder": "Ton eingeben"
+      }
+    }
+  },
+  {
+    "id": "starters_020",
+    "categoryId": "everyday",
+    "questions": [
+      "Which streaming service do you use most?",
+      "Which streaming service would you cancel first?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a streaming service",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welchen Streaming-Dienst nutzt du am meisten?",
+          "Welchen Streaming-Dienst würdest du zuerst kündigen?"
+        ],
+        "placeholder": "Streaming-Dienst eingeben"
+      }
+    }
+  },
+  {
+    "id": "starters_021",
+    "categoryId": "everyday",
+    "questions": [
+      "What's your default order at a fast food place?",
+      "What's your default order at a diner?"
     ],
     "answerType": "shortText",
     "placeholder": "Enter a food",
-    "tags": ["food"]
+    "translations": {
+      "de": {
+        "questions": [
+          "Was bestellst du normalerweise beim Fastfood?",
+          "Was bestellst du normalerweise in einem Diner?"
+        ],
+        "placeholder": "Essen eingeben"
+      }
+    }
   },
   {
-    "id": "everyday_004",
+    "id": "starters_022",
     "categoryId": "everyday",
     "questions": [
-      "What time do you normally wake up on weekends?",
-      "What time do you normally go to bed on weekends?"
+      "What's the last photo you took?",
+      "What's the last photo you screenshotted?"
     ],
     "answerType": "shortText",
-    "placeholder": "For example: 10:30",
-    "tags": ["routine", "time"]
+    "placeholder": "Enter a description",
+    "translations": {
+      "de": {
+        "questions": [
+          "Was zeigt das letzte Foto, das du gemacht hast?",
+          "Was zeigt der letzte Screenshot, den du gemacht hast?"
+        ],
+        "placeholder": "Beschreibung eingeben"
+      }
+    }
   },
   {
-    "id": "everyday_005",
+    "id": "starters_023",
     "categoryId": "everyday",
     "questions": [
-      "Which household chore do you mind the least?",
-      "Which household chore do you avoid the longest?"
+      "What's your go-to grocery store?",
+      "What's your go-to takeout spot?"
     ],
     "answerType": "shortText",
-    "placeholder": "Enter a chore",
-    "tags": ["home"]
+    "placeholder": "Enter a store",
+    "translations": {
+      "de": {
+        "questions": [
+          "Was ist dein Stamm-Supermarkt?",
+          "Was ist dein Lieblings-Takeout-Laden?"
+        ],
+        "placeholder": "Laden eingeben"
+      }
+    }
   },
   {
-    "id": "everyday_006",
+    "id": "starters_024",
     "categoryId": "everyday",
     "questions": [
-      "How many cups of water do you drink per day?",
-      "How many times do you check your phone per hour?"
-    ],
-    "answerType": "number",
-    "placeholder": "Enter a number",
-    "tags": ["routine", "number"]
-  },
-  {
-    "id": "everyday_007",
-    "categoryId": "everyday",
-    "questions": [
-      "Which shop do you visit most often?",
-      "Which shop is hardest to leave without buying something?"
+      "Which browser do you use most?",
+      "Which search engine do you use most?"
     ],
     "answerType": "shortText",
-    "placeholder": "Enter a shop",
-    "tags": ["shopping"]
+    "placeholder": "Enter a browser or app",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welchen Browser nutzt du am meisten?",
+          "Welche Suchmaschine nutzt du am meisten?"
+        ],
+        "placeholder": "Browser oder App eingeben"
+      }
+    }
   },
   {
-    "id": "everyday_008",
+    "id": "starters_025",
     "categoryId": "everyday",
     "questions": [
-      "What is the best day of the week?",
-      "What is the most exhausting day of the week?"
+      "What color is your toothbrush?",
+      "What color is your towel?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a color",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welche Farbe hat deine Zahnbürste?",
+          "Welche Farbe hat dein Handtuch?"
+        ],
+        "placeholder": "Farbe eingeben"
+      }
+    }
+  },
+  {
+    "id": "starters_026",
+    "categoryId": "everyday",
+    "questions": [
+      "What's the last app you updated?",
+      "What's the last app you deleted?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter an app",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welche App hast du zuletzt aktualisiert?",
+          "Welche App hast du zuletzt gelöscht?"
+        ],
+        "placeholder": "App eingeben"
+      }
+    }
+  },
+  {
+    "id": "starters_027",
+    "categoryId": "everyday",
+    "questions": [
+      "What's your usual breakfast?",
+      "What's your usual midnight snack?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a food",
+    "translations": {
+      "de": {
+        "questions": [
+          "Was isst du normalerweise zum Frühstück?",
+          "Was isst du normalerweise als Mitternachtssnack?"
+        ],
+        "placeholder": "Essen eingeben"
+      }
+    }
+  },
+  {
+    "id": "starters_028",
+    "categoryId": "everyday",
+    "questions": [
+      "What's the last thing you bought online?",
+      "What's the last thing you returned?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter an item",
+    "translations": {
+      "de": {
+        "questions": [
+          "Was hast du zuletzt online gekauft?",
+          "Was hast du zuletzt zurückgeschickt?"
+        ],
+        "placeholder": "Gegenstand eingeben"
+      }
+    }
+  },
+  {
+    "id": "starters_029",
+    "categoryId": "everyday",
+    "questions": [
+      "What's your go-to comfort food?",
+      "What's your go-to sick-day food?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a food",
+    "translations": {
+      "de": {
+        "questions": [
+          "Was ist dein Trostessen?",
+          "Was isst du am liebsten, wenn du krank bist?"
+        ],
+        "placeholder": "Essen eingeben"
+      }
+    }
+  },
+  {
+    "id": "starters_030",
+    "categoryId": "everyday",
+    "questions": [
+      "What show or podcast is playing in the background right now?",
+      "What playlist do you have on repeat?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a title",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welche Serie oder welcher Podcast läuft gerade bei dir im Hintergrund?",
+          "Welche Playlist hörst du gerade in Dauerschleife?"
+        ],
+        "placeholder": "Titel eingeben"
+      }
+    }
+  },
+  {
+    "id": "starters_031",
+    "categoryId": "everyday",
+    "questions": [
+      "What's the last household item you had to replace?",
+      "What's the last thing you fixed with tape or glue?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter an item",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welchen Gegenstand im Haushalt musstest du zuletzt ersetzen?",
+          "Was hast du zuletzt mit Klebeband oder Kleber repariert?"
+        ],
+        "placeholder": "Gegenstand eingeben"
+      }
+    }
+  },
+  {
+    "id": "starters_032",
+    "categoryId": "everyday",
+    "questions": [
+      "What's your go-to excuse for being late?",
+      "What's your go-to excuse for leaving early?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter an excuse",
+    "translations": {
+      "de": {
+        "questions": [
+          "Was ist deine Standardausrede, wenn du zu spät kommst?",
+          "Was ist deine Standardausrede, wenn du früher gehst?"
+        ],
+        "placeholder": "Ausrede eingeben"
+      }
+    }
+  },
+  {
+    "id": "starters_033",
+    "categoryId": "everyday",
+    "questions": [
+      "What's the last thing you Googled?",
+      "What's the last thing you asked a smart assistant (Siri, Alexa, etc.)?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a question or topic",
+    "translations": {
+      "de": {
+        "questions": [
+          "Was hast du zuletzt gegoogelt?",
+          "Was hast du zuletzt einen Sprachassistenten (Siri, Alexa etc.) gefragt?"
+        ],
+        "placeholder": "Frage oder Thema eingeben"
+      }
+    }
+  },
+  {
+    "id": "starters_034",
+    "categoryId": "everyday",
+    "questions": [
+      "What's your favorite pizza topping?",
+      "What's your favorite ice cream flavor?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a food",
+    "translations": {
+      "de": {
+        "questions": [
+          "Was ist dein liebster Pizzabelag?",
+          "Was ist deine liebste Eissorte?"
+        ],
+        "placeholder": "Essen eingeben"
+      }
+    }
+  },
+  {
+    "id": "starters_035",
+    "categoryId": "everyday",
+    "questions": [
+      "Which app do you check first in the morning?",
+      "Which app do you check last at night?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter an app",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welche App checkst du morgens als Erstes?",
+          "Welche App checkst du abends als Letztes?"
+        ],
+        "placeholder": "App eingeben"
+      }
+    }
+  },
+  {
+    "id": "starters_036",
+    "categoryId": "everyday",
+    "questions": [
+      "What's your usual grocery store checkout snack?",
+      "What's your usual gas station snack?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a snack",
+    "translations": {
+      "de": {
+        "questions": [
+          "Was ist dein üblicher Snack an der Supermarktkasse?",
+          "Was ist dein üblicher Snack an der Tankstelle?"
+        ],
+        "placeholder": "Snack eingeben"
+      }
+    }
+  },
+  {
+    "id": "starters_037",
+    "categoryId": "everyday",
+    "questions": [
+      "Which group chat on your phone is the most active?",
+      "Which group chat do you have muted?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a chat",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welcher Gruppenchat auf deinem Handy ist am aktivsten?",
+          "Welchen Gruppenchat hast du stummgeschaltet?"
+        ],
+        "placeholder": "Chat eingeben"
+      }
+    }
+  },
+  {
+    "id": "starters_038",
+    "categoryId": "everyday",
+    "questions": [
+      "What's your go-to weeknight dinner?",
+      "What's your go-to lazy Sunday meal?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a food",
+    "translations": {
+      "de": {
+        "questions": [
+          "Was ist dein Standardessen unter der Woche?",
+          "Was ist dein Standardessen an einem faulen Sonntag?"
+        ],
+        "placeholder": "Essen eingeben"
+      }
+    }
+  },
+  {
+    "id": "starters_039",
+    "categoryId": "everyday",
+    "questions": [
+      "Which household product do you always buy the cheap version of?",
+      "Which household product do you always buy the name brand of?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a product",
+    "translations": {
+      "de": {
+        "questions": [
+          "Bei welchem Haushaltsprodukt kaufst du immer die Billigversion?",
+          "Bei welchem Haushaltsprodukt kaufst du immer die Markenversion?"
+        ],
+        "placeholder": "Produkt eingeben"
+      }
+    }
+  },
+  {
+    "id": "starters_040",
+    "categoryId": "everyday",
+    "questions": [
+      "What's your most-used emoji?",
+      "What's your most-used sticker or GIF?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter an emoji or word",
+    "translations": {
+      "de": {
+        "questions": [
+          "Was ist dein meistgenutztes Emoji?",
+          "Was ist dein meistgenutzter Sticker oder GIF?"
+        ],
+        "placeholder": "Emoji oder Wort eingeben"
+      }
+    }
+  },
+  {
+    "id": "starters_041",
+    "categoryId": "everyday",
+    "questions": [
+      "What's the last subscription you forgot you were paying for?",
+      "What's the last subscription you actually cancelled?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a subscription",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welches Abo hattest du zuletzt vergessen, dass du es bezahlst?",
+          "Welches Abo hast du zuletzt tatsächlich gekündigt?"
+        ],
+        "placeholder": "Abo eingeben"
+      }
+    }
+  },
+  {
+    "id": "starters_042",
+    "categoryId": "everyday",
+    "questions": [
+      "What's your usual laundry day?",
+      "What's your usual cleaning day?"
     ],
     "answerType": "shortText",
     "placeholder": "Enter a day",
-    "tags": ["routine"]
+    "translations": {
+      "de": {
+        "questions": [
+          "An welchem Tag wäschst du normalerweise?",
+          "An welchem Tag putzt du normalerweise?"
+        ],
+        "placeholder": "Tag eingeben"
+      }
+    }
+  },
+  {
+    "id": "starters_043",
+    "categoryId": "everyday",
+    "questions": [
+      "What's the last thing you spilled something on?",
+      "What's the last thing you had to clean up in a hurry?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter an item",
+    "translations": {
+      "de": {
+        "questions": [
+          "Worauf hast du zuletzt etwas verschüttet?",
+          "Was musstest du zuletzt ganz schnell sauber machen?"
+        ],
+        "placeholder": "Gegenstand eingeben"
+      }
+    }
+  },
+  {
+    "id": "starters_044",
+    "categoryId": "everyday",
+    "questions": [
+      "What's your go-to road trip snack?",
+      "What's your go-to movie theater snack?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a snack",
+    "translations": {
+      "de": {
+        "questions": [
+          "Was ist dein Lieblingssnack für Autofahrten?",
+          "Was ist dein Lieblingssnack im Kino?"
+        ],
+        "placeholder": "Snack eingeben"
+      }
+    }
+  },
+  {
+    "id": "starters_045",
+    "categoryId": "everyday",
+    "questions": [
+      "What's the last show you binge-watched?",
+      "What's the last show you fell asleep watching?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a show",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welche Serie hast du zuletzt am Stück durchgeschaut?",
+          "Bei welcher Serie bist du zuletzt eingeschlafen?"
+        ],
+        "placeholder": "Serie eingeben"
+      }
+    }
+  },
+  {
+    "id": "starters_046",
+    "categoryId": "everyday",
+    "questions": [
+      "What song is stuck in your head lately?",
+      "What song do you skip every time it comes on?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a song",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welcher Song geht dir gerade nicht mehr aus dem Kopf?",
+          "Welchen Song überspringst du jedes Mal?"
+        ],
+        "placeholder": "Song eingeben"
+      }
+    }
+  },
+  {
+    "id": "starters_047",
+    "categoryId": "everyday",
+    "questions": [
+      "What's the last thing you forgot at home?",
+      "What's the last thing you forgot to charge?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter an item",
+    "translations": {
+      "de": {
+        "questions": [
+          "Was hast du zuletzt zu Hause vergessen?",
+          "Was hast du zuletzt vergessen aufzuladen?"
+        ],
+        "placeholder": "Gegenstand eingeben"
+      }
+    }
+  },
+  {
+    "id": "starters_048",
+    "categoryId": "everyday",
+    "questions": [
+      "What's the first app you open on a lazy Sunday?",
+      "What's the first app you open on a busy Monday?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter an app",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welche App öffnest du zuerst an einem faulen Sonntag?",
+          "Welche App öffnest du zuerst an einem stressigen Montag?"
+        ],
+        "placeholder": "App eingeben"
+      }
+    }
+  },
+  {
+    "id": "starters_049",
+    "categoryId": "everyday",
+    "questions": [
+      "Who in this group takes longest to reply to texts?",
+      "Who in this group leaves people on read on purpose?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe braucht am längsten, um auf Nachrichten zu antworten?",
+          "Wer in dieser Gruppe lässt andere absichtlich auf 'gelesen' stehen?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "starters_050",
+    "categoryId": "everyday",
+    "questions": [
+      "Who in this group is always late?",
+      "Who in this group always shows up first?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe kommt immer zu spät?",
+          "Wer in dieser Gruppe ist immer als Erstes da?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "starters_051",
+    "categoryId": "everyday",
+    "questions": [
+      "Who in this group has the messiest car or bag?",
+      "Who in this group always loses their keys?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe hat das unordentlichste Auto oder die unordentlichste Tasche?",
+          "Wer in dieser Gruppe verliert ständig seine Schlüssel?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "starters_052",
+    "categoryId": "everyday",
+    "questions": [
+      "Who in this group would survive without their phone the longest?",
+      "Who in this group checks their phone the most?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe würde am längsten ohne Handy überleben?",
+          "Wer in dieser Gruppe checkt am häufigsten sein Handy?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "starters_053",
+    "categoryId": "everyday",
+    "questions": [
+      "Who in this group has the most unread emails?",
+      "Who in this group has the most apps on their phone?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe hat die meisten ungelesenen E-Mails?",
+          "Wer in dieser Gruppe hat die meisten Apps auf dem Handy?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "starters_054",
+    "categoryId": "everyday",
+    "questions": [
+      "Who in this group orders the same thing every time?",
+      "Who in this group can never decide what to order?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe bestellt jedes Mal dasselbe?",
+          "Wer in dieser Gruppe kann sich nie entscheiden, was er bestellen soll?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "starters_055",
+    "categoryId": "everyday",
+    "questions": [
+      "Who in this group falls asleep first on a car ride?",
+      "Who in this group snores the loudest?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe schläft im Auto immer als Erstes ein?",
+          "Wer in dieser Gruppe schnarcht am lautesten?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "starters_056",
+    "categoryId": "everyday",
+    "questions": [
+      "Who in this group has the loudest laugh?",
+      "Who in this group laughs at their own jokes the most?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe hat das lauteste Lachen?",
+          "Wer in dieser Gruppe lacht am meisten über seine eigenen Witze?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "starters_057",
+    "categoryId": "everyday",
+    "questions": [
+      "Who in this group always has snacks on them?",
+      "Who in this group always forgets their wallet?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe hat immer Snacks dabei?",
+          "Wer in dieser Gruppe vergisst immer sein Portemonnaie?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "starters_058",
+    "categoryId": "everyday",
+    "questions": [
+      "Who in this group texts in full sentences with punctuation?",
+      "Who in this group never uses punctuation?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe schreibt Nachrichten in ganzen Sätzen mit Satzzeichen?",
+          "Wer in dieser Gruppe benutzt nie Satzzeichen?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "starters_059",
+    "categoryId": "everyday",
+    "questions": [
+      "Who in this group would win a staring contest?",
+      "Who in this group has the most patience?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe würde einen Blinzel-Wettbewerb gewinnen?",
+          "Wer in dieser Gruppe hat die meiste Geduld?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "starters_060",
+    "categoryId": "everyday",
+    "questions": [
+      "Who in this group double-checks they locked the door?",
+      "Who in this group double-checks they packed everything?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe kontrolliert immer doppelt, ob die Tür abgeschlossen ist?",
+          "Wer in dieser Gruppe kontrolliert immer doppelt, ob alles eingepackt ist?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "starters_061",
+    "categoryId": "everyday",
+    "questions": [
+      "Who in this group replies to group chats the fastest?",
+      "Who in this group starts most of the group chats?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe antwortet am schnellsten im Gruppenchat?",
+          "Wer in dieser Gruppe startet die meisten Gruppenchats?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "starters_062",
+    "categoryId": "everyday",
+    "questions": [
+      "Who in this group has the best camera roll?",
+      "Who in this group takes the most photos?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe hat die beste Fotogalerie?",
+          "Wer in dieser Gruppe macht die meisten Fotos?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "starters_063",
+    "categoryId": "everyday",
+    "questions": [
+      "Who in this group always picks the restaurant?",
+      "Who in this group always picks the music in the car?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe sucht immer das Restaurant aus?",
+          "Wer in dieser Gruppe sucht immer die Musik im Auto aus?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "starters_064",
+    "categoryId": "everyday",
+    "questions": [
+      "Who in this group knows everyone's coffee order?",
+      "Who in this group remembers everyone's birthday?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe kennt die Kaffeebestellung von allen?",
+          "Wer in dieser Gruppe merkt sich die Geburtstage von allen?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
   }
 ]

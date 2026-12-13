@@ -1,90 +1,1218 @@
 [
   {
-    "id": "childhood_001",
+    "id": "throwback_001",
     "categoryId": "childhood",
     "questions": [
-      "How old were you when you got your first phone?",
-      "How old were you when you first stayed home alone?"
-    ],
-    "answerType": "number",
-    "placeholder": "Enter an age",
-    "tags": ["milestone", "number"]
-  },
-  {
-    "id": "childhood_002",
-    "categoryId": "childhood",
-    "questions": [
-      "What was your favourite school subject?",
-      "Which school subject caused you the most stress?"
-    ],
-    "answerType": "shortText",
-    "placeholder": "Enter a subject",
-    "tags": ["school"]
-  },
-  {
-    "id": "childhood_003",
-    "categoryId": "childhood",
-    "questions": [
-      "Which cartoon did you love most as a child?",
-      "Which cartoon character scared you as a child?"
-    ],
-    "answerType": "shortText",
-    "placeholder": "Enter a cartoon",
-    "tags": ["television"]
-  },
-  {
-    "id": "childhood_004",
-    "categoryId": "childhood",
-    "questions": [
-      "What job did you want as a child?",
-      "What job sounded most boring to you as a child?"
-    ],
-    "answerType": "shortText",
-    "placeholder": "Enter a job",
-    "tags": ["dreams"]
-  },
-  {
-    "id": "childhood_005",
-    "categoryId": "childhood",
-    "questions": [
-      "How many pets did you have growing up?",
-      "How many close friends did you have in primary school?"
-    ],
-    "answerType": "number",
-    "placeholder": "Enter a number",
-    "tags": ["number"]
-  },
-  {
-    "id": "childhood_006",
-    "categoryId": "childhood",
-    "questions": [
-      "What game did you play most during school breaks?",
-      "What game caused the most arguments among your friends?"
+      "What game did everyone play in your schoolyard?",
+      "What game got banned at your school?"
     ],
     "answerType": "shortText",
     "placeholder": "Enter a game",
-    "tags": ["games", "school"]
+    "translations": {
+      "de": {
+        "questions": [
+          "Welches Spiel hat auf eurem Schulhof jeder gespielt?",
+          "Welches Spiel wurde an eurer Schule verboten?"
+        ],
+        "placeholder": "Spiel eingeben"
+      }
+    }
   },
   {
-    "id": "childhood_007",
+    "id": "throwback_002",
     "categoryId": "childhood",
     "questions": [
-      "Which family member spoiled you most as a child?",
-      "Which family member was strictest with you?"
+      "What was your favorite cartoon as a kid?",
+      "What cartoon did you never miss after school?"
     ],
     "answerType": "shortText",
-    "placeholder": "Enter a person",
-    "tags": ["family"]
+    "placeholder": "Enter a cartoon",
+    "translations": {
+      "de": {
+        "questions": [
+          "Was war dein Lieblingscartoon als Kind?",
+          "Welchen Cartoon hast du nach der Schule nie verpasst?"
+        ],
+        "placeholder": "Cartoon eingeben"
+      }
+    }
   },
   {
-    "id": "childhood_008",
+    "id": "throwback_003",
     "categoryId": "childhood",
     "questions": [
-      "What snack did you always want after school?",
-      "What food did you refuse to eat as a child?"
+      "What was the first website you remember using?",
+      "What website were you obsessed with as a kid?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a website",
+    "translations": {
+      "de": {
+        "questions": [
+          "Was war die erste Website, an die du dich erinnerst?",
+          "Von welcher Website warst du als Kind besessen?"
+        ],
+        "placeholder": "Website eingeben"
+      }
+    }
+  },
+  {
+    "id": "throwback_004",
+    "categoryId": "childhood",
+    "questions": [
+      "Which school subject did you daydream through the most?",
+      "Which school subject did you always put off studying for?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a subject",
+    "translations": {
+      "de": {
+        "questions": [
+          "In welchem Schulfach hast du am meisten vor dich hin geträumt?",
+          "Für welches Fach hast du das Lernen immer aufgeschoben?"
+        ],
+        "placeholder": "Fach eingeben"
+      }
+    }
+  },
+  {
+    "id": "throwback_005",
+    "categoryId": "childhood",
+    "questions": [
+      "What was your go-to childhood snack?",
+      "What snack did you always trade at lunch?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a snack",
+    "translations": {
+      "de": {
+        "questions": [
+          "Was war dein Lieblingssnack als Kind?",
+          "Welchen Snack hast du in der Pause immer getauscht?"
+        ],
+        "placeholder": "Snack eingeben"
+      }
+    }
+  },
+  {
+    "id": "throwback_006",
+    "categoryId": "childhood",
+    "questions": [
+      "What was the first game console in your house?",
+      "What game console did your friends fight over?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a console",
+    "translations": {
+      "de": {
+        "questions": [
+          "Was war die erste Spielkonsole bei euch zu Hause?",
+          "Um welche Spielkonsole haben sich deine Freunde gestritten?"
+        ],
+        "placeholder": "Konsole eingeben"
+      }
+    }
+  },
+  {
+    "id": "throwback_007",
+    "categoryId": "childhood",
+    "questions": [
+      "What nickname did you have as a kid?",
+      "What nickname did a sibling or cousin give you?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a nickname",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welchen Spitznamen hattest du als Kind?",
+          "Welchen Spitznamen hat dir ein Geschwisterkind oder Cousin gegeben?"
+        ],
+        "placeholder": "Spitznamen eingeben"
+      }
+    }
+  },
+  {
+    "id": "throwback_008",
+    "categoryId": "childhood",
+    "questions": [
+      "What kind of animal was your first pet?",
+      "What pet did you always want but never get?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter an animal",
+    "translations": {
+      "de": {
+        "questions": [
+          "Was für ein Tier war dein erstes Haustier?",
+          "Welches Haustier wolltest du immer, hast es aber nie bekommen?"
+        ],
+        "placeholder": "Tier eingeben"
+      }
+    }
+  },
+  {
+    "id": "throwback_009",
+    "categoryId": "childhood",
+    "questions": [
+      "What was your favorite piece of playground equipment?",
+      "What playground equipment scared you the most?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a playground item",
+    "translations": {
+      "de": {
+        "questions": [
+          "Was war dein liebstes Spielgerät auf dem Spielplatz?",
+          "Vor welchem Spielplatzgerät hattest du am meisten Angst?"
+        ],
+        "placeholder": "Spielgerät eingeben"
+      }
+    }
+  },
+  {
+    "id": "throwback_010",
+    "categoryId": "childhood",
+    "questions": [
+      "What was the first phone game you ever played?",
+      "What phone game was everyone obsessed with?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a game",
+    "translations": {
+      "de": {
+        "questions": [
+          "Was war das erste Handyspiel, das du je gespielt hast?",
+          "Von welchem Handyspiel waren alle besessen?"
+        ],
+        "placeholder": "Spiel eingeben"
+      }
+    }
+  },
+  {
+    "id": "throwback_011",
+    "categoryId": "childhood",
+    "questions": [
+      "What did you want to be when you grew up?",
+      "What job did your childhood best friend want?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a job",
+    "translations": {
+      "de": {
+        "questions": [
+          "Was wolltest du werden, wenn du mal groß bist?",
+          "Was wollte dein bester Freund aus Kindertagen werden?"
+        ],
+        "placeholder": "Beruf eingeben"
+      }
+    }
+  },
+  {
+    "id": "throwback_012",
+    "categoryId": "childhood",
+    "questions": [
+      "What was your favorite toy growing up?",
+      "What toy did you fight your sibling over?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a toy",
+    "translations": {
+      "de": {
+        "questions": [
+          "Was war dein Lieblingsspielzeug als Kind?",
+          "Um welches Spielzeug habt ihr Geschwister euch gestritten?"
+        ],
+        "placeholder": "Spielzeug eingeben"
+      }
+    }
+  },
+  {
+    "id": "throwback_013",
+    "categoryId": "childhood",
+    "questions": [
+      "What show did your whole family watch together?",
+      "What show do you most associate with being a kid?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a show",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welche Sendung habt ihr als Familie zusammen geschaut?",
+          "Welche Sendung verbindest du am meisten mit deiner Kindheit?"
+        ],
+        "placeholder": "Sendung eingeben"
+      }
+    }
+  },
+  {
+    "id": "throwback_014",
+    "categoryId": "childhood",
+    "questions": [
+      "What cereal or breakfast did you always ask for as a kid?",
+      "What breakfast food did you refuse to eat as a kid?"
     ],
     "answerType": "shortText",
     "placeholder": "Enter a food",
-    "tags": ["food"]
+    "translations": {
+      "de": {
+        "questions": [
+          "Welches Frühstück oder Müsli hast du als Kind immer verlangt?",
+          "Welches Frühstück wolltest du als Kind partout nicht essen?"
+        ],
+        "placeholder": "Essen eingeben"
+      }
+    }
+  },
+  {
+    "id": "throwback_015",
+    "categoryId": "childhood",
+    "questions": [
+      "What did you collect as a kid?",
+      "What did your best friend collect as a kid?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter an item",
+    "translations": {
+      "de": {
+        "questions": [
+          "Was hast du als Kind gesammelt?",
+          "Was hat dein bester Freund als Kind gesammelt?"
+        ],
+        "placeholder": "Sammlerstück eingeben"
+      }
+    }
+  },
+  {
+    "id": "throwback_016",
+    "categoryId": "childhood",
+    "questions": [
+      "What was your first screen name or username?",
+      "What username did you use on early internet games?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a username",
+    "translations": {
+      "de": {
+        "questions": [
+          "Was war dein erster Nickname oder Benutzername im Internet?",
+          "Welchen Benutzernamen hast du bei frühen Online-Spielen benutzt?"
+        ],
+        "placeholder": "Benutzernamen eingeben"
+      }
+    }
+  },
+  {
+    "id": "throwback_017",
+    "categoryId": "childhood",
+    "questions": [
+      "What was the ringtone everyone had on their phone?",
+      "What was the most annoying ringtone you remember?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a ringtone",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welchen Klingelton hatte damals jeder auf dem Handy?",
+          "Was war der nervigste Klingelton, an den du dich erinnerst?"
+        ],
+        "placeholder": "Klingelton eingeben"
+      }
+    }
+  },
+  {
+    "id": "throwback_018",
+    "categoryId": "childhood",
+    "questions": [
+      "What did you bring to show-and-tell?",
+      "What did you beg your parents to buy you?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter an item",
+    "translations": {
+      "de": {
+        "questions": [
+          "Was hast du zum Vorstellen in die Schule mitgebracht?",
+          "Was hast du deine Eltern ständig angebettelt, dir zu kaufen?"
+        ],
+        "placeholder": "Gegenstand eingeben"
+      }
+    }
+  },
+  {
+    "id": "throwback_019",
+    "categoryId": "childhood",
+    "questions": [
+      "What was the class trip everyone remembers?",
+      "What was the school event you looked forward to most?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter an event",
+    "translations": {
+      "de": {
+        "questions": [
+          "Was war der Klassenausflug, an den sich alle erinnern?",
+          "Auf welches Schulevent hast du dich am meisten gefreut?"
+        ],
+        "placeholder": "Ereignis eingeben"
+      }
+    }
+  },
+  {
+    "id": "throwback_020",
+    "categoryId": "childhood",
+    "questions": [
+      "What game took over recess for a whole school year?",
+      "What game did you personally play the most at recess?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a game",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welches Spiel hat für ein ganzes Schuljahr die Pause übernommen?",
+          "Welches Spiel hast du in der Pause am meisten selbst gespielt?"
+        ],
+        "placeholder": "Spiel eingeben"
+      }
+    }
+  },
+  {
+    "id": "throwback_021",
+    "categoryId": "childhood",
+    "questions": [
+      "What TV channel did you watch most as a kid?",
+      "What show did you always rush home to catch?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a show",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welchen Fernsehsender hast du als Kind am meisten geschaut?",
+          "Für welche Sendung bist du immer nach Hause gerannt?"
+        ],
+        "placeholder": "Sendung eingeben"
+      }
+    }
+  },
+  {
+    "id": "throwback_022",
+    "categoryId": "childhood",
+    "questions": [
+      "What was the must-have toy everyone wanted?",
+      "What toy did you save up your allowance for?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a toy",
+    "translations": {
+      "de": {
+        "questions": [
+          "Was war das Spielzeug, das damals jeder haben wollte?",
+          "Für welches Spielzeug hast du dein Taschengeld gespart?"
+        ],
+        "placeholder": "Spielzeug eingeben"
+      }
+    }
+  },
+  {
+    "id": "throwback_023",
+    "categoryId": "childhood",
+    "questions": [
+      "What was your favorite family tradition growing up?",
+      "What tradition did your grandparents pass down?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a tradition",
+    "translations": {
+      "de": {
+        "questions": [
+          "Was war deine Lieblingstradition in deiner Familie?",
+          "Welche Tradition haben deine Großeltern weitergegeben?"
+        ],
+        "placeholder": "Tradition eingeben"
+      }
+    }
+  },
+  {
+    "id": "throwback_024",
+    "categoryId": "childhood",
+    "questions": [
+      "What chore did you try to avoid the most as a kid?",
+      "What chore did you always get stuck doing?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a chore",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welche Hausarbeit hast du als Kind am meisten vermieden?",
+          "Bei welcher Hausarbeit bist du immer hängengeblieben?"
+        ],
+        "placeholder": "Hausarbeit eingeben"
+      }
+    }
+  },
+  {
+    "id": "throwback_025",
+    "categoryId": "childhood",
+    "questions": [
+      "What was the first CD or cassette you owned?",
+      "What song did you know every word to as a kid?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a song",
+    "translations": {
+      "de": {
+        "questions": [
+          "Was war die erste CD oder Kassette, die du besessen hast?",
+          "Bei welchem Lied konntest du als Kind jedes Wort mitsingen?"
+        ],
+        "placeholder": "Lied eingeben"
+      }
+    }
+  },
+  {
+    "id": "throwback_026",
+    "categoryId": "childhood",
+    "questions": [
+      "What board game did your family play the most?",
+      "What game night always ended in an argument?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a game",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welches Brettspiel habt ihr als Familie am meisten gespielt?",
+          "Welcher Spieleabend endete immer im Streit?"
+        ],
+        "placeholder": "Spiel eingeben"
+      }
+    }
+  },
+  {
+    "id": "throwback_027",
+    "categoryId": "childhood",
+    "questions": [
+      "What was your favorite hiding spot as a kid?",
+      "What was your favorite secret spot in your childhood home?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a place",
+    "translations": {
+      "de": {
+        "questions": [
+          "Was war dein Lieblingsversteck als Kind?",
+          "Was war dein geheimer Lieblingsort in eurem Zuhause?"
+        ],
+        "placeholder": "Ort eingeben"
+      }
+    }
+  },
+  {
+    "id": "throwback_028",
+    "categoryId": "childhood",
+    "questions": [
+      "What did you build with the most as a kid?",
+      "What toy took over the living room floor?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a toy",
+    "translations": {
+      "de": {
+        "questions": [
+          "Womit hast du als Kind am meisten gebaut?",
+          "Welches Spielzeug hat das ganze Wohnzimmer übernommen?"
+        ],
+        "placeholder": "Spielzeug eingeben"
+      }
+    }
+  },
+  {
+    "id": "throwback_029",
+    "categoryId": "childhood",
+    "questions": [
+      "What extracurricular activity were you part of?",
+      "What club did you always want to join but never did?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter an activity",
+    "translations": {
+      "de": {
+        "questions": [
+          "Bei welcher Freizeitaktivität warst du dabei?",
+          "Welchem Klub wolltest du immer beitreten, hast es aber nie getan?"
+        ],
+        "placeholder": "Aktivität eingeben"
+      }
+    }
+  },
+  {
+    "id": "throwback_030",
+    "categoryId": "childhood",
+    "questions": [
+      "What was the first movie you saw in a cinema?",
+      "What movie did you rewatch constantly as a kid?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a movie",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welchen Film hast du als Erstes im Kino gesehen?",
+          "Welchen Film hast du dir als Kind immer wieder angeschaut?"
+        ],
+        "placeholder": "Film eingeben"
+      }
+    }
+  },
+  {
+    "id": "throwback_031",
+    "categoryId": "childhood",
+    "questions": [
+      "What was your favorite costume as a kid?",
+      "What character did you dress up as the most?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a costume",
+    "translations": {
+      "de": {
+        "questions": [
+          "Was war dein Lieblingskostüm als Kind?",
+          "Als welche Figur hast du dich am häufigsten verkleidet?"
+        ],
+        "placeholder": "Kostüm eingeben"
+      }
+    }
+  },
+  {
+    "id": "throwback_032",
+    "categoryId": "childhood",
+    "questions": [
+      "What did you do to pass the time on long car rides?",
+      "What game did you play to pass the time on road trips?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter an activity",
+    "translations": {
+      "de": {
+        "questions": [
+          "Was hast du auf langen Autofahrten gemacht, um dir die Zeit zu vertreiben?",
+          "Welches Spiel habt ihr auf Autofahrten gespielt, um euch die Zeit zu vertreiben?"
+        ],
+        "placeholder": "Beschäftigung eingeben"
+      }
+    }
+  },
+  {
+    "id": "throwback_033",
+    "categoryId": "childhood",
+    "questions": [
+      "What was your go-to excuse for staying up late?",
+      "What was your go-to excuse for skipping homework?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter an excuse",
+    "translations": {
+      "de": {
+        "questions": [
+          "Was war deine Standardausrede, um länger aufbleiben zu dürfen?",
+          "Was war deine Standardausrede, um dich vor Hausaufgaben zu drücken?"
+        ],
+        "placeholder": "Ausrede eingeben"
+      }
+    }
+  },
+  {
+    "id": "throwback_034",
+    "categoryId": "childhood",
+    "questions": [
+      "What was the arcade or corner shop game you always played?",
+      "What was the game everyone crowded around at a friend's house?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a game",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welches Spiel in der Spielhalle oder am Kiosk hast du immer gespielt?",
+          "Um welches Spiel hat sich bei einem Freund immer alles versammelt?"
+        ],
+        "placeholder": "Spiel eingeben"
+      }
+    }
+  },
+  {
+    "id": "throwback_035",
+    "categoryId": "childhood",
+    "questions": [
+      "What was the first thing you learned to cook?",
+      "What was the dish your family always made together?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a dish",
+    "translations": {
+      "de": {
+        "questions": [
+          "Was war das Erste, das du kochen gelernt hast?",
+          "Welches Gericht habt ihr als Familie immer zusammen gekocht?"
+        ],
+        "placeholder": "Gericht eingeben"
+      }
+    }
+  },
+  {
+    "id": "throwback_036",
+    "categoryId": "childhood",
+    "questions": [
+      "How old were you when you got your first phone?",
+      "How old were you when you first stayed home alone overnight?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter an age",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie alt warst du, als du dein erstes Handy bekommen hast?",
+          "Wie alt warst du, als du zum ersten Mal allein über Nacht zu Hause warst?"
+        ],
+        "placeholder": "Alter eingeben"
+      }
+    }
+  },
+  {
+    "id": "throwback_037",
+    "categoryId": "childhood",
+    "questions": [
+      "How old were you when you got your first bike?",
+      "How old were you when you learned to ride a bike without training wheels?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter an age",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie alt warst du, als du dein erstes Fahrrad bekommen hast?",
+          "Wie alt warst du, als du ohne Stützräder Fahrrad fahren gelernt hast?"
+        ],
+        "placeholder": "Alter eingeben"
+      }
+    }
+  },
+  {
+    "id": "throwback_038",
+    "categoryId": "childhood",
+    "questions": [
+      "How old were you when you were first allowed out after dark?",
+      "How old were you when you started at a brand new school?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter an age",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie alt warst du, als du abends zum ersten Mal allein draußen bleiben durftest?",
+          "Wie alt warst du, als du auf eine ganz neue Schule gekommen bist?"
+        ],
+        "placeholder": "Alter eingeben"
+      }
+    }
+  },
+  {
+    "id": "throwback_039",
+    "categoryId": "childhood",
+    "questions": [
+      "How old were you when you lost your first tooth?",
+      "How old were you when you got braces?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter an age",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie alt warst du, als dir dein erster Zahn ausgefallen ist?",
+          "Wie alt warst du, als du eine Zahnspange bekommen hast?"
+        ],
+        "placeholder": "Alter eingeben"
+      }
+    }
+  },
+  {
+    "id": "throwback_040",
+    "categoryId": "childhood",
+    "questions": [
+      "How old were you when you got your first pet?",
+      "How old were you when you had to say goodbye to a childhood pet?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter an age",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie alt warst du, als du dein erstes Haustier bekommen hast?",
+          "Wie alt warst du, als du dich von einem Haustier aus deiner Kindheit verabschieden musstest?"
+        ],
+        "placeholder": "Alter eingeben"
+      }
+    }
+  },
+  {
+    "id": "throwback_041",
+    "categoryId": "childhood",
+    "questions": [
+      "How old were you when you first flew on a plane?",
+      "How old were you when you first left your home country?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter an age",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie alt warst du, als du zum ersten Mal geflogen bist?",
+          "Wie alt warst du, als du zum ersten Mal dein Heimatland verlassen hast?"
+        ],
+        "placeholder": "Alter eingeben"
+      }
+    }
+  },
+  {
+    "id": "throwback_042",
+    "categoryId": "childhood",
+    "questions": [
+      "How old were you when you got your first part-time job?",
+      "How old were you when you started getting an allowance?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter an age",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie alt warst du, als du deinen ersten Nebenjob hattest?",
+          "Wie alt warst du, als du angefangen hast, Taschengeld zu bekommen?"
+        ],
+        "placeholder": "Alter eingeben"
+      }
+    }
+  },
+  {
+    "id": "throwback_043",
+    "categoryId": "childhood",
+    "questions": [
+      "How old were you when you got your first game console?",
+      "How old were you when you first beat a video game?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter an age",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie alt warst du, als du deine erste Spielkonsole bekommen hast?",
+          "Wie alt warst du, als du zum ersten Mal ein Videospiel durchgespielt hast?"
+        ],
+        "placeholder": "Alter eingeben"
+      }
+    }
+  },
+  {
+    "id": "throwback_044",
+    "categoryId": "childhood",
+    "questions": [
+      "How old were you when you started walking to school by yourself?",
+      "How old were you when you got your first house key?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter an age",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie alt warst du, als du angefangen hast, allein zur Schule zu laufen?",
+          "Wie alt warst du, als du deinen ersten eigenen Hausschlüssel bekommen hast?"
+        ],
+        "placeholder": "Alter eingeben"
+      }
+    }
+  },
+  {
+    "id": "throwback_045",
+    "categoryId": "childhood",
+    "questions": [
+      "How old were you when you first stayed up past midnight?",
+      "How old were you when you first snuck downstairs to watch TV?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter an age",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie alt warst du, als du zum ersten Mal bis nach Mitternacht wach geblieben bist?",
+          "Wie alt warst du, als du dich zum ersten Mal rausgeschlichen hast, um fernzusehen?"
+        ],
+        "placeholder": "Alter eingeben"
+      }
+    }
+  },
+  {
+    "id": "throwback_046",
+    "categoryId": "childhood",
+    "questions": [
+      "How old were you when you got your first email address?",
+      "How old were you when you made your first online account?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter an age",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie alt warst du, als du deine erste E-Mail-Adresse bekommen hast?",
+          "Wie alt warst du, als du dein erstes Online-Konto erstellt hast?"
+        ],
+        "placeholder": "Alter eingeben"
+      }
+    }
+  },
+  {
+    "id": "throwback_047",
+    "categoryId": "childhood",
+    "questions": [
+      "How old were you when you first cooked a meal on your own?",
+      "How old were you when you first did your own laundry?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter an age",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie alt warst du, als du zum ersten Mal allein gekocht hast?",
+          "Wie alt warst du, als du zum ersten Mal deine eigene Wäsche gewaschen hast?"
+        ],
+        "placeholder": "Alter eingeben"
+      }
+    }
+  },
+  {
+    "id": "throwback_048",
+    "categoryId": "childhood",
+    "questions": [
+      "How many schools did you attend growing up?",
+      "How many times did your family move house when you were a kid?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "translations": {
+      "de": {
+        "questions": [
+          "Auf wie vielen Schulen warst du im Laufe deiner Kindheit?",
+          "Wie oft ist deine Familie umgezogen, als du ein Kind warst?"
+        ],
+        "placeholder": "Zahl eingeben"
+      }
+    }
+  },
+  {
+    "id": "throwback_049",
+    "categoryId": "childhood",
+    "questions": [
+      "How many detentions did you get in school?",
+      "How many times were you sent to the principal's office?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie viele Nachsitzen hast du in der Schule kassiert?",
+          "Wie oft wurdest du zum Direktor geschickt?"
+        ],
+        "placeholder": "Zahl eingeben"
+      }
+    }
+  },
+  {
+    "id": "throwback_050",
+    "categoryId": "childhood",
+    "questions": [
+      "How old were you when you got your worst haircut?",
+      "How old were you when you first picked out your own clothes?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter an age",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie alt warst du bei deinem schlimmsten Haarschnitt?",
+          "Wie alt warst du, als du angefangen hast, deine Kleidung selbst auszusuchen?"
+        ],
+        "placeholder": "Alter eingeben"
+      }
+    }
+  },
+  {
+    "id": "throwback_051",
+    "categoryId": "childhood",
+    "questions": [
+      "How old were you when you first rode a rollercoaster?",
+      "How old were you when you first went camping?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter an age",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie alt warst du, als du zum ersten Mal Achterbahn gefahren bist?",
+          "Wie alt warst du, als du zum ersten Mal zelten warst?"
+        ],
+        "placeholder": "Alter eingeben"
+      }
+    }
+  },
+  {
+    "id": "throwback_052",
+    "categoryId": "childhood",
+    "questions": [
+      "Who in this group was definitely the class clown?",
+      "Who in this group could always make the teacher laugh?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe war ganz klar der Klassenclown?",
+          "Wer in dieser Gruppe konnte die Lehrer immer zum Lachen bringen?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "throwback_053",
+    "categoryId": "childhood",
+    "questions": [
+      "Who in this group probably had the messiest school bag?",
+      "Who in this group probably lost their homework the most?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe hatte wahrscheinlich die unordentlichste Schultasche?",
+          "Wer in dieser Gruppe hat wahrscheinlich am häufigsten die Hausaufgaben verloren?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "throwback_054",
+    "categoryId": "childhood",
+    "questions": [
+      "Who in this group got detention the most?",
+      "Who in this group talked their way out of trouble the most?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe hat am meisten nachgesessen?",
+          "Wer in dieser Gruppe konnte sich am besten aus Ärger rausreden?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "throwback_055",
+    "categoryId": "childhood",
+    "questions": [
+      "Who in this group was the teacher's pet?",
+      "Who in this group always got picked first for group work?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe war der Liebling der Lehrer?",
+          "Wer in dieser Gruppe wurde bei Gruppenarbeiten immer zuerst gewählt?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "throwback_056",
+    "categoryId": "childhood",
+    "questions": [
+      "Who in this group had the strictest parents?",
+      "Who in this group had the earliest curfew?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe hatte die strengsten Eltern?",
+          "Wer in dieser Gruppe musste am frühesten zu Hause sein?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "throwback_057",
+    "categoryId": "childhood",
+    "questions": [
+      "Who in this group was the fastest runner at school?",
+      "Who in this group always won at sports day?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe war der schnellste Läufer in der Schule?",
+          "Wer in dieser Gruppe hat den Sporttag immer gewonnen?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "throwback_058",
+    "categoryId": "childhood",
+    "questions": [
+      "Who in this group cried the most on the first day of school?",
+      "Who in this group refused to say goodbye at the school gates?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe hat am ersten Schultag am meisten geweint?",
+          "Wer in dieser Gruppe wollte sich am Schultor partout nicht verabschieden?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "throwback_059",
+    "categoryId": "childhood",
+    "questions": [
+      "Who in this group had the most embarrassing school photo?",
+      "Who in this group changed their hairstyle the most as a kid?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe hatte das peinlichste Schulfoto?",
+          "Wer in dieser Gruppe hat als Kind am häufigsten die Frisur gewechselt?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "throwback_060",
+    "categoryId": "childhood",
+    "questions": [
+      "Who in this group was the biggest daydreamer in class?",
+      "Who in this group got caught passing notes the most?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe war der größte Träumer im Unterricht?",
+          "Wer in dieser Gruppe wurde am häufigsten beim Zettelschreiben erwischt?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "throwback_061",
+    "categoryId": "childhood",
+    "questions": [
+      "Who in this group had the coolest lunchbox?",
+      "Who in this group always traded snacks at lunch?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe hatte die coolste Lunchbox?",
+          "Wer in dieser Gruppe hat in der Pause immer Essen getauscht?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "throwback_062",
+    "categoryId": "childhood",
+    "questions": [
+      "Who in this group was obsessed with a boyband or cartoon growing up?",
+      "Who in this group had the most posters on their bedroom wall?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe war als Kind besessen von einer Boyband oder einem Cartoon?",
+          "Wer in dieser Gruppe hatte die meisten Poster im Kinderzimmer?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "throwback_063",
+    "categoryId": "childhood",
+    "questions": [
+      "Who in this group was the best at playground games?",
+      "Who in this group made up the most playground games?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe war der oder die Beste bei Spielplatzspielen?",
+          "Wer in dieser Gruppe hat sich die meisten Spielplatzspiele ausgedacht?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "throwback_064",
+    "categoryId": "childhood",
+    "questions": [
+      "Who in this group snuck the most TV time past their parents?",
+      "Who in this group stayed up latest watching cartoons?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe hat am meisten heimlich ferngesehen?",
+          "Wer in dieser Gruppe ist am längsten wach geblieben, um Cartoons zu schauen?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
   }
 ]

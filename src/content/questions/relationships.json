@@ -1,90 +1,1218 @@
 [
   {
-    "id": "relationships_001",
+    "id": "crushes_001",
     "categoryId": "relationships",
     "questions": [
       "How old were you when you had your first crush?",
-      "How old were you when you had your first kiss?"
+      "How old were you when you first held hands with someone?"
     ],
     "answerType": "number",
-    "placeholder": "Enter an age",
-    "tags": ["milestone", "number"]
+    "placeholder": "Enter your age",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie alt warst du bei deinem ersten Schwarm?",
+          "Wie alt warst du, als du zum ersten Mal jemandem die Hand gehalten hast?"
+        ],
+        "placeholder": "Alter eingeben"
+      }
+    }
   },
   {
-    "id": "relationships_002",
+    "id": "crushes_002",
     "categoryId": "relationships",
     "questions": [
-      "Which celebrity was your first crush?",
-      "Which celebrity would you go on a date with today?"
+      "How old were you when you had your first kiss?",
+      "How old were you when you first wrote a love note?"
     ],
-    "answerType": "name",
-    "placeholder": "Enter a name",
-    "tags": ["celebrity"]
+    "answerType": "number",
+    "placeholder": "Enter your age",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie alt warst du bei deinem ersten Kuss?",
+          "Wie alt warst du, als du zum ersten Mal einen Liebesbrief geschrieben hast?"
+        ],
+        "placeholder": "Alter eingeben"
+      }
+    }
   },
   {
-    "id": "relationships_003",
+    "id": "crushes_003",
     "categoryId": "relationships",
     "questions": [
-      "What is the most attractive personality trait?",
-      "What personality trait is an immediate deal-breaker?"
-    ],
-    "answerType": "shortText",
-    "placeholder": "Enter a trait",
-    "tags": ["attraction"]
-  },
-  {
-    "id": "relationships_004",
-    "categoryId": "relationships",
-    "questions": [
-      "How many dates should happen before meeting someone's friends?",
-      "How many dates should happen before becoming exclusive?"
+      "How many dating apps do you currently have installed?",
+      "How many first dates have you been on this year?"
     ],
     "answerType": "number",
     "placeholder": "Enter a number",
-    "tags": ["dating", "number"]
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie viele Dating-Apps hast du gerade installiert?",
+          "Wie viele erste Dates hattest du dieses Jahr?"
+        ],
+        "placeholder": "Zahl eingeben"
+      }
+    }
   },
   {
-    "id": "relationships_005",
+    "id": "crushes_004",
     "categoryId": "relationships",
     "questions": [
-      "Which song would you put on a romantic playlist?",
-      "Which song would you never want played at your wedding?"
+      "How many minutes do you wait before replying to a crush's text?",
+      "How many minutes do you stare at 'typing…' before giving up?"
     ],
-    "answerType": "shortText",
-    "placeholder": "Enter a song",
-    "tags": ["music"]
+    "answerType": "number",
+    "placeholder": "Enter minutes",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie viele Minuten wartest du, bevor du deinem Schwarm zurückschreibst?",
+          "Wie viele Minuten starrst du auf 'schreibt gerade...', bevor du aufgibst?"
+        ],
+        "placeholder": "Minuten eingeben"
+      }
+    }
   },
   {
-    "id": "relationships_006",
+    "id": "crushes_005",
     "categoryId": "relationships",
     "questions": [
-      "Who in this group would give the best dating advice?",
-      "Who in this group is least likely to follow their own dating advice?"
+      "How many exes do you still follow on social media?",
+      "How many exes have you accidentally liked an old photo of?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie vielen Ex-Partnern folgst du noch in sozialen Medien?",
+          "Bei wie vielen Ex-Partnern hast du aus Versehen ein altes Foto geliked?"
+        ],
+        "placeholder": "Zahl eingeben"
+      }
+    }
+  },
+  {
+    "id": "crushes_006",
+    "categoryId": "relationships",
+    "questions": [
+      "How many numbers in your phone are saved as just an emoji?",
+      "How many crushes have you given a secret nickname?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie viele Nummern sind in deinem Handy nur als Emoji gespeichert?",
+          "Wie vielen Schwärmen hast du einen geheimen Spitznamen gegeben?"
+        ],
+        "placeholder": "Zahl eingeben"
+      }
+    }
+  },
+  {
+    "id": "crushes_007",
+    "categoryId": "relationships",
+    "questions": [
+      "How many months was your longest relationship?",
+      "How many months did your biggest unrequited crush last?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter months",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie viele Monate dauerte deine längste Beziehung?",
+          "Wie viele Monate hat dein größter unerwiderter Schwarm gedauert?"
+        ],
+        "placeholder": "Monate eingeben"
+      }
+    }
+  },
+  {
+    "id": "crushes_008",
+    "categoryId": "relationships",
+    "questions": [
+      "How many times have you rewritten a text before sending it?",
+      "How many times have you screenshotted a chat to analyze it?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie oft hast du eine Nachricht umgeschrieben, bevor du sie abgeschickt hast?",
+          "Wie oft hast du einen Chat als Screenshot gesichert, um ihn zu analysieren?"
+        ],
+        "placeholder": "Zahl eingeben"
+      }
+    }
+  },
+  {
+    "id": "crushes_009",
+    "categoryId": "relationships",
+    "questions": [
+      "How many minutes late counts as 'fashionably late' for a date?",
+      "How many minutes would you wait at a table before checking your phone?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter minutes",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie viele Minuten zu spät gelten bei einem Date noch als stilvoll verspätet?",
+          "Wie viele Minuten würdest du am Tisch warten, bevor du aufs Handy schaust?"
+        ],
+        "placeholder": "Minuten eingeben"
+      }
+    }
+  },
+  {
+    "id": "crushes_010",
+    "categoryId": "relationships",
+    "questions": [
+      "How many celebrity crushes have you had this year?",
+      "How many fictional characters have you had a crush on?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie viele Promi-Schwärme hattest du dieses Jahr?",
+          "In wie viele fiktive Charaktere warst du schon verknallt?"
+        ],
+        "placeholder": "Zahl eingeben"
+      }
+    }
+  },
+  {
+    "id": "crushes_011",
+    "categoryId": "relationships",
+    "questions": [
+      "How old were you when you first got asked out?",
+      "How old were you when you first asked someone out?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter your age",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie alt warst du, als du zum ersten Mal gefragt wurdest, ob du mit jemandem ausgehst?",
+          "Wie alt warst du, als du zum ersten Mal jemanden gefragt hast, ob er oder sie mit dir ausgeht?"
+        ],
+        "placeholder": "Alter eingeben"
+      }
+    }
+  },
+  {
+    "id": "crushes_012",
+    "categoryId": "relationships",
+    "questions": [
+      "How many songs are on your 'thinking about my crush' playlist?",
+      "How many songs remind you of an ex?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie viele Songs sind auf deiner 'Ich denk an meinen Schwarm'-Playlist?",
+          "Wie viele Songs erinnern dich an einen Ex?"
+        ],
+        "placeholder": "Zahl eingeben"
+      }
+    }
+  },
+  {
+    "id": "crushes_013",
+    "categoryId": "relationships",
+    "questions": [
+      "How many times a day do you check your phone for a text back?",
+      "How many times a day do you think about a current crush?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie oft am Tag checkst du dein Handy nach einer Antwort?",
+          "Wie oft am Tag denkst du an deinen aktuellen Schwarm?"
+        ],
+        "placeholder": "Zahl eingeben"
+      }
+    }
+  },
+  {
+    "id": "crushes_014",
+    "categoryId": "relationships",
+    "questions": [
+      "Which celebrity would you take home to meet your parents?",
+      "Which celebrity would you trust with your phone unlocked?"
     ],
     "answerType": "name",
-    "placeholder": "Enter a player name",
-    "tags": ["group", "people"]
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welchen Promi würdest du deinen Eltern vorstellen?",
+          "Welchem Promi würdest du dein entsperrtes Handy anvertrauen?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
   },
   {
-    "id": "relationships_007",
+    "id": "crushes_015",
     "categoryId": "relationships",
     "questions": [
-      "How important is physical attraction in a relationship?",
-      "How jealous are you in a relationship?"
+      "Which celebrity is your ultimate red-carpet crush?",
+      "Which celebrity would you want as your fake wedding date?"
     ],
-    "answerType": "rating",
-    "placeholder": "Rate from 1 to 10",
-    "tags": ["rating"]
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welcher Promi ist dein absoluter Red-Carpet-Schwarm?",
+          "Welchen Promi hättest du gern als Fake-Hochzeitsdate?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
   },
   {
-    "id": "relationships_008",
+    "id": "crushes_016",
     "categoryId": "relationships",
     "questions": [
-      "What is the best place for a first date?",
-      "What place would make the most awkward first date?"
+      "Which celebrity's voice could talk you into anything?",
+      "Which celebrity would you want narrating your love life?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welche Promi-Stimme könnte dich zu allem überreden?",
+          "Welchen Promi hättest du gern als Erzähler deines Liebeslebens?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "crushes_017",
+    "categoryId": "relationships",
+    "questions": [
+      "Which celebrity couple do you secretly want to be like?",
+      "Which celebrity couple's breakup hurt you personally?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welches Promi-Paar möchtest du heimlich sein?",
+          "Welche Promi-Trennung hat dich persönlich getroffen?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "crushes_018",
+    "categoryId": "relationships",
+    "questions": [
+      "Which celebrity would be your first call after a breakup?",
+      "Which celebrity would you want as your rebound?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welchen Promi würdest du nach einer Trennung zuerst anrufen?",
+          "Welchen Promi hättest du gern als Rebound?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "crushes_019",
+    "categoryId": "relationships",
+    "questions": [
+      "Which fictional character gave you your first crush?",
+      "Which cartoon character do you still find attractive?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welcher fiktive Charakter war dein erster Schwarm?",
+          "Welchen Zeichentrickcharakter findest du immer noch attraktiv?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "crushes_020",
+    "categoryId": "relationships",
+    "questions": [
+      "Which celebrity would you bring as your plus-one to a wedding?",
+      "Which celebrity would you want to slow dance with?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welchen Promi würdest du als Plus-One zu einer Hochzeit mitbringen?",
+          "Mit welchem Promi würdest du gern langsam tanzen?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "crushes_021",
+    "categoryId": "relationships",
+    "questions": [
+      "Which celebrity's social media do you check way too often?",
+      "Which celebrity would you want to match with on a dating app?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welchen Promi checkst du viel zu oft in den sozialen Medien?",
+          "Mit welchem Promi hättest du gern ein Match in einer Dating-App?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "crushes_022",
+    "categoryId": "relationships",
+    "questions": [
+      "Which celebrity would you want writing you a love song?",
+      "Which celebrity's love letters would you most want to read?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welcher Promi soll dir einen Liebessong schreiben?",
+          "Von welchem Promi würdest du am liebsten Liebesbriefe lesen?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "crushes_023",
+    "categoryId": "relationships",
+    "questions": [
+      "Who in this group flirts without even noticing?",
+      "Who in this group has the smoothest opening line?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe flirtet, ohne es zu merken?",
+          "Wer in dieser Gruppe hat den charmantesten Anmachspruch?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "crushes_024",
+    "categoryId": "relationships",
+    "questions": [
+      "Who in this group texts back the fastest?",
+      "Who in this group leaves people on read the longest?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe schreibt am schnellsten zurück?",
+          "Wer in dieser Gruppe lässt andere am längsten auf 'gelesen' warten?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "crushes_025",
+    "categoryId": "relationships",
+    "questions": [
+      "Who in this group has the most dating app matches?",
+      "Who in this group gets asked out the most?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe hat die meisten Matches in Dating-Apps?",
+          "Wer in dieser Gruppe wird am häufigsten gefragt, ob er oder sie ausgehen will?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "crushes_026",
+    "categoryId": "relationships",
+    "questions": [
+      "Who in this group would survive a blind date the best?",
+      "Who in this group gives the best first-date advice?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe würde ein Blind Date am besten überstehen?",
+          "Wer in dieser Gruppe gibt die besten Tipps fürs erste Date?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "crushes_027",
+    "categoryId": "relationships",
+    "questions": [
+      "Who in this group falls for someone the fastest?",
+      "Who in this group overanalyzes a text the most?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe verliebt sich am schnellsten?",
+          "Wer in dieser Gruppe zerdenkt eine Nachricht am meisten?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "crushes_028",
+    "categoryId": "relationships",
+    "questions": [
+      "Who in this group has the best 'how we met' story?",
+      "Who in this group has the most dramatic breakup story?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe hat die beste 'Wie wir uns kennengelernt haben'-Geschichte?",
+          "Wer in dieser Gruppe hat die dramatischste Trennungsgeschichte?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "crushes_029",
+    "categoryId": "relationships",
+    "questions": [
+      "Who in this group is the best wingman?",
+      "Who in this group is most likely to set two people up?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe ist der beste Wingman?",
+          "Wer in dieser Gruppe würde am ehesten zwei Leute verkuppeln?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "crushes_030",
+    "categoryId": "relationships",
+    "questions": [
+      "Who in this group would you trust to plan your date?",
+      "Who in this group gives the most honest dating advice?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wem in dieser Gruppe würdest du dein Date-Planen anvertrauen?",
+          "Wer in dieser Gruppe gibt die ehrlichsten Dating-Tipps?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "crushes_031",
+    "categoryId": "relationships",
+    "questions": [
+      "Who in this group has had the most crushes this year?",
+      "Who in this group falls in love the easiest?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe hatte dieses Jahr die meisten Schwärme?",
+          "Wer in dieser Gruppe verliebt sich am leichtesten?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "crushes_032",
+    "categoryId": "relationships",
+    "questions": [
+      "Who in this group would make the best fake dating partner?",
+      "Who in this group would you pick as your plus-one?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe wäre der beste Fake-Dating-Partner?",
+          "Wen in dieser Gruppe würdest du als Plus-One mitnehmen?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "crushes_033",
+    "categoryId": "relationships",
+    "questions": [
+      "What's the best first-date activity?",
+      "What date activity secretly works as a compatibility test?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter an activity",
+    "translations": {
+      "de": {
+        "questions": [
+          "Was ist die beste Aktivität für ein erstes Date?",
+          "Welche Date-Aktivität ist heimlich ein Kompatibilitätstest?"
+        ],
+        "placeholder": "Aktivität eingeben"
+      }
+    }
+  },
+  {
+    "id": "crushes_034",
+    "categoryId": "relationships",
+    "questions": [
+      "Which trait makes you fall for someone fast?",
+      "Which trait do you pretend not to care about in a partner?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a trait",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welche Eigenschaft lässt dich schnell verliebt sein?",
+          "Welche Eigenschaft tust du so, als wäre sie dir bei einem Partner egal?"
+        ],
+        "placeholder": "Eigenschaft eingeben"
+      }
+    }
+  },
+  {
+    "id": "crushes_035",
+    "categoryId": "relationships",
+    "questions": [
+      "Which season is the most romantic?",
+      "Which season is peak cuffing season?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a season",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welche Jahreszeit ist am romantischsten?",
+          "Welche Jahreszeit ist die beste Cuffing Season?"
+        ],
+        "placeholder": "Jahreszeit eingeben"
+      }
+    }
+  },
+  {
+    "id": "crushes_036",
+    "categoryId": "relationships",
+    "questions": [
+      "Where's the most romantic place for a first kiss?",
+      "Where's the most unexpected place you've almost kissed someone?"
     ],
     "answerType": "shortText",
     "placeholder": "Enter a place",
-    "tags": ["dating"]
+    "translations": {
+      "de": {
+        "questions": [
+          "Was ist der romantischste Ort für einen ersten Kuss?",
+          "Was ist der unerwartetste Ort, an dem du fast jemanden geküsst hättest?"
+        ],
+        "placeholder": "Ort eingeben"
+      }
+    }
+  },
+  {
+    "id": "crushes_037",
+    "categoryId": "relationships",
+    "questions": [
+      "What emoji do you send when you're flirting?",
+      "What emoji do you overanalyze when your crush sends it?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter an emoji",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welchen Emoji schickst du beim Flirten?",
+          "Welchen Emoji zerdenkst du, wenn dein Schwarm ihn schickt?"
+        ],
+        "placeholder": "Emoji eingeben"
+      }
+    }
+  },
+  {
+    "id": "crushes_038",
+    "categoryId": "relationships",
+    "questions": [
+      "Which flower actually impresses on a date?",
+      "Which flower says 'I panicked at the gas station'?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a flower",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welche Blume macht bei einem Date wirklich Eindruck?",
+          "Welche Blume sagt 'Ich hab an der Tankstelle panisch gekauft'?"
+        ],
+        "placeholder": "Blume eingeben"
+      }
+    }
+  },
+  {
+    "id": "crushes_039",
+    "categoryId": "relationships",
+    "questions": [
+      "What's your go-to date-night outfit?",
+      "What outfit gets you the most compliments?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter an outfit",
+    "translations": {
+      "de": {
+        "questions": [
+          "Was ist dein Standard-Outfit für ein Date?",
+          "Bei welchem Outfit bekommst du die meisten Komplimente?"
+        ],
+        "placeholder": "Outfit eingeben"
+      }
+    }
+  },
+  {
+    "id": "crushes_040",
+    "categoryId": "relationships",
+    "questions": [
+      "What's your ideal second-date activity?",
+      "What activity reveals someone's true colors on a date?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter an activity",
+    "translations": {
+      "de": {
+        "questions": [
+          "Was ist deine ideale Aktivität fürs zweite Date?",
+          "Bei welcher Aktivität zeigt sich das wahre Gesicht auf einem Date?"
+        ],
+        "placeholder": "Aktivität eingeben"
+      }
+    }
+  },
+  {
+    "id": "crushes_041",
+    "categoryId": "relationships",
+    "questions": [
+      "What song gets you in the mood for a date?",
+      "What song reminds you of your first crush?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a song",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welcher Song bringt dich in Date-Stimmung?",
+          "Welcher Song erinnert dich an deinen ersten Schwarm?"
+        ],
+        "placeholder": "Song eingeben"
+      }
+    }
+  },
+  {
+    "id": "crushes_042",
+    "categoryId": "relationships",
+    "questions": [
+      "What's the first thing you notice about someone?",
+      "What's the thing that makes you do a double take?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter an answer",
+    "translations": {
+      "de": {
+        "questions": [
+          "Was bemerkst du bei jemandem zuerst?",
+          "Wobei schaust du automatisch zweimal hin?"
+        ],
+        "placeholder": "Antwort eingeben"
+      }
+    }
+  },
+  {
+    "id": "crushes_043",
+    "categoryId": "relationships",
+    "questions": [
+      "What's a good nickname for a crush?",
+      "What's a nickname you'd never admit you use for someone?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a nickname",
+    "translations": {
+      "de": {
+        "questions": [
+          "Was ist ein guter Spitzname für einen Schwarm?",
+          "Welchen Spitznamen würdest du nie zugeben zu benutzen?"
+        ],
+        "placeholder": "Spitzname eingeben"
+      }
+    }
+  },
+  {
+    "id": "crushes_044",
+    "categoryId": "relationships",
+    "questions": [
+      "What's your favorite way to flirt?",
+      "What's your signature move when you like someone?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter an answer",
+    "translations": {
+      "de": {
+        "questions": [
+          "Was ist deine liebste Art zu flirten?",
+          "Was ist dein Erkennungszeichen, wenn du jemanden magst?"
+        ],
+        "placeholder": "Antwort eingeben"
+      }
+    }
+  },
+  {
+    "id": "crushes_045",
+    "categoryId": "relationships",
+    "questions": [
+      "What's the best gift for a new crush?",
+      "What's a gift that means someone's really into you?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a gift",
+    "translations": {
+      "de": {
+        "questions": [
+          "Was ist das beste Geschenk für einen neuen Schwarm?",
+          "Welches Geschenk bedeutet, dass jemand wirklich auf dich steht?"
+        ],
+        "placeholder": "Geschenk eingeben"
+      }
+    }
+  },
+  {
+    "id": "crushes_046",
+    "categoryId": "relationships",
+    "questions": [
+      "What's the best venue for a first date?",
+      "What's the venue you'd choose to impress a date?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a place",
+    "translations": {
+      "de": {
+        "questions": [
+          "Was ist der beste Ort für ein erstes Date?",
+          "Welchen Ort würdest du wählen, um einen Date-Partner zu beeindrucken?"
+        ],
+        "placeholder": "Ort eingeben"
+      }
+    }
+  },
+  {
+    "id": "crushes_047",
+    "categoryId": "relationships",
+    "questions": [
+      "Which pet makes someone instantly more attractive?",
+      "Which pet would you swipe right for on its own?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a pet",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welches Haustier macht jemanden sofort attraktiver?",
+          "Für welches Haustier allein würdest du nach rechts wischen?"
+        ],
+        "placeholder": "Haustier eingeben"
+      }
+    }
+  },
+  {
+    "id": "crushes_048",
+    "categoryId": "relationships",
+    "questions": [
+      "How many dates until it's officially 'a thing'?",
+      "How many dates until you delete the dating apps?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "translations": {
+      "de": {
+        "questions": [
+          "Nach wie vielen Dates ist es offiziell 'was Ernstes'?",
+          "Nach wie vielen Dates löschst du die Dating-Apps?"
+        ],
+        "placeholder": "Zahl eingeben"
+      }
+    }
+  },
+  {
+    "id": "crushes_049",
+    "categoryId": "relationships",
+    "questions": [
+      "What drink do you order to look confident on a date?",
+      "What drink reminds you of your best date?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a drink",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welches Getränk bestellst du, um selbstbewusst zu wirken?",
+          "Welches Getränk erinnert dich an dein bestes Date?"
+        ],
+        "placeholder": "Getränk eingeben"
+      }
+    }
+  },
+  {
+    "id": "crushes_050",
+    "categoryId": "relationships",
+    "questions": [
+      "Which profession makes someone instantly hotter?",
+      "Which profession would impress your parents the most?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a profession",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welcher Beruf macht jemanden sofort attraktiver?",
+          "Mit welchem Beruf beeindruckt man deine Eltern am meisten?"
+        ],
+        "placeholder": "Beruf eingeben"
+      }
+    }
+  },
+  {
+    "id": "crushes_051",
+    "categoryId": "relationships",
+    "questions": [
+      "What food do you crave after a breakup?",
+      "What food do you associate with your best date?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a food",
+    "translations": {
+      "de": {
+        "questions": [
+          "Auf welches Essen hast du nach einer Trennung Lust?",
+          "Welches Essen verbindest du mit deinem besten Date?"
+        ],
+        "placeholder": "Essen eingeben"
+      }
+    }
+  },
+  {
+    "id": "crushes_052",
+    "categoryId": "relationships",
+    "questions": [
+      "What's the perfect setting for a slow dance?",
+      "What's the most memorable setting for a date you've had?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a place",
+    "translations": {
+      "de": {
+        "questions": [
+          "Was ist die perfekte Kulisse für einen langsamen Tanz?",
+          "Was ist die einprägsamste Kulisse für ein Date, das du hattest?"
+        ],
+        "placeholder": "Ort eingeben"
+      }
+    }
+  },
+  {
+    "id": "crushes_053",
+    "categoryId": "relationships",
+    "questions": [
+      "What's a subtle sign someone likes you?",
+      "What's a sign you're definitely being flirted with?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a sign",
+    "translations": {
+      "de": {
+        "questions": [
+          "Was ist ein dezentes Zeichen, dass jemand dich mag?",
+          "Was ist ein eindeutiges Zeichen, dass mit dir geflirtet wird?"
+        ],
+        "placeholder": "Zeichen eingeben"
+      }
+    }
+  },
+  {
+    "id": "crushes_054",
+    "categoryId": "relationships",
+    "questions": [
+      "What's the best place to 'accidentally' run into your crush?",
+      "What's the best place to people-watch for cute strangers?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a place",
+    "translations": {
+      "de": {
+        "questions": [
+          "Was ist der beste Ort, um deinem Schwarm 'zufällig' zu begegnen?",
+          "Was ist der beste Ort, um süße Fremde zu beobachten?"
+        ],
+        "placeholder": "Ort eingeben"
+      }
+    }
+  },
+  {
+    "id": "crushes_055",
+    "categoryId": "relationships",
+    "questions": [
+      "Which cuisine is the safest first-date dinner?",
+      "Which cuisine is too risky for a first date?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a cuisine",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welche Küche ist das sicherste Essen fürs erste Date?",
+          "Welche Küche ist fürs erste Date zu riskant?"
+        ],
+        "placeholder": "Küche eingeben"
+      }
+    }
+  },
+  {
+    "id": "crushes_056",
+    "categoryId": "relationships",
+    "questions": [
+      "How many years of age gap is too many?",
+      "How many years older would you date someone?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie viele Jahre Altersunterschied sind zu viel?",
+          "Wie viele Jahre älter dürfte dein Partner sein?"
+        ],
+        "placeholder": "Zahl eingeben"
+      }
+    }
+  },
+  {
+    "id": "crushes_057",
+    "categoryId": "relationships",
+    "questions": [
+      "What accessory makes someone instantly more attractive?",
+      "What accessory do you wear on a date for good luck?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter an item",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welches Accessoire macht jemanden sofort attraktiver?",
+          "Welches Accessoire trägst du für Glück bei einem Date?"
+        ],
+        "placeholder": "Gegenstand eingeben"
+      }
+    }
+  },
+  {
+    "id": "crushes_058",
+    "categoryId": "relationships",
+    "questions": [
+      "What's a movie you'd pick for date night?",
+      "What's a movie that lowkey raised your standards for romance?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a movie",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welchen Film würdest du für einen Date-Abend wählen?",
+          "Welcher Film hat heimlich deine Ansprüche an Romantik erhöht?"
+        ],
+        "placeholder": "Film eingeben"
+      }
+    }
+  },
+  {
+    "id": "crushes_059",
+    "categoryId": "relationships",
+    "questions": [
+      "What's the best time of day for a first date?",
+      "What's the best day of the week for a date?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter an answer",
+    "translations": {
+      "de": {
+        "questions": [
+          "Was ist die beste Tageszeit für ein erstes Date?",
+          "Was ist der beste Wochentag für ein Date?"
+        ],
+        "placeholder": "Antwort eingeben"
+      }
+    }
+  },
+  {
+    "id": "crushes_060",
+    "categoryId": "relationships",
+    "questions": [
+      "What's a hobby that makes someone more datable?",
+      "What's a hobby you'd highlight on a dating profile?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a hobby",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welches Hobby macht jemanden datebarer?",
+          "Welches Hobby würdest du in einem Dating-Profil hervorheben?"
+        ],
+        "placeholder": "Hobby eingeben"
+      }
+    }
+  },
+  {
+    "id": "crushes_061",
+    "categoryId": "relationships",
+    "questions": [
+      "Which accent makes anyone instantly hotter?",
+      "Which language sounds the most romantic?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a language",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welcher Akzent macht jeden sofort attraktiver?",
+          "Welche Sprache klingt am romantischsten?"
+        ],
+        "placeholder": "Sprache eingeben"
+      }
+    }
+  },
+  {
+    "id": "crushes_062",
+    "categoryId": "relationships",
+    "questions": [
+      "What's the best way to ask someone out?",
+      "What's the safest way to ask someone out without risking rejection?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter an answer",
+    "translations": {
+      "de": {
+        "questions": [
+          "Was ist die beste Art, jemanden zu einem Date einzuladen?",
+          "Was ist die sicherste Art, jemanden zu fragen, ohne einen Korb zu riskieren?"
+        ],
+        "placeholder": "Antwort eingeben"
+      }
+    }
+  },
+  {
+    "id": "crushes_063",
+    "categoryId": "relationships",
+    "questions": [
+      "What's your love language when you're crushing on someone?",
+      "What's the love language you wish your partner used more?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter an answer",
+    "translations": {
+      "de": {
+        "questions": [
+          "Was ist deine Liebessprache, wenn du verknallt bist?",
+          "Welche Liebessprache wünschst du dir öfter von deinem Partner?"
+        ],
+        "placeholder": "Antwort eingeben"
+      }
+    }
+  },
+  {
+    "id": "crushes_064",
+    "categoryId": "relationships",
+    "questions": [
+      "What's the best way to make a crush jealous?",
+      "What's the best way to make an ex regret the breakup?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter an answer",
+    "translations": {
+      "de": {
+        "questions": [
+          "Was ist die beste Art, einen Schwarm eifersüchtig zu machen?",
+          "Was ist die beste Art, einen Ex die Trennung bereuen zu lassen?"
+        ],
+        "placeholder": "Antwort eingeben"
+      }
+    }
   }
 ]

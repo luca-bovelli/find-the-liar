@@ -1,50 +1,86 @@
 [
   {
     "id": "everyday",
-    "name": "Everyday",
-    "description": "Easy questions that work with any group",
-    "emoji": "☀️",
+    "name": "Starters",
+    "description": "Easy openers for any group",
+    "emoji": "⚡",
     "defaultEnabled": true,
-    "ageRating": 0
+    "ageRating": 0,
+    "translations": {
+      "de": {
+        "name": "Warm-up",
+        "description": "Lockere Fragen zum Reinkommen"
+      }
+    }
   },
   {
     "id": "childhood",
-    "name": "Childhood",
-    "description": "School, family and growing up",
-    "emoji": "🛝",
+    "name": "Throwback",
+    "description": "School days and growing up",
+    "emoji": "📼",
     "defaultEnabled": true,
-    "ageRating": 0
+    "ageRating": 0,
+    "translations": {
+      "de": {
+        "name": "Throwback",
+        "description": "Schulzeit und Aufwachsen"
+      }
+    }
   },
   {
     "id": "hypothetical",
-    "name": "What if?",
-    "description": "Strange choices and imaginary situations",
-    "emoji": "🪄",
+    "name": "What if",
+    "description": "Absurd choices, imaginary stakes",
+    "emoji": "🌀",
     "defaultEnabled": true,
-    "ageRating": 0
+    "ageRating": 0,
+    "translations": {
+      "de": {
+        "name": "Was wäre wenn",
+        "description": "Absurde Entscheidungen, erfundene Situationen"
+      }
+    }
   },
   {
     "id": "personal",
-    "name": "Personal",
-    "description": "Opinions, habits and honest confessions",
-    "emoji": "🫣",
+    "name": "Confessions",
+    "description": "Guilty pleasures and small secrets",
+    "emoji": "🤫",
     "defaultEnabled": false,
-    "ageRating": 13
+    "ageRating": 13,
+    "translations": {
+      "de": {
+        "name": "Geständnisse",
+        "description": "Guilty Pleasures und kleine Geheimnisse"
+      }
+    }
   },
   {
     "id": "relationships",
-    "name": "Relationships",
-    "description": "Crushes, dating and attraction",
+    "name": "Crushes",
+    "description": "Dating, flirting and heartbreak",
     "emoji": "💘",
     "defaultEnabled": false,
-    "ageRating": 16
+    "ageRating": 16,
+    "translations": {
+      "de": {
+        "name": "Verknallt",
+        "description": "Dating, Flirten und Herzschmerz"
+      }
+    }
   },
   {
     "id": "after-dark",
     "name": "After Dark",
-    "description": "Bolder questions for adult groups",
+    "description": "Bolder questions for late nights",
     "emoji": "🌙",
     "defaultEnabled": false,
-    "ageRating": 18
+    "ageRating": 18,
+    "translations": {
+      "de": {
+        "name": "After Dark",
+        "description": "Gewagtere Fragen für späte Stunden"
+      }
+    }
   }
 ]

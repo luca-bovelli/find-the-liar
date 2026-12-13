@@ -1,4 +1,10 @@
-import type { AnswerType, Category, QuestionPair } from '../types';
+import type {
+  AnswerType,
+  Category,
+  Language,
+  QuestionPair,
+  QuestionPairTranslation,
+} from '../types';
 
 const answerTypes = new Set<AnswerType>(['shortText', 'number', 'rating', 'name']);
 const MAX_QUESTIONS_PER_IMPORT = 1_000;
@@ -16,7 +22,7 @@ function isRecord(value: unknown): value is UnknownRecord {
   return Boolean(value && typeof value === 'object' && !Array.isArray(value));
 }
 
-function slugify(value: string): string {
+export function slugify(value: string): string {
   const slug = value
     .normalize('NFKD')
     .replace(/[\u0300-\u036f]/g, '')
@@ -35,14 +41,14 @@ function titleFromId(id: string): string {
     .join(' ');
 }
 
-function pairSignature(questions: string[]): string {
+export function pairSignature(questions: string[]): string {
   return questions
     .map((question) => question.trim().replace(/\s+/g, ' ').toLowerCase())
     .sort()
     .join('\u241f');
 }
 
-function uniqueId(preferred: string, used: Set<string>): string {
+export function uniqueId(preferred: string, used: Set<string>): string {
   const base = slugify(preferred);
   let candidate = base;
   let suffix = 2;
@@ -52,6 +58,37 @@ function uniqueId(preferred: string, used: Set<string>): string {
   }
   used.add(candidate);
   return candidate;
+}
+
+const knownLanguages: Language[] = ['en', 'de'];
+
+function parseTranslations(
+  value: unknown,
+  questionCount: number,
+): Partial<Record<Language, QuestionPairTranslation>> | undefined {
+  if (!isRecord(value)) {
+    return undefined;
+  }
+  const result: Partial<Record<Language, QuestionPairTranslation>> = {};
+  for (const language of knownLanguages) {
+    const raw = value[language];
+    if (!isRecord(raw) || !Array.isArray(raw.questions)) {
+      continue;
+    }
+    const questions = raw.questions
+      .filter((question): question is string => typeof question === 'string')
+      .map((question) => question.trim())
+      .filter(Boolean);
+    if (questions.length !== questionCount) {
+      continue;
+    }
+    const placeholder =
+      typeof raw.placeholder === 'string' && raw.placeholder.trim()
+        ? raw.placeholder.trim()
+        : undefined;
+    result[language] = { questions, ...(placeholder ? { placeholder } : {}) };
+  }
+  return Object.keys(result).length ? result : undefined;
 }
 
 function parseCategory(value: unknown): Category {
@@ -198,21 +235,19 @@ export function parseQuestionSetJson(
         ? raw.id
         : `${categoryId}-imported-${index + 1}`;
 
+    const translations = parseTranslations(raw.translations, questions.length);
     questionsToAdd.push({
       id: uniqueId(preferredId, usedQuestionIds),
       categoryId,
       questions,
       answerType,
+      // Without a placeholder the UI falls back to a generic localized hint
+      // for the answer type, so none is fabricated here.
       placeholder:
         typeof raw.placeholder === 'string' && raw.placeholder.trim()
           ? raw.placeholder.trim()
-          : answerType === 'number'
-            ? 'Enter a number'
-            : answerType === 'rating'
-              ? 'Rate from 1 to 10'
-              : answerType === 'name'
-                ? 'Enter a name'
-                : 'Type your answer',
+          : undefined,
+      ...(translations ? { translations } : {}),
       minPlayers:
         Number.isFinite(minPlayers) && minPlayers >= 3 && minPlayers <= 20
           ? Math.round(minPlayers)

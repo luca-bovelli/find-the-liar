@@ -1,105 +1,134 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { colors } from '../theme';
+import { StyleSheet, Text, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import { colors, font } from '../theme';
+import { Logo } from './Logo';
+import { PressableScale } from './PressableScale';
 
-type ScreenHeaderProps = {
-  title: string;
-  subtitle?: string;
-  onBack?: () => void;
-  rightAction?: {
-    label: string;
-    symbol: string;
-    onPress: () => void;
-  };
+type IconAction = {
+  label: string;
+  icon: keyof typeof Ionicons.glyphMap;
+  onPress: () => void;
 };
 
-export function ScreenHeader({ title, subtitle, onBack, rightAction }: ScreenHeaderProps) {
+type ScreenHeaderProps = {
+  title?: string;
+  logo?: boolean;
+  onBack?: () => void;
+  rightAction?: IconAction;
+  // iOS large-title layout: compact back row, big bold title underneath.
+  large?: boolean;
+};
+
+export function ScreenHeader({
+  title,
+  logo = false,
+  onBack,
+  rightAction,
+  large = false,
+}: ScreenHeaderProps) {
+  const backButton = onBack ? (
+    <PressableScale
+      accessibilityRole="button"
+      accessibilityLabel="Go back"
+      hitSlop={12}
+      onPress={onBack}
+      scaleTo={0.88}
+      style={styles.backButton}
+    >
+      <Ionicons name="chevron-back" size={26} color={colors.accent} />
+    </PressableScale>
+  ) : null;
+
+  if (large) {
+    return (
+      <View style={styles.largeWrap}>
+        <View style={styles.topRow}>
+          {backButton}
+          {rightAction ? (
+            <PressableScale
+              accessibilityRole="button"
+              accessibilityLabel={rightAction.label}
+              hitSlop={12}
+              onPress={rightAction.onPress}
+              scaleTo={0.88}
+              style={styles.iconButton}
+            >
+              <Ionicons name={rightAction.icon} size={20} color={colors.ink} />
+            </PressableScale>
+          ) : (
+            <View />
+          )}
+        </View>
+        {title ? <Text style={[styles.largeTitle, font(31, 700)]}>{title}</Text> : null}
+      </View>
+    );
+  }
+
   return (
     <View style={styles.header}>
-      <View style={styles.side}>
-        {onBack ? (
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel="Go back"
-            hitSlop={12}
-            onPress={onBack}
-            style={({ pressed }) => [styles.iconButton, pressed && styles.pressed]}
-          >
-            <Text style={styles.icon}>‹</Text>
-          </Pressable>
+      <View style={styles.left}>
+        {backButton ?? (logo ? <Logo width={118} /> : null)}
+        {title && !logo ? (
+          <Text style={[styles.title, font(20, 600)]}>{title}</Text>
         ) : null}
       </View>
-      <View style={styles.titleWrap}>
-        <Text style={styles.title}>{title}</Text>
-        {subtitle ? <Text style={styles.subtitle}>{subtitle}</Text> : null}
-      </View>
-      <View style={[styles.side, styles.rightSide]}>
-        {rightAction ? (
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={rightAction.label}
-            hitSlop={12}
-            onPress={rightAction.onPress}
-            style={({ pressed }) => [styles.iconButton, pressed && styles.pressed]}
-          >
-            <Text style={styles.rightIcon}>{rightAction.symbol}</Text>
-          </Pressable>
-        ) : null}
-      </View>
+      {rightAction ? (
+        <PressableScale
+          accessibilityRole="button"
+          accessibilityLabel={rightAction.label}
+          hitSlop={12}
+          onPress={rightAction.onPress}
+          scaleTo={0.88}
+          style={styles.iconButton}
+        >
+          <Ionicons name={rightAction.icon} size={20} color={colors.ink} />
+        </PressableScale>
+      ) : null}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   header: {
-    minHeight: 66,
+    minHeight: 64,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
   },
-  side: {
-    width: 52,
-    alignItems: 'flex-start',
+  largeWrap: {
+    paddingTop: 6,
+    paddingBottom: 10,
   },
-  rightSide: {
-    alignItems: 'flex-end',
-  },
-  titleWrap: {
-    flex: 1,
+  topRow: {
+    minHeight: 40,
+    flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  largeTitle: {
+    color: colors.ink,
+    marginTop: 2,
+  },
+  left: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
   },
   title: {
     color: colors.ink,
-    fontSize: 20,
-    fontWeight: '900',
-    letterSpacing: -0.4,
   },
-  subtitle: {
-    color: colors.inkMuted,
-    fontSize: 12,
-    fontWeight: '600',
-    marginTop: 2,
+  backButton: {
+    width: 36,
+    height: 36,
+    alignItems: 'flex-start',
+    justifyContent: 'center',
   },
   iconButton: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
+    width: 42,
+    height: 42,
+    borderRadius: 21,
     backgroundColor: colors.surface,
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  icon: {
-    color: colors.ink,
-    fontSize: 40,
-    fontWeight: '300',
-    lineHeight: 40,
-    marginTop: -4,
-  },
-  rightIcon: {
-    color: colors.ink,
-    fontSize: 24,
-  },
-  pressed: {
-    opacity: 0.62,
-    transform: [{ scale: 0.95 }],
   },
 });

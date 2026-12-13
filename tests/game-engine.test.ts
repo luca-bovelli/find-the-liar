@@ -3,7 +3,9 @@ import test from 'node:test';
 import { questionPairs } from '../src/content';
 import { parseQuestionSetJson } from '../src/content/importQuestionSet';
 import {
+  AVATAR_VARIANT_COUNT,
   appendRecentQuestion,
+  assignAvatars,
   beginAnswer,
   createRound,
   getMaxImpostors,
@@ -25,6 +27,8 @@ const settings: Settings = {
   impostorCount: 2,
   enabledCategoryIds: ['everyday'],
   hapticsEnabled: true,
+  language: 'en',
+  repeatMemorySize: 30,
 };
 
 function seededRandom(seed = 42): () => number {
@@ -37,14 +41,14 @@ function seededRandom(seed = 42): () => number {
 
 test('player validation catches the important setup errors', () => {
   assert.equal(validatePlayers(players), null);
-  assert.match(validatePlayers(players.slice(0, 2)) ?? '', /at least 3/i);
-  assert.match(
-    validatePlayers([...players.slice(0, 2), { id: 'p3', name: 'luca' }]) ?? '',
-    /unique/i,
+  assert.equal(validatePlayers(players.slice(0, 2)), 'tooFewPlayers');
+  assert.equal(
+    validatePlayers([...players.slice(0, 2), { id: 'p3', name: 'luca' }]),
+    'duplicatePlayerNames',
   );
-  assert.match(
-    validatePlayers([...players.slice(0, 2), { id: 'p3', name: '  ' }]) ?? '',
-    /name/i,
+  assert.equal(
+    validatePlayers([...players.slice(0, 2), { id: 'p3', name: '  ' }]),
+    'emptyPlayerName',
   );
 });
 
@@ -76,6 +80,81 @@ test('a round assigns unique impostors and compatible private questions', () => 
         : round.majorityQuestion,
     );
   }
+});
+
+test('every player receives a distinct avatar while enough variants exist', () => {
+  const round = createRound({
+    players,
+    settings,
+    recentlyUsedQuestionIds: [],
+    questionPairs,
+    random: seededRandom(3),
+  });
+
+  const indexes = players.map((player) => round.avatarIndexByPlayerId[player.id]);
+  assert.equal(indexes.length, players.length);
+  assert.equal(new Set(indexes).size, players.length);
+  for (const index of indexes) {
+    assert.ok(Number.isInteger(index));
+    assert.ok(index >= 0 && index < AVATAR_VARIANT_COUNT);
+  }
+});
+
+test('a provided avatar assignment carries into the round unchanged', () => {
+  const provided = { p1: 3, p2: 0, p3: 6, p4: 1, p5: 5 };
+  const round = createRound({
+    players,
+    settings,
+    recentlyUsedQuestionIds: [],
+    questionPairs,
+    avatarIndexByPlayerId: provided,
+    random: seededRandom(9),
+  });
+  assert.deepEqual(round.avatarIndexByPlayerId, provided);
+});
+
+test('assignAvatars keeps existing picks and fills gaps from unused variants', () => {
+  const existing = { p1: 2, p2: 7 };
+  const assignment = assignAvatars(
+    ['p1', 'p2', 'p3', 'p4'],
+    existing,
+    seededRandom(11),
+  );
+  assert.equal(assignment.p1, 2);
+  assert.equal(assignment.p2, 7);
+  const all = Object.values(assignment);
+  assert.equal(new Set(all).size, 4);
+  for (const index of all) {
+    assert.ok(index >= 0 && index < AVATAR_VARIANT_COUNT);
+  }
+});
+
+test('avatars cycle when the group is larger than the variant pool', () => {
+  const ids = Array.from({ length: AVATAR_VARIANT_COUNT + 5 }, (_, index) => `big-${index}`);
+  const assignment = assignAvatars(ids, {}, seededRandom(5));
+
+  for (const id of ids) {
+    const index = assignment[id];
+    assert.ok(Number.isInteger(index));
+    assert.ok(index >= 0 && index < AVATAR_VARIANT_COUNT);
+  }
+});
+
+test('a German round draws its questions from the pair translations', () => {
+  const round = createRound({
+    players,
+    settings: { ...settings, language: 'de' },
+    recentlyUsedQuestionIds: [],
+    questionPairs,
+    random: seededRandom(21),
+  });
+
+  const pair = questionPairs.find((candidate) => candidate.id === round.questionPairId);
+  assert.ok(pair?.translations?.de);
+  const germanQuestions = new Set(pair!.translations!.de!.questions);
+  assert.ok(germanQuestions.has(round.majorityQuestion));
+  assert.ok(germanQuestions.has(round.alternateQuestion));
+  assert.equal(round.placeholder, pair!.translations!.de!.placeholder ?? '');
 });
 
 test('answers remain private until the final player submits', () => {

@@ -69,8 +69,11 @@ Categories and their default enabled state are defined in
 
 ## Import question sets in the app
 
-Open **Settings → Import question set** and choose a `.json` file. Imported
-questions are stored locally and remain available after closing the app.
+Open **Settings → Import questions**. From there you can copy a ready-made AI
+prompt (paste it into any LLM to generate a valid question set) or pick a
+`.json` file directly. Imported questions are stored locally and remain
+available after closing the app. Custom categories show a share icon in
+Settings that exports them as re-importable JSON.
 
 - A question using an existing `categoryId` is appended to that category.
 - A category listed in the file is created if its ID does not exist yet.

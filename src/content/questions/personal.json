@@ -1,90 +1,1218 @@
 [
   {
-    "id": "personal_001",
+    "id": "confessions_001",
     "categoryId": "personal",
     "questions": [
-      "What is your worst habit?",
-      "Which habit in other people annoys you most?"
+      "Which chore do you secretly never actually finish?",
+      "Which chore do you only do when guests are coming?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a chore",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welche Hausarbeit wird bei dir nie wirklich fertig?",
+          "Welche Hausarbeit machst du nur, wenn Besuch kommt?"
+        ],
+        "placeholder": "Hausarbeit eingeben"
+      }
+    }
+  },
+  {
+    "id": "confessions_002",
+    "categoryId": "personal",
+    "questions": [
+      "Which show would you never admit to binge-watching?",
+      "Which show have you rewatched the most?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a show",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welche Serie würdest du niemals zugeben zu bingen?",
+          "Welche Serie hast du am öftesten geschaut?"
+        ],
+        "placeholder": "Serie eingeben"
+      }
+    }
+  },
+  {
+    "id": "confessions_003",
+    "categoryId": "personal",
+    "questions": [
+      "What snack do you hide from everyone else in the house?",
+      "What snack do you always buy way more of than you need?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a snack",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welchen Snack versteckst du vor allen anderen zu Hause?",
+          "Von welchem Snack kaufst du immer viel zu viel?"
+        ],
+        "placeholder": "Snack eingeben"
+      }
+    }
+  },
+  {
+    "id": "confessions_004",
+    "categoryId": "personal",
+    "questions": [
+      "What song do you skip if someone walks in?",
+      "What song do you have on repeat and never admit it?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a song",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welches Lied überspringst du, wenn jemand reinkommt?",
+          "Welches Lied hörst du in Dauerschleife, gibst es aber nie zu?"
+        ],
+        "placeholder": "Lied eingeben"
+      }
+    }
+  },
+  {
+    "id": "confessions_005",
+    "categoryId": "personal",
+    "questions": [
+      "What excuse do you use most for being late?",
+      "What excuse do you use most for skipping the gym?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter an excuse",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welche Ausrede benutzt du am häufigsten, wenn du zu spät kommst?",
+          "Welche Ausrede benutzt du am häufigsten, um das Fitnessstudio zu schwänzen?"
+        ],
+        "placeholder": "Ausrede eingeben"
+      }
+    }
+  },
+  {
+    "id": "confessions_006",
+    "categoryId": "personal",
+    "questions": [
+      "What's something you pretend to understand but don't?",
+      "What's something you pretend to enjoy but don't?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter an answer",
+    "translations": {
+      "de": {
+        "questions": [
+          "Was tust du so, als würdest du es verstehen, obwohl du es nicht tust?",
+          "Was tust du so, als würde es dir gefallen, obwohl es das nicht tut?"
+        ],
+        "placeholder": "Antwort eingeben"
+      }
+    }
+  },
+  {
+    "id": "confessions_007",
+    "categoryId": "personal",
+    "questions": [
+      "What's the last thing you'd be embarrassed to show in your search history?",
+      "What's the last thing you searched at 2am?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter an answer",
+    "translations": {
+      "de": {
+        "questions": [
+          "Was wäre dir peinlich, wenn jemand deinen Suchverlauf sehen würde?",
+          "Was hast du zuletzt nachts um 2 Uhr gegoogelt?"
+        ],
+        "placeholder": "Antwort eingeben"
+      }
+    }
+  },
+  {
+    "id": "confessions_008",
+    "categoryId": "personal",
+    "questions": [
+      "What app do you spend way too much time on?",
+      "What app do you keep deleting and redownloading?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter an app",
+    "translations": {
+      "de": {
+        "questions": [
+          "Auf welcher App verbringst du viel zu viel Zeit?",
+          "Welche App löschst du ständig und lädst sie wieder runter?"
+        ],
+        "placeholder": "App eingeben"
+      }
+    }
+  },
+  {
+    "id": "confessions_009",
+    "categoryId": "personal",
+    "questions": [
+      "What's a habit you've tried to quit and failed?",
+      "What's a habit you didn't know you had until someone pointed it out?"
     ],
     "answerType": "shortText",
     "placeholder": "Enter a habit",
-    "tags": ["habits"]
+    "translations": {
+      "de": {
+        "questions": [
+          "Welche Angewohnheit wolltest du dir schon abgewöhnen, aber es hat nicht geklappt?",
+          "Welche Angewohnheit hattest du, ohne es zu merken, bis dich jemand darauf hingewiesen hat?"
+        ],
+        "placeholder": "Angewohnheit eingeben"
+      }
+    }
   },
   {
-    "id": "personal_002",
+    "id": "confessions_010",
     "categoryId": "personal",
     "questions": [
-      "Who in this group would you trust with a secret?",
-      "Who in this group would accidentally reveal a secret?"
+      "What outfit do you wear way more than you'd admit?",
+      "What item of clothing have you had for way too long?"
     ],
-    "answerType": "name",
-    "placeholder": "Enter a player name",
-    "tags": ["group", "people"]
+    "answerType": "shortText",
+    "placeholder": "Enter a clothing item",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welches Outfit trägst du öfter, als du zugeben würdest?",
+          "Welches Kleidungsstück hast du schon viel zu lange?"
+        ],
+        "placeholder": "Kleidungsstück eingeben"
+      }
+    }
   },
   {
-    "id": "personal_003",
+    "id": "confessions_011",
     "categoryId": "personal",
     "questions": [
-      "How many times have you lied this week?",
-      "How many plans have you cancelled this month?"
+      "Which word do you always spell wrong?",
+      "Which word can you never pronounce confidently?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a word",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welches Wort schreibst du immer falsch?",
+          "Welches Wort kannst du nie sicher aussprechen?"
+        ],
+        "placeholder": "Wort eingeben"
+      }
+    }
+  },
+  {
+    "id": "confessions_012",
+    "categoryId": "personal",
+    "questions": [
+      "What's something in your fridge that's been there way too long?",
+      "What's something in your bag you forgot was in there?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter an item",
+    "translations": {
+      "de": {
+        "questions": [
+          "Was liegt in deinem Kühlschrank schon viel zu lange?",
+          "Was hast du in deiner Tasche, von dem du vergessen hattest, dass es da ist?"
+        ],
+        "placeholder": "Gegenstand eingeben"
+      }
+    }
+  },
+  {
+    "id": "confessions_013",
+    "categoryId": "personal",
+    "questions": [
+      "What's the weirdest symptom you've convinced yourself you had?",
+      "What's the weirdest thing you've googled about your own health?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter an answer",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welches seltsame Symptom hast du dir schon mal eingebildet?",
+          "Was hast du schon mal Seltsames über deine eigene Gesundheit gegoogelt?"
+        ],
+        "placeholder": "Antwort eingeben"
+      }
+    }
+  },
+  {
+    "id": "confessions_014",
+    "categoryId": "personal",
+    "questions": [
+      "What's your go-to excuse for not replying to a text?",
+      "What's your go-to excuse for cancelling plans?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter an excuse",
+    "translations": {
+      "de": {
+        "questions": [
+          "Was ist deine Standardausrede, wenn du nicht auf eine Nachricht antwortest?",
+          "Was ist deine Standardausrede, wenn du Pläne absagst?"
+        ],
+        "placeholder": "Ausrede eingeben"
+      }
+    }
+  },
+  {
+    "id": "confessions_015",
+    "categoryId": "personal",
+    "questions": [
+      "What's a food combo you love but hide from people?",
+      "What's a food you pretend to dislike but actually love?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a food",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welche Essenskombination liebst du, verheimlichst sie aber?",
+          "Welches Essen tust du so, als würdest du es hassen, obwohl du es liebst?"
+        ],
+        "placeholder": "Essen eingeben"
+      }
+    }
+  },
+  {
+    "id": "confessions_016",
+    "categoryId": "personal",
+    "questions": [
+      "Which skill on your CV is the most exaggerated?",
+      "Which hobby do you claim although you barely do it?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a skill",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welche Fähigkeit in deinem Lebenslauf ist am meisten übertrieben?",
+          "Welches Hobby gibst du an, obwohl du es kaum machst?"
+        ],
+        "placeholder": "Fähigkeit eingeben"
+      }
+    }
+  },
+  {
+    "id": "confessions_017",
+    "categoryId": "personal",
+    "questions": [
+      "What's a habit you only do when no one's watching?",
+      "What's a habit you'd be embarrassed to be filmed doing?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a habit",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welche Angewohnheit hast du nur, wenn niemand zuschaut?",
+          "Bei welcher Angewohnheit wäre es dir peinlich, gefilmt zu werden?"
+        ],
+        "placeholder": "Angewohnheit eingeben"
+      }
+    }
+  },
+  {
+    "id": "confessions_018",
+    "categoryId": "personal",
+    "questions": [
+      "What's a movie you cried at but told no one?",
+      "What's a movie you've watched more times than you'd admit?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a movie",
+    "translations": {
+      "de": {
+        "questions": [
+          "Bei welchem Film hast du geweint, es aber niemandem erzählt?",
+          "Welchen Film hast du öfter gesehen, als du zugeben würdest?"
+        ],
+        "placeholder": "Film eingeben"
+      }
+    }
+  },
+  {
+    "id": "confessions_019",
+    "categoryId": "personal",
+    "questions": [
+      "What's your most-used emoji that doesn't match how you feel?",
+      "What's the emoji you overuse in every text?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter an emoji",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welches Emoji benutzt du am meisten, obwohl es nicht zu deiner Stimmung passt?",
+          "Welches Emoji benutzt du in fast jeder Nachricht viel zu oft?"
+        ],
+        "placeholder": "Emoji eingeben"
+      }
+    }
+  },
+  {
+    "id": "confessions_020",
+    "categoryId": "personal",
+    "questions": [
+      "What's a task you keep saying \"tomorrow\" about?",
+      "What's an email you've been avoiding replying to?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter an answer",
+    "translations": {
+      "de": {
+        "questions": [
+          "Bei welcher Aufgabe sagst du ständig \"morgen mache ich es\"?",
+          "Auf welche E-Mail antwortest du seit Ewigkeiten nicht?"
+        ],
+        "placeholder": "Antwort eingeben"
+      }
+    }
+  },
+  {
+    "id": "confessions_021",
+    "categoryId": "personal",
+    "questions": [
+      "Which food do you claim to like just to be polite?",
+      "Which drink do you order just to seem sophisticated?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a food",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welches Essen magst du angeblich nur aus Höflichkeit?",
+          "Welches Getränk bestellst du nur, um kultiviert zu wirken?"
+        ],
+        "placeholder": "Essen eingeben"
+      }
+    }
+  },
+  {
+    "id": "confessions_022",
+    "categoryId": "personal",
+    "questions": [
+      "What's your comfort snack for a bad day?",
+      "What's your comfort food when you're stressed?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a snack",
+    "translations": {
+      "de": {
+        "questions": [
+          "Was ist dein Trost-Snack an einem schlechten Tag?",
+          "Was ist dein Trostessen, wenn du gestresst bist?"
+        ],
+        "placeholder": "Snack eingeben"
+      }
+    }
+  },
+  {
+    "id": "confessions_023",
+    "categoryId": "personal",
+    "questions": [
+      "What's a small thing you're weirdly competitive about?",
+      "What's a small thing you always have to win at?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter an answer",
+    "translations": {
+      "de": {
+        "questions": [
+          "Bei welcher Kleinigkeit bist du seltsam ehrgeizig?",
+          "Bei welcher Kleinigkeit musst du immer gewinnen?"
+        ],
+        "placeholder": "Antwort eingeben"
+      }
+    }
+  },
+  {
+    "id": "confessions_024",
+    "categoryId": "personal",
+    "questions": [
+      "What's a nickname you secretly like being called?",
+      "What's a nickname you pretend to hate but actually like?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a nickname",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welchen Spitznamen magst du heimlich?",
+          "Welchen Spitznamen tust du so, als würdest du ihn hassen, magst ihn aber eigentlich?"
+        ],
+        "placeholder": "Spitzname eingeben"
+      }
+    }
+  },
+  {
+    "id": "confessions_025",
+    "categoryId": "personal",
+    "questions": [
+      "What's the last thing you bought that you regret?",
+      "What's the last thing you bought on impulse?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter an item",
+    "translations": {
+      "de": {
+        "questions": [
+          "Was hast du zuletzt gekauft und es bereut?",
+          "Was hast du zuletzt spontan gekauft?"
+        ],
+        "placeholder": "Gegenstand eingeben"
+      }
+    }
+  },
+  {
+    "id": "confessions_026",
+    "categoryId": "personal",
+    "questions": [
+      "Which body part do you always forget when applying sunscreen?",
+      "Which body part do mosquitoes always find on you?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a body part",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welche Körperstelle vergisst du beim Eincremen immer?",
+          "Welche Körperstelle finden die Mücken bei dir immer?"
+        ],
+        "placeholder": "Körperstelle eingeben"
+      }
+    }
+  },
+  {
+    "id": "confessions_027",
+    "categoryId": "personal",
+    "questions": [
+      "What's the notification you always swipe away without reading?",
+      "What's the app you have the most unread notifications on?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter an app",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welche Benachrichtigung wischst du immer weg, ohne sie zu lesen?",
+          "Bei welcher App hast du die meisten ungelesenen Benachrichtigungen?"
+        ],
+        "placeholder": "App eingeben"
+      }
+    }
+  },
+  {
+    "id": "confessions_028",
+    "categoryId": "personal",
+    "questions": [
+      "What's a trend you secretly followed but wouldn't admit?",
+      "What's a trend you're embarrassed you used to love?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a trend",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welchen Trend hast du heimlich mitgemacht, würdest es aber nie zugeben?",
+          "Welcher Trend ist dir peinlich, den du früher geliebt hast?"
+        ],
+        "placeholder": "Trend eingeben"
+      }
+    }
+  },
+  {
+    "id": "confessions_029",
+    "categoryId": "personal",
+    "questions": [
+      "What's the accessory you never leave home without?",
+      "What's the one thing you always double back home to grab?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter an item",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welches Accessoire nimmst du nie ohne mit?",
+          "Wegen welcher Sache drehst du immer nochmal um?"
+        ],
+        "placeholder": "Gegenstand eingeben"
+      }
+    }
+  },
+  {
+    "id": "confessions_030",
+    "categoryId": "personal",
+    "questions": [
+      "Which piece of clothing do you own way too many of?",
+      "Which piece of clothing can you never find when you need it?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a clothing item",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welches Kleidungsstück besitzt du in viel zu großen Mengen?",
+          "Welches Kleidungsstück findest du nie, wenn du es brauchst?"
+        ],
+        "placeholder": "Kleidungsstück eingeben"
+      }
+    }
+  },
+  {
+    "id": "confessions_031",
+    "categoryId": "personal",
+    "questions": [
+      "What's the guilty pleasure snack you eat straight from the container?",
+      "What's the snack you always finish before anyone notices?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a snack",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welchen Snack isst du mit schlechtem Gewissen direkt aus der Packung?",
+          "Welchen Snack isst du immer komplett auf, bevor es jemand merkt?"
+        ],
+        "placeholder": "Snack eingeben"
+      }
+    }
+  },
+  {
+    "id": "confessions_032",
+    "categoryId": "personal",
+    "questions": [
+      "How many hours of sleep do you actually get on weeknights?",
+      "How many hours of sleep do you claim to get?"
     ],
     "answerType": "number",
     "placeholder": "Enter a number",
-    "tags": ["number", "confession"]
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie viele Stunden schläfst du unter der Woche wirklich?",
+          "Wie viele Stunden Schlaf behauptest du zu bekommen?"
+        ],
+        "placeholder": "Zahl eingeben"
+      }
+    }
   },
   {
-    "id": "personal_004",
+    "id": "confessions_033",
     "categoryId": "personal",
     "questions": [
-      "Which personality trait are you most proud of?",
-      "Which personality trait gets you into trouble?"
+      "How many times did you hit snooze this morning?",
+      "How many alarms do you set to actually get up?"
     ],
-    "answerType": "shortText",
-    "placeholder": "Enter a trait",
-    "tags": ["personality"]
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie oft hast du heute Morgen auf Schlummern gedrückt?",
+          "Wie viele Wecker stellst du dir, um wirklich aufzustehen?"
+        ],
+        "placeholder": "Zahl eingeben"
+      }
+    }
   },
   {
-    "id": "personal_005",
+    "id": "confessions_034",
     "categoryId": "personal",
     "questions": [
-      "What do people usually misunderstand about you?",
-      "What do you pretend not to care about?"
+      "How many times have you laughed at a joke you didn't get this week?",
+      "How many times have you claimed 'sorry, just saw this' this week?"
     ],
-    "answerType": "shortText",
-    "placeholder": "Keep it short",
-    "tags": ["honesty"]
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie oft hast du diese Woche über einen Witz gelacht, den du nicht verstanden hast?",
+          "Wie oft hast du diese Woche 'sorry, hab's gerade erst gesehen' geschrieben?"
+        ],
+        "placeholder": "Zahl eingeben"
+      }
+    }
   },
   {
-    "id": "personal_006",
+    "id": "confessions_035",
     "categoryId": "personal",
     "questions": [
-      "How confident are you in a room full of strangers?",
-      "How good are you at hiding when you dislike someone?"
+      "How many times have you said \"I'm on my way\" while still at home this month?",
+      "How many plans have you cancelled last minute this month?"
     ],
-    "answerType": "rating",
-    "placeholder": "Rate from 1 to 10",
-    "tags": ["rating", "social"]
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie oft hast du diesen Monat \"Ich bin gleich da\" gesagt, obwohl du noch zu Hause warst?",
+          "Wie viele Pläne hast du diesen Monat kurzfristig abgesagt?"
+        ],
+        "placeholder": "Zahl eingeben"
+      }
+    }
   },
   {
-    "id": "personal_007",
+    "id": "confessions_036",
     "categoryId": "personal",
     "questions": [
-      "Which compliment do you remember most clearly?",
-      "Which criticism do you remember most clearly?"
+      "How many photos of yourself have you deleted this month?",
+      "How many attempts did your last posted selfie take?"
     ],
-    "answerType": "shortText",
-    "placeholder": "Enter a short answer",
-    "tags": ["memory"]
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie viele Fotos von dir hast du diesen Monat gelöscht?",
+          "Wie viele Versuche hat dein letztes gepostetes Selfie gebraucht?"
+        ],
+        "placeholder": "Zahl eingeben"
+      }
+    }
   },
   {
-    "id": "personal_008",
+    "id": "confessions_037",
     "categoryId": "personal",
     "questions": [
-      "Who in this group would handle fame best?",
-      "Who in this group would let fame go to their head?"
+      "How many days can you go without washing your hair?",
+      "How many days can you rewear the same pair of jeans?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie viele Tage hältst du es ohne Haare waschen aus?",
+          "Wie viele Tage trägst du dieselbe Jeans hintereinander?"
+        ],
+        "placeholder": "Zahl eingeben"
+      }
+    }
+  },
+  {
+    "id": "confessions_038",
+    "categoryId": "personal",
+    "questions": [
+      "How many selfies did you take before posting your last one?",
+      "How many times did you retake your last profile picture?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie viele Selfies hast du gemacht, bevor du das letzte gepostet hast?",
+          "Wie oft hast du dein letztes Profilbild neu gemacht?"
+        ],
+        "placeholder": "Zahl eingeben"
+      }
+    }
+  },
+  {
+    "id": "confessions_039",
+    "categoryId": "personal",
+    "questions": [
+      "How many times have you pretended to text someone to avoid a conversation?",
+      "How many times have you fake-laughed at a joke this week?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie oft hast du schon so getan, als würdest du schreiben, um einem Gespräch zu entkommen?",
+          "Wie oft hast du diese Woche über einen Witz falsch gelacht?"
+        ],
+        "placeholder": "Zahl eingeben"
+      }
+    }
+  },
+  {
+    "id": "confessions_040",
+    "categoryId": "personal",
+    "questions": [
+      "How many unfinished books are on your nightstand?",
+      "How many unfinished shows are in your watchlist?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie viele angefangene Bücher liegen auf deinem Nachttisch?",
+          "Wie viele angefangene Serien stehen auf deiner Watchlist?"
+        ],
+        "placeholder": "Zahl eingeben"
+      }
+    }
+  },
+  {
+    "id": "confessions_041",
+    "categoryId": "personal",
+    "questions": [
+      "How many times did you check your phone in the last hour?",
+      "How many times did you check the time in the last hour?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie oft hast du in der letzten Stunde auf dein Handy geschaut?",
+          "Wie oft hast du in der letzten Stunde auf die Uhrzeit geschaut?"
+        ],
+        "placeholder": "Zahl eingeben"
+      }
+    }
+  },
+  {
+    "id": "confessions_042",
+    "categoryId": "personal",
+    "questions": [
+      "How many white lies have you told this week?",
+      "How many compliments have you given that you didn't fully mean this week?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie viele Notlügen hast du diese Woche erzählt?",
+          "Wie viele Komplimente hast du diese Woche gemacht, die du nicht ganz ernst gemeint hast?"
+        ],
+        "placeholder": "Zahl eingeben"
+      }
+    }
+  },
+  {
+    "id": "confessions_043",
+    "categoryId": "personal",
+    "questions": [
+      "How many photos are on your phone you'll never look at again?",
+      "How many apps on your phone haven't been opened in a year?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie viele Fotos hast du auf dem Handy, die du nie wieder anschaust?",
+          "Wie viele Apps hast du seit einem Jahr nicht mehr geöffnet?"
+        ],
+        "placeholder": "Zahl eingeben"
+      }
+    }
+  },
+  {
+    "id": "confessions_044",
+    "categoryId": "personal",
+    "questions": [
+      "How many times have you googled yourself?",
+      "How many times have you googled someone you just met?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie oft hast du schon dich selbst gegoogelt?",
+          "Wie oft hast du schon jemanden gegoogelt, den du gerade erst kennengelernt hast?"
+        ],
+        "placeholder": "Zahl eingeben"
+      }
+    }
+  },
+  {
+    "id": "confessions_045",
+    "categoryId": "personal",
+    "questions": [
+      "How many minutes does it actually take you to get ready?",
+      "How many minutes do you tell people it takes you to get ready?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie viele Minuten brauchst du wirklich, um fertig zu werden?",
+          "Wie viele Minuten erzählst du anderen, dass du zum Fertigwerden brauchst?"
+        ],
+        "placeholder": "Zahl eingeben"
+      }
+    }
+  },
+  {
+    "id": "confessions_046",
+    "categoryId": "personal",
+    "questions": [
+      "Who in this group checks their reflection the most?",
+      "Who in this group takes the most selfies?"
     ],
     "answerType": "name",
     "placeholder": "Enter a player name",
-    "tags": ["group", "people"]
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe schaut am häufigsten in den Spiegel?",
+          "Wer in dieser Gruppe macht die meisten Selfies?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "confessions_047",
+    "categoryId": "personal",
+    "questions": [
+      "Who in this group is most likely to already know all the gossip?",
+      "Who in this group is most likely to start the gossip?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a player name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe kennt garantiert schon den neuesten Tratsch?",
+          "Wer in dieser Gruppe bringt den Tratsch garantiert ins Rollen?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "confessions_048",
+    "categoryId": "personal",
+    "questions": [
+      "Who in this group has the messiest phone home screen?",
+      "Who in this group has the messiest car?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a player name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe hat den unordentlichsten Homescreen?",
+          "Wer in dieser Gruppe hat das unordentlichste Auto?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "confessions_049",
+    "categoryId": "personal",
+    "questions": [
+      "Who in this group is most likely to reply to a text a week later?",
+      "Who in this group is most likely to leave you on read?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a player name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe antwortet garantiert erst eine Woche später auf Nachrichten?",
+          "Wer in dieser Gruppe lässt dich garantiert auf \"gelesen\" sitzen?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "confessions_050",
+    "categoryId": "personal",
+    "questions": [
+      "Who in this group stalks other people's profiles the most?",
+      "Who in this group always knows the drama first?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a player name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe stalkt am meisten fremde Profile?",
+          "Wer in dieser Gruppe kennt jedes Drama zuerst?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "confessions_051",
+    "categoryId": "personal",
+    "questions": [
+      "Who in this group is most likely to fake being sick to skip something?",
+      "Who in this group is most likely to cancel plans last minute?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a player name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe täuscht garantiert mal Krankheit vor, um etwas auszulassen?",
+          "Wer in dieser Gruppe sagt garantiert kurzfristig Pläne ab?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "confessions_052",
+    "categoryId": "personal",
+    "questions": [
+      "Who in this group is glued to their phone at the dinner table?",
+      "Who in this group checks their phone the most during a movie?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a player name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe klebt am Handy, sogar beim Essen?",
+          "Wer in dieser Gruppe schaut während eines Films am häufigsten aufs Handy?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "confessions_053",
+    "categoryId": "personal",
+    "questions": [
+      "Who in this group is the worst at keeping a secret?",
+      "Who in this group asks the most nosy questions?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a player name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe kann am schlechtesten ein Geheimnis für sich behalten?",
+          "Wer in dieser Gruppe stellt die neugierigsten Fragen?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "confessions_054",
+    "categoryId": "personal",
+    "questions": [
+      "Who in this group is most likely to reread their own texts before sending?",
+      "Who in this group is most likely to overthink a text reply?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a player name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe liest seine eigenen Nachrichten garantiert mehrfach durch, bevor er sie abschickt?",
+          "Wer in dieser Gruppe denkt garantiert am längsten über eine Antwort nach?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "confessions_055",
+    "categoryId": "personal",
+    "questions": [
+      "Who in this group has the most embarrassing search history?",
+      "Who in this group has the most tabs open right now?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a player name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe hat den peinlichsten Suchverlauf?",
+          "Wer in dieser Gruppe hat gerade die meisten Tabs offen?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "confessions_056",
+    "categoryId": "personal",
+    "questions": [
+      "Who in this group is secretly the most competitive?",
+      "Who in this group hates losing the most?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a player name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe ist heimlich am ehrgeizigsten?",
+          "Wer in dieser Gruppe hasst es am meisten zu verlieren?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "confessions_057",
+    "categoryId": "personal",
+    "questions": [
+      "Who in this group is most likely to lie about being \"on my way\"?",
+      "Who in this group is most likely to show up late?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a player name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe behauptet garantiert \"bin gleich da\", obwohl das nicht stimmt?",
+          "Wer in dieser Gruppe kommt garantiert zu spät?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "confessions_058",
+    "categoryId": "personal",
+    "questions": [
+      "Who in this group can keep a straight face the longest?",
+      "Who in this group breaks first when everyone's trying not to laugh?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a player name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe hält am längsten eine ernste Miene?",
+          "Wer in dieser Gruppe lacht als Erstes los, wenn keiner lachen soll?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "confessions_059",
+    "categoryId": "personal",
+    "questions": [
+      "Who in this group is the pickiest eater?",
+      "Who in this group always orders the same thing at a restaurant?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a player name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe ist am wählerischsten beim Essen?",
+          "Wer in dieser Gruppe bestellt im Restaurant immer dasselbe?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "confessions_060",
+    "categoryId": "personal",
+    "questions": [
+      "Who in this group takes the longest to get ready?",
+      "Who in this group is always the last one ready?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a player name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe braucht am längsten, um fertig zu werden?",
+          "Wer in dieser Gruppe ist immer als Letztes fertig?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "confessions_061",
+    "categoryId": "personal",
+    "questions": [
+      "Who in this group is most likely to talk to themselves out loud?",
+      "Who in this group is most likely to narrate what they're doing?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a player name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe redet garantiert laut mit sich selbst?",
+          "Wer in dieser Gruppe kommentiert garantiert laut, was er gerade tut?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "confessions_062",
+    "categoryId": "personal",
+    "questions": [
+      "Who in this group apologizes the most for no reason?",
+      "Who in this group says thank you to self-checkout machines?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a player name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe entschuldigt sich am meisten ohne Grund?",
+          "Wer in dieser Gruppe bedankt sich bei Selbstbedienungskassen?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "confessions_063",
+    "categoryId": "personal",
+    "questions": [
+      "Who in this group would forget their own birthday?",
+      "Who in this group is the worst at remembering dates?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a player name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe würde seinen eigenen Geburtstag vergessen?",
+          "Wer in dieser Gruppe kann sich Termine am schlechtesten merken?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
+  },
+  {
+    "id": "confessions_064",
+    "categoryId": "personal",
+    "questions": [
+      "Who in this group is most likely to still be asleep right now given the chance?",
+      "Who in this group hits snooze the most?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a player name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe würde jetzt gerade am liebsten noch schlafen?",
+          "Wer in dieser Gruppe drückt am häufigsten auf Schlummern?"
+        ],
+        "placeholder": "Namen eingeben"
+      }
+    }
   }
 ]

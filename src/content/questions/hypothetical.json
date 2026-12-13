@@ -1,90 +1,1218 @@
 [
   {
-    "id": "hypothetical_001",
+    "id": "whatif_001",
     "categoryId": "hypothetical",
     "questions": [
-      "Which animal would make the best unusual pet?",
-      "Which animal would you least want to encounter alone?"
+      "Which animal would you want as a bodyguard?",
+      "Which animal would you least want to run into in a dark alley?"
     ],
     "answerType": "shortText",
     "placeholder": "Enter an animal",
-    "tags": ["animals"]
+    "translations": {
+      "de": {
+        "questions": [
+          "Welches Tier hättest du gern als Leibwächter?",
+          "Welchem Tier würdest du in einer dunklen Gasse am wenigsten begegnen wollen?"
+        ],
+        "placeholder": "Gib ein Tier ein"
+      }
+    }
   },
   {
-    "id": "hypothetical_002",
+    "id": "whatif_002",
     "categoryId": "hypothetical",
     "questions": [
-      "Which country would you move to for one year?",
-      "Which country would you choose for a surprise holiday?"
+      "Which animal would you want as a roommate?",
+      "Which animal would you want as a co-pilot on a road trip?"
     ],
     "answerType": "shortText",
-    "placeholder": "Enter a country",
-    "tags": ["travel"]
+    "placeholder": "Enter an animal",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welches Tier hättest du gern als Mitbewohner?",
+          "Welches Tier hättest du gern als Co-Pilot auf einem Roadtrip?"
+        ],
+        "placeholder": "Gib ein Tier ein"
+      }
+    }
   },
   {
-    "id": "hypothetical_003",
+    "id": "whatif_003",
     "categoryId": "hypothetical",
     "questions": [
-      "Which celebrity would you want on your quiz team?",
-      "Which celebrity would survive longest on a desert island?"
-    ],
-    "answerType": "name",
-    "placeholder": "Enter a name",
-    "tags": ["people"]
-  },
-  {
-    "id": "hypothetical_004",
-    "categoryId": "hypothetical",
-    "questions": [
-      "How many years of your life would you trade to become rich today?",
-      "How many years could you live without social media for a million euros?"
-    ],
-    "answerType": "number",
-    "placeholder": "Enter a number",
-    "tags": ["number", "money"]
-  },
-  {
-    "id": "hypothetical_005",
-    "categoryId": "hypothetical",
-    "questions": [
-      "Which fictional world would you want to live in?",
-      "Which fictional world would be the most dangerous to visit?"
+      "Which animal would you trust to drive the getaway car?",
+      "Which animal would make the best lookout for a heist?"
     ],
     "answerType": "shortText",
-    "placeholder": "Enter a fictional world",
-    "tags": ["fiction"]
+    "placeholder": "Enter an animal",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welchem Tier würdest du zutrauen, das Fluchtauto zu fahren?",
+          "Welches Tier wäre die beste Wache bei einem Raubüberfall?"
+        ],
+        "placeholder": "Gib ein Tier ein"
+      }
+    }
   },
   {
-    "id": "hypothetical_006",
+    "id": "whatif_004",
     "categoryId": "hypothetical",
     "questions": [
-      "What superpower would improve your daily life most?",
-      "What superpower would be easiest to misuse?"
-    ],
-    "answerType": "shortText",
-    "placeholder": "Enter a superpower",
-    "tags": ["superpowers"]
-  },
-  {
-    "id": "hypothetical_007",
-    "categoryId": "hypothetical",
-    "questions": [
-      "How much money would convince you to shave your head?",
-      "How much money would convince you to delete every social account?"
-    ],
-    "answerType": "shortText",
-    "placeholder": "Enter an amount",
-    "tags": ["money"]
-  },
-  {
-    "id": "hypothetical_008",
-    "categoryId": "hypothetical",
-    "questions": [
-      "Which object would you take to a desert island?",
-      "Which object in this room would make the best weapon?"
+      "Which object in your home would you grab first in a fire?",
+      "Which object in your home would fetch the most money at a pawn shop?"
     ],
     "answerType": "shortText",
     "placeholder": "Enter an object",
-    "tags": ["objects"]
+    "translations": {
+      "de": {
+        "questions": [
+          "Welchen Gegenstand aus deiner Wohnung würdest du bei einem Feuer zuerst retten?",
+          "Welcher Gegenstand aus deiner Wohnung würde im Pfandhaus am meisten bringen?"
+        ],
+        "placeholder": "Gib einen Gegenstand ein"
+      }
+    }
+  },
+  {
+    "id": "whatif_005",
+    "categoryId": "hypothetical",
+    "questions": [
+      "Which object in your home would survive a nuclear blast?",
+      "Which object in your home would you want to be reincarnated as?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter an object",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welcher Gegenstand aus deiner Wohnung würde eine Atombombe überstehen?",
+          "Als welcher Gegenstand aus deiner Wohnung würdest du gern wiedergeboren werden?"
+        ],
+        "placeholder": "Gib einen Gegenstand ein"
+      }
+    }
+  },
+  {
+    "id": "whatif_006",
+    "categoryId": "hypothetical",
+    "questions": [
+      "Which superpower would be the most annoying to actually have?",
+      "Which superpower would you use only for pranks?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a superpower",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welche Superkraft wäre im echten Leben am nervigsten?",
+          "Welche Superkraft würdest du nur für Streiche benutzen?"
+        ],
+        "placeholder": "Gib eine Superkraft ein"
+      }
+    }
+  },
+  {
+    "id": "whatif_007",
+    "categoryId": "hypothetical",
+    "questions": [
+      "Which superpower would make you the most money?",
+      "Which superpower would help you win every game show?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a superpower",
+    "translations": {
+      "de": {
+        "questions": [
+          "Mit welcher Superkraft würdest du am meisten Geld verdienen?",
+          "Welche Superkraft würde dir helfen, jede Gameshow zu gewinnen?"
+        ],
+        "placeholder": "Gib eine Superkraft ein"
+      }
+    }
+  },
+  {
+    "id": "whatif_008",
+    "categoryId": "hypothetical",
+    "questions": [
+      "Which sense would you give up to gain a superpower?",
+      "Which sense would you miss the least if you lost it tomorrow?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a sense",
+    "translations": {
+      "de": {
+        "questions": [
+          "Auf welchen Sinn würdest du verzichten, um eine Superkraft zu bekommen?",
+          "Welchen Sinn würdest du am wenigsten vermissen, wenn du ihn morgen verlieren würdest?"
+        ],
+        "placeholder": "Gib einen Sinn ein"
+      }
+    }
+  },
+  {
+    "id": "whatif_009",
+    "categoryId": "hypothetical",
+    "questions": [
+      "Which item would make the best weapon in a zombie apocalypse?",
+      "Which item in your house would be your last-resort weapon?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter an item",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welcher Gegenstand wäre die beste Waffe in einer Zombie-Apokalypse?",
+          "Welcher Gegenstand in deiner Wohnung wäre deine letzte Notfallwaffe?"
+        ],
+        "placeholder": "Gib einen Gegenstand ein"
+      }
+    }
+  },
+  {
+    "id": "whatif_010",
+    "categoryId": "hypothetical",
+    "questions": [
+      "Which video game would you least want to be trapped inside?",
+      "Which video game world would be the most dangerous to get stuck in?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a video game",
+    "translations": {
+      "de": {
+        "questions": [
+          "In welchem Videospiel würdest du am wenigsten gern feststecken?",
+          "Welche Videospielwelt wäre am gefährlichsten, wenn du darin feststecken würdest?"
+        ],
+        "placeholder": "Gib ein Videospiel ein"
+      }
+    }
+  },
+  {
+    "id": "whatif_011",
+    "categoryId": "hypothetical",
+    "questions": [
+      "Which fictional country would you want to rule?",
+      "Which fictional country would be the easiest to invade?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a country",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welches fiktive Land würdest du gern regieren?",
+          "Welches fiktive Land wäre am leichtesten zu erobern?"
+        ],
+        "placeholder": "Gib ein Land ein"
+      }
+    }
+  },
+  {
+    "id": "whatif_012",
+    "categoryId": "hypothetical",
+    "questions": [
+      "Which historical era would you want to live in?",
+      "Which historical era would be the hardest to survive?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter an era",
+    "translations": {
+      "de": {
+        "questions": [
+          "In welcher historischen Epoche würdest du gern leben?",
+          "Welche historische Epoche wäre am schwersten zu überleben?"
+        ],
+        "placeholder": "Gib eine Epoche ein"
+      }
+    }
+  },
+  {
+    "id": "whatif_013",
+    "categoryId": "hypothetical",
+    "questions": [
+      "Which planet would you want to retire on?",
+      "Which planet would be the worst to get stranded on?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a planet",
+    "translations": {
+      "de": {
+        "questions": [
+          "Auf welchem Planeten würdest du gern deinen Ruhestand verbringen?",
+          "Auf welchem Planeten würde man am schlimmsten stranden?"
+        ],
+        "placeholder": "Gib einen Planeten ein"
+      }
+    }
+  },
+  {
+    "id": "whatif_014",
+    "categoryId": "hypothetical",
+    "questions": [
+      "Which job would you want if money didn't matter?",
+      "Which job would you be terrible at?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a job",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welchen Beruf hättest du, wenn Geld keine Rolle spielen würde?",
+          "In welchem Beruf wärst du grottenschlecht?"
+        ],
+        "placeholder": "Gib einen Beruf ein"
+      }
+    }
+  },
+  {
+    "id": "whatif_015",
+    "categoryId": "hypothetical",
+    "questions": [
+      "Which everyday object would you want to gain a mind of its own?",
+      "Which everyday object would be the scariest to become sentient?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter an object",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welcher Alltagsgegenstand sollte deiner Meinung nach einen eigenen Willen bekommen?",
+          "Welcher Alltagsgegenstand wäre am gruseligsten, wenn er plötzlich denken könnte?"
+        ],
+        "placeholder": "Gib einen Gegenstand ein"
+      }
+    }
+  },
+  {
+    "id": "whatif_016",
+    "categoryId": "hypothetical",
+    "questions": [
+      "Which household appliance would win in a fight?",
+      "Which household appliance is most likely to secretly plot against you?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter an appliance",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welches Haushaltsgerät würde einen Kampf gewinnen?",
+          "Welches Haushaltsgerät plant am ehesten heimlich etwas gegen dich?"
+        ],
+        "placeholder": "Gib ein Haushaltsgerät ein"
+      }
+    }
+  },
+  {
+    "id": "whatif_017",
+    "categoryId": "hypothetical",
+    "questions": [
+      "Which animal would you want fighting alongside you in a battle?",
+      "Which animal would you least want as your arch-nemesis?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter an animal",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welches Tier hättest du gern an deiner Seite in einer Schlacht?",
+          "Welches Tier wäre als Erzfeind am schlimmsten?"
+        ],
+        "placeholder": "Gib ein Tier ein"
+      }
+    }
+  },
+  {
+    "id": "whatif_018",
+    "categoryId": "hypothetical",
+    "questions": [
+      "Which mythical creature would you want as a pet?",
+      "Which mythical creature would you least want living in your basement?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a creature",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welches mythische Wesen hättest du gern als Haustier?",
+          "Welches mythische Wesen würdest du am wenigsten im Keller haben wollen?"
+        ],
+        "placeholder": "Gib ein Wesen ein"
+      }
+    }
+  },
+  {
+    "id": "whatif_019",
+    "categoryId": "hypothetical",
+    "questions": [
+      "Which dessert would you want unlimited amounts of for life?",
+      "Which dessert would you never want to see again?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a dessert",
+    "translations": {
+      "de": {
+        "questions": [
+          "Von welchem Dessert hättest du gern unbegrenzt viel für den Rest deines Lebens?",
+          "Welches Dessert möchtest du nie wieder sehen?"
+        ],
+        "placeholder": "Gib ein Dessert ein"
+      }
+    }
+  },
+  {
+    "id": "whatif_020",
+    "categoryId": "hypothetical",
+    "questions": [
+      "Which weather event would you want the power to control?",
+      "Which weather event would be the most terrifying to get caught in?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a weather event",
+    "translations": {
+      "de": {
+        "questions": [
+          "Über welches Wetterphänomen hättest du gern die Kontrolle?",
+          "Welches Wetterphänomen wäre am beängstigendsten, wenn du mittendrin wärst?"
+        ],
+        "placeholder": "Gib ein Wetterphänomen ein"
+      }
+    }
+  },
+  {
+    "id": "whatif_021",
+    "categoryId": "hypothetical",
+    "questions": [
+      "Which board game would you want your life to be based on?",
+      "Which board game would be the most stressful to actually live inside?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a board game",
+    "translations": {
+      "de": {
+        "questions": [
+          "Auf welchem Brettspiel sollte dein Leben basieren?",
+          "In welchem Brettspiel wäre das echte Leben am stressigsten?"
+        ],
+        "placeholder": "Gib ein Brettspiel ein"
+      }
+    }
+  },
+  {
+    "id": "whatif_022",
+    "categoryId": "hypothetical",
+    "questions": [
+      "Which sport would you want to secretly be a professional at?",
+      "Which sport would be the most embarrassing to be terrible at on live TV?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a sport",
+    "translations": {
+      "de": {
+        "questions": [
+          "In welcher Sportart wärst du gern heimlich Profi?",
+          "In welcher Sportart wäre es am peinlichsten, live im Fernsehen zu versagen?"
+        ],
+        "placeholder": "Gib eine Sportart ein"
+      }
+    }
+  },
+  {
+    "id": "whatif_023",
+    "categoryId": "hypothetical",
+    "questions": [
+      "Which spy gadget would you want to own?",
+      "Which spy gadget would be the most dangerous in the wrong hands?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a gadget",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welches Spionage-Gadget hättest du gern?",
+          "Welches Spionage-Gadget wäre in den falschen Händen am gefährlichsten?"
+        ],
+        "placeholder": "Gib ein Gadget ein"
+      }
+    }
+  },
+  {
+    "id": "whatif_024",
+    "categoryId": "hypothetical",
+    "questions": [
+      "Which item of clothing would you want to grant you invisibility?",
+      "Which item of clothing would you want to grant you flight?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter an item of clothing",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welches Kleidungsstück sollte dich unsichtbar machen?",
+          "Welches Kleidungsstück sollte dir das Fliegen ermöglichen?"
+        ],
+        "placeholder": "Gib ein Kleidungsstück ein"
+      }
+    }
+  },
+  {
+    "id": "whatif_025",
+    "categoryId": "hypothetical",
+    "questions": [
+      "Which room in your house would you want to turn into a portal to another dimension?",
+      "Which room in your house would be the scariest to get trapped in overnight?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a room",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welchen Raum in deiner Wohnung würdest du gern in ein Portal zu einer anderen Dimension verwandeln?",
+          "In welchem Raum deiner Wohnung wäre es am gruseligsten, über Nacht eingesperrt zu sein?"
+        ],
+        "placeholder": "Gib einen Raum ein"
+      }
+    }
+  },
+  {
+    "id": "whatif_026",
+    "categoryId": "hypothetical",
+    "questions": [
+      "Which vehicle would you want as your personal getaway car?",
+      "Which vehicle would be the worst to get stuck in during a flood?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a vehicle",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welches Fahrzeug hättest du gern als dein persönliches Fluchtfahrzeug?",
+          "In welchem Fahrzeug wäre es bei einer Überschwemmung am schlimmsten festzustecken?"
+        ],
+        "placeholder": "Gib ein Fahrzeug ein"
+      }
+    }
+  },
+  {
+    "id": "whatif_027",
+    "categoryId": "hypothetical",
+    "questions": [
+      "Which holiday would you want to last an entire year?",
+      "Which holiday would be the most chaotic if everyone went all out?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a holiday",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welcher Feiertag sollte das ganze Jahr über dauern?",
+          "Welcher Feiertag wäre am chaotischsten, wenn alle komplett übertreiben würden?"
+        ],
+        "placeholder": "Gib einen Feiertag ein"
+      }
+    }
+  },
+  {
+    "id": "whatif_028",
+    "categoryId": "hypothetical",
+    "questions": [
+      "Which fictional villain would you want on your side in a fight?",
+      "Which fictional villain would be the most annoying roommate?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a villain",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welchen fiktiven Bösewicht hättest du gern auf deiner Seite in einem Kampf?",
+          "Welcher fiktive Bösewicht wäre der nervigste Mitbewohner?"
+        ],
+        "placeholder": "Gib einen Bösewicht ein"
+      }
+    }
+  },
+  {
+    "id": "whatif_029",
+    "categoryId": "hypothetical",
+    "questions": [
+      "Which type of natural disaster would you want the power to summon?",
+      "Which type of natural disaster would be the hardest to convincingly fake surviving?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a type of disaster",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welche Art von Naturkatastrophe hättest du gern die Macht herbeizurufen?",
+          "Bei welcher Art von Naturkatastrophe wäre es am schwersten, ein Überleben glaubhaft vorzutäuschen?"
+        ],
+        "placeholder": "Gib eine Art von Katastrophe ein"
+      }
+    }
+  },
+  {
+    "id": "whatif_030",
+    "categoryId": "hypothetical",
+    "questions": [
+      "Which drink would you want to have magical healing powers?",
+      "Which drink would be the worst thing to be trapped in a pool full of?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a drink",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welches Getränk sollte magische Heilkräfte haben?",
+          "In welchem Getränk wäre es am schlimmsten, in einem Pool voll davon festzustecken?"
+        ],
+        "placeholder": "Gib ein Getränk ein"
+      }
+    }
+  },
+  {
+    "id": "whatif_031",
+    "categoryId": "hypothetical",
+    "questions": [
+      "Which body part would you want to be made of solid gold?",
+      "Which body part would be the most annoying to lose feeling in for a whole day?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a body part",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welcher Körperteil sollte bei dir aus purem Gold bestehen?",
+          "In welchem Körperteil wäre es am nervigsten, einen ganzen Tag lang kein Gefühl zu haben?"
+        ],
+        "placeholder": "Gib einen Körperteil ein"
+      }
+    }
+  },
+  {
+    "id": "whatif_032",
+    "categoryId": "hypothetical",
+    "questions": [
+      "Which piece of furniture would you want to come to life and help you?",
+      "Which piece of furniture would be the creepiest to see move on its own?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a piece of furniture",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welches Möbelstück sollte lebendig werden und dir helfen?",
+          "Bei welchem Möbelstück wäre es am gruseligsten, wenn es sich von allein bewegen würde?"
+        ],
+        "placeholder": "Gib ein Möbelstück ein"
+      }
+    }
+  },
+  {
+    "id": "whatif_033",
+    "categoryId": "hypothetical",
+    "questions": [
+      "Which smell would you want to be able to weaponize?",
+      "Which smell would clear a room the fastest?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a smell",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welchen Geruch würdest du gern als Waffe einsetzen können?",
+          "Welcher Geruch würde einen Raum am schnellsten leeren?"
+        ],
+        "placeholder": "Gib einen Geruch ein"
+      }
+    }
+  },
+  {
+    "id": "whatif_034",
+    "categoryId": "hypothetical",
+    "questions": [
+      "Which fictional pet would you want to own?",
+      "Which fictional pet would be the most dangerous to keep in an apartment?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a pet",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welches fiktive Haustier hättest du gern?",
+          "Welches fiktive Haustier wäre in einer Wohnung am gefährlichsten?"
+        ],
+        "placeholder": "Gib ein Haustier ein"
+      }
+    }
+  },
+  {
+    "id": "whatif_035",
+    "categoryId": "hypothetical",
+    "questions": [
+      "Which language would you want to instantly master?",
+      "Which language would be the hardest to convincingly fake fluency in?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a language",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welche Sprache würdest du gern sofort perfekt beherrschen?",
+          "Bei welcher Sprache wäre es am schwersten, fließendes Sprechen vorzutäuschen?"
+        ],
+        "placeholder": "Gib eine Sprache ein"
+      }
+    }
+  },
+  {
+    "id": "whatif_036",
+    "categoryId": "hypothetical",
+    "questions": [
+      "Which season would you want to last all year?",
+      "Which season would be the most miserable to get stuck in forever?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a season",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welche Jahreszeit sollte das ganze Jahr über dauern?",
+          "Welche Jahreszeit wäre am schlimmsten, wenn sie für immer anhalten würde?"
+        ],
+        "placeholder": "Gib eine Jahreszeit ein"
+      }
+    }
+  },
+  {
+    "id": "whatif_037",
+    "categoryId": "hypothetical",
+    "questions": [
+      "Which color would you ban from existing if you had the power?",
+      "Which color would be the worst choice to wear to a job interview?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a color",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welche Farbe würdest du verbieten, wenn du die Macht dazu hättest?",
+          "Welche Farbe wäre die schlechteste Wahl für ein Vorstellungsgespräch?"
+        ],
+        "placeholder": "Gib eine Farbe ein"
+      }
+    }
+  },
+  {
+    "id": "whatif_038",
+    "categoryId": "hypothetical",
+    "questions": [
+      "Which instrument would you want to master overnight?",
+      "Which instrument would be the most annoying to hear at 3 a.m.?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter an instrument",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welches Instrument würdest du gern über Nacht meistern?",
+          "Welches Instrument wäre um 3 Uhr morgens am nervigsten zu hören?"
+        ],
+        "placeholder": "Gib ein Instrument ein"
+      }
+    }
+  },
+  {
+    "id": "whatif_039",
+    "categoryId": "hypothetical",
+    "questions": [
+      "How much money would it take for you to give up your phone for a year?",
+      "How much money would it take for you to eat a live insect?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter an amount",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie viel Geld müsste es sein, damit du ein Jahr lang auf dein Handy verzichtest?",
+          "Wie viel Geld müsste es sein, damit du ein lebendiges Insekt isst?"
+        ],
+        "placeholder": "Gib einen Betrag ein"
+      }
+    }
+  },
+  {
+    "id": "whatif_040",
+    "categoryId": "hypothetical",
+    "questions": [
+      "How much money would it take for you to shave your head bald?",
+      "How much money would it take for you to sing karaoke naked in public?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter an amount",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie viel Geld müsste es sein, damit du dir eine Glatze rasierst?",
+          "Wie viel Geld müsste es sein, damit du nackt in der Öffentlichkeit Karaoke singst?"
+        ],
+        "placeholder": "Gib einen Betrag ein"
+      }
+    }
+  },
+  {
+    "id": "whatif_041",
+    "categoryId": "hypothetical",
+    "questions": [
+      "How much money would you pay for a genie that grants exactly one wish?",
+      "How much money would you pay to skip every line for the rest of your life?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter an amount",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie viel Geld würdest du für einen Flaschengeist zahlen, der genau einen Wunsch erfüllt?",
+          "Wie viel Geld würdest du zahlen, um für den Rest deines Lebens nie wieder anstehen zu müssen?"
+        ],
+        "placeholder": "Gib einen Betrag ein"
+      }
+    }
+  },
+  {
+    "id": "whatif_042",
+    "categoryId": "hypothetical",
+    "questions": [
+      "How much money would you need to feel like you never have to work again?",
+      "How much money would you need to buy your own private island?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter an amount",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie viel Geld bräuchtest du, um das Gefühl zu haben, nie wieder arbeiten zu müssen?",
+          "Wie viel Geld bräuchtest du, um dir eine eigene Privatinsel zu kaufen?"
+        ],
+        "placeholder": "Gib einen Betrag ein"
+      }
+    }
+  },
+  {
+    "id": "whatif_043",
+    "categoryId": "hypothetical",
+    "questions": [
+      "How many years of your life would you trade for unlimited money?",
+      "How many years of your life would you trade to know the exact date you die?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number of years",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie viele Jahre deines Lebens würdest du für unbegrenztes Geld hergeben?",
+          "Wie viele Jahre deines Lebens würdest du hergeben, um das genaue Datum deines Todes zu kennen?"
+        ],
+        "placeholder": "Gib eine Anzahl Jahre ein"
+      }
+    }
+  },
+  {
+    "id": "whatif_044",
+    "categoryId": "hypothetical",
+    "questions": [
+      "How many days could you survive stranded on a desert island with no phone?",
+      "How many days could you survive lost in a forest with no food?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number of days",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie viele Tage würdest du auf einer einsamen Insel ohne Handy überleben?",
+          "Wie viele Tage würdest du verirrt im Wald ohne Essen überleben?"
+        ],
+        "placeholder": "Gib eine Anzahl Tage ein"
+      }
+    }
+  },
+  {
+    "id": "whatif_045",
+    "categoryId": "hypothetical",
+    "questions": [
+      "How many pets would you keep if money and space were no object?",
+      "How many kids would you have if money were no object?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie viele Haustiere hättest du, wenn Geld und Platz keine Rolle spielen würden?",
+          "Wie viele Kinder hättest du, wenn Geld keine Rolle spielen würde?"
+        ],
+        "placeholder": "Gib eine Zahl ein"
+      }
+    }
+  },
+  {
+    "id": "whatif_046",
+    "categoryId": "hypothetical",
+    "questions": [
+      "How much money would it take for you to move to Antarctica for a year?",
+      "How much money would it take for you to live on a submarine for a year?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter an amount",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie viel Geld müsste es sein, damit du ein Jahr lang in die Antarktis ziehst?",
+          "Wie viel Geld müsste es sein, damit du ein Jahr lang auf einem U-Boot lebst?"
+        ],
+        "placeholder": "Gib einen Betrag ein"
+      }
+    }
+  },
+  {
+    "id": "whatif_047",
+    "categoryId": "hypothetical",
+    "questions": [
+      "If you could time travel once, how many years into the future would you go?",
+      "If you could time travel once, how many years into the past would you go?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number of years",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wenn du einmal in der Zeit reisen könntest, wie viele Jahre würdest du in die Zukunft gehen?",
+          "Wenn du einmal in der Zeit reisen könntest, wie viele Jahre würdest du in die Vergangenheit gehen?"
+        ],
+        "placeholder": "Gib eine Anzahl Jahre ein"
+      }
+    }
+  },
+  {
+    "id": "whatif_048",
+    "categoryId": "hypothetical",
+    "questions": [
+      "How much money would you bet on yourself surviving a zombie apocalypse?",
+      "How much money would you bet on this group surviving a zombie apocalypse?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter an amount",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie viel Geld würdest du darauf wetten, dass du eine Zombie-Apokalypse überlebst?",
+          "Wie viel Geld würdest du darauf wetten, dass diese Gruppe eine Zombie-Apokalypse überlebt?"
+        ],
+        "placeholder": "Gib einen Betrag ein"
+      }
+    }
+  },
+  {
+    "id": "whatif_049",
+    "categoryId": "hypothetical",
+    "questions": [
+      "How many minutes could you last in a staring contest with a lion?",
+      "How many minutes could you last in a staring contest with a toddler?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number of minutes",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie viele Minuten würdest du ein Blickduell mit einem Löwen durchhalten?",
+          "Wie viele Minuten würdest du ein Blickduell mit einem Kleinkind durchhalten?"
+        ],
+        "placeholder": "Gib eine Anzahl Minuten ein"
+      }
+    }
+  },
+  {
+    "id": "whatif_050",
+    "categoryId": "hypothetical",
+    "questions": [
+      "How much money would it take for you to give up dessert forever?",
+      "How much money would it take for you to give up your favorite hobby forever?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter an amount",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie viel Geld müsste es sein, damit du für immer auf Nachtisch verzichtest?",
+          "Wie viel Geld müsste es sein, damit du für immer auf dein Lieblingshobby verzichtest?"
+        ],
+        "placeholder": "Gib einen Betrag ein"
+      }
+    }
+  },
+  {
+    "id": "whatif_051",
+    "categoryId": "hypothetical",
+    "questions": [
+      "How many days would it take for you to get bored being a superhero?",
+      "How many days would it take for you to get bored being a supervillain?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number of days",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie viele Tage bräuchtest du, bis dir das Leben als Superheld langweilig wird?",
+          "Wie viele Tage bräuchtest du, bis dir das Leben als Superschurke langweilig wird?"
+        ],
+        "placeholder": "Gib eine Anzahl Tage ein"
+      }
+    }
+  },
+  {
+    "id": "whatif_052",
+    "categoryId": "hypothetical",
+    "questions": [
+      "Who in this group would survive longest in a zombie apocalypse?",
+      "Who in this group would accidentally cause the zombie apocalypse?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe würde eine Zombie-Apokalypse am längsten überleben?",
+          "Wer in dieser Gruppe würde aus Versehen die Zombie-Apokalypse auslösen?"
+        ],
+        "placeholder": "Gib einen Namen ein"
+      }
+    }
+  },
+  {
+    "id": "whatif_053",
+    "categoryId": "hypothetical",
+    "questions": [
+      "Who in this group would win a reality show through sheer chaos?",
+      "Who in this group would be voted off a reality show first?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe würde eine Reality-Show allein durch pures Chaos gewinnen?",
+          "Wer in dieser Gruppe würde als Erstes aus einer Reality-Show rausgewählt?"
+        ],
+        "placeholder": "Gib einen Namen ein"
+      }
+    }
+  },
+  {
+    "id": "whatif_054",
+    "categoryId": "hypothetical",
+    "questions": [
+      "Who in this group would you trust to help hide a body?",
+      "Who in this group would be the first suspect in a murder mystery?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wem in dieser Gruppe würdest du vertrauen, dir eine Leiche verschwinden zu lassen?",
+          "Wer in dieser Gruppe wäre der erste Verdächtige in einem Mordfall?"
+        ],
+        "placeholder": "Gib einen Namen ein"
+      }
+    }
+  },
+  {
+    "id": "whatif_055",
+    "categoryId": "hypothetical",
+    "questions": [
+      "Who in this group would win a fight against a bear?",
+      "Who in this group would provoke a bear on purpose?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe würde einen Kampf gegen einen Bären gewinnen?",
+          "Wer in dieser Gruppe würde einen Bären absichtlich provozieren?"
+        ],
+        "placeholder": "Gib einen Namen ein"
+      }
+    }
+  },
+  {
+    "id": "whatif_056",
+    "categoryId": "hypothetical",
+    "questions": [
+      "Who in this group would make the best cult leader?",
+      "Who in this group would be the first to join a cult?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe wäre der beste Sektenführer?",
+          "Wer in dieser Gruppe würde als Erstes einer Sekte beitreten?"
+        ],
+        "placeholder": "Gib einen Namen ein"
+      }
+    }
+  },
+  {
+    "id": "whatif_057",
+    "categoryId": "hypothetical",
+    "questions": [
+      "Who in this group would survive an entire horror movie?",
+      "Who in this group would die first in a horror movie?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe würde einen ganzen Horrorfilm überleben?",
+          "Wer in dieser Gruppe würde in einem Horrorfilm als Erstes sterben?"
+        ],
+        "placeholder": "Gib einen Namen ein"
+      }
+    }
+  },
+  {
+    "id": "whatif_058",
+    "categoryId": "hypothetical",
+    "questions": [
+      "Who in this group would make the best secret agent?",
+      "Who in this group would crack first under interrogation?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe wäre der beste Geheimagent?",
+          "Wer in dieser Gruppe würde bei einem Verhör als Erstes auspacken?"
+        ],
+        "placeholder": "Gib einen Namen ein"
+      }
+    }
+  },
+  {
+    "id": "whatif_059",
+    "categoryId": "hypothetical",
+    "questions": [
+      "Who in this group would you trust to fly a plane in an emergency?",
+      "Who in this group would panic first if the plane started shaking?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wem in dieser Gruppe würdest du im Notfall zutrauen, ein Flugzeug zu fliegen?",
+          "Wer in dieser Gruppe würde als Erstes ausrasten, wenn das Flugzeug anfängt zu wackeln?"
+        ],
+        "placeholder": "Gib einen Namen ein"
+      }
+    }
+  },
+  {
+    "id": "whatif_060",
+    "categoryId": "hypothetical",
+    "questions": [
+      "Which celebrity would you want as your lawyer?",
+      "Which celebrity would you want negotiating your ransom?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welchen Promi hättest du gern als deinen Anwalt?",
+          "Welchen Promi hättest du gern als Verhandler für dein Lösegeld?"
+        ],
+        "placeholder": "Gib einen Namen ein"
+      }
+    }
+  },
+  {
+    "id": "whatif_061",
+    "categoryId": "hypothetical",
+    "questions": [
+      "Which celebrity would you want as your neighbor?",
+      "Which celebrity would you trust to babysit your pet for a month?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welchen Promi hättest du gern als Nachbarn?",
+          "Welchem Promi würdest du zutrauen, einen Monat lang auf dein Haustier aufzupassen?"
+        ],
+        "placeholder": "Gib einen Namen ein"
+      }
+    }
+  },
+  {
+    "id": "whatif_062",
+    "categoryId": "hypothetical",
+    "questions": [
+      "Which celebrity would you trust to raise your kids for a week?",
+      "Which celebrity would you trust to drive you to the airport at 4 a.m.?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welchem Promi würdest du zutrauen, eine Woche lang auf deine Kinder aufzupassen?",
+          "Welchem Promi würdest du zutrauen, dich um 4 Uhr morgens zum Flughafen zu fahren?"
+        ],
+        "placeholder": "Gib einen Namen ein"
+      }
+    }
+  },
+  {
+    "id": "whatif_063",
+    "categoryId": "hypothetical",
+    "questions": [
+      "Which celebrity would win a zombie apocalypse?",
+      "Which celebrity would cause the zombie apocalypse?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welcher Promi würde eine Zombie-Apokalypse gewinnen?",
+          "Welcher Promi würde die Zombie-Apokalypse auslösen?"
+        ],
+        "placeholder": "Gib einen Namen ein"
+      }
+    }
+  },
+  {
+    "id": "whatif_064",
+    "categoryId": "hypothetical",
+    "questions": [
+      "Who in this group would win a free trip to space?",
+      "Who in this group would get lost on the way to the launch pad?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe würde eine kostenlose Reise ins All gewinnen?",
+          "Wer in dieser Gruppe würde sich auf dem Weg zur Startrampe verlaufen?"
+        ],
+        "placeholder": "Gib einen Namen ein"
+      }
+    }
   }
 ]

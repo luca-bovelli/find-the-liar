@@ -1,136 +1,172 @@
-import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useEffect, useRef, useState } from 'react';
+import { Animated, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { AnswerList } from '../components/AnswerList';
+import { AnswerList, type CheckResult, type HapticKind } from '../components/AnswerList';
+import { EdgeGlass } from '../components/EdgeGlass';
+import { FadeInView } from '../components/FadeInView';
+import { GradientCard } from '../components/GradientCard';
 import { PrimaryButton } from '../components/PrimaryButton';
-import { colors, radii, spacing } from '../theme';
+import type { UIStrings } from '../i18n';
+import { colors, font, gradientFor, spacing } from '../theme';
 import type { Player, Round } from '../types';
+import { VariableBlurContainer } from '../../modules/variable-blur';
 
 type AnswersRevealScreenProps = {
   players: Player[];
   round: Round;
+  strings: UIStrings;
   onReveal: () => void;
+  onHaptic: (kind: HapticKind) => void;
 };
+
+// How long the last check's animation gets to play before the automatic
+// full reveal takes over.
+const AUTO_REVEAL_DELAY_MS = 1400;
 
 export function AnswersRevealScreen({
   players,
   round,
+  strings,
   onReveal,
+  onHaptic,
 }: AnswersRevealScreenProps) {
-  const confirmReveal = () => {
-    Alert.alert(
-      round.impostorIds.length === 1 ? 'Reveal the liar?' : 'Reveal the liars?',
-      'Make sure everyone has finished discussing and voting first.',
-      [
-        { text: 'Not yet', style: 'cancel' },
-        { text: 'Reveal', style: 'destructive', onPress: onReveal },
-      ],
-    );
+  const questionGradient = gradientFor(round.questionPairId);
+  const [checkedResults, setCheckedResults] = useState<Record<string, CheckResult>>({});
+  const [footerHeight, setFooterHeight] = useState(96);
+  // Spotlight: while a row is held it drives this up and everything that
+  // isn't the held row fades into the dark.
+  const holdDim = useRef(new Animated.Value(0)).current;
+  const dimmedStyle = {
+    opacity: holdDim.interpolate({ inputRange: [0, 1], outputRange: [1, 0.3] }),
   };
+
+  const handleCheck = (playerId: string) => {
+    const isImpostor = round.impostorIds.includes(playerId);
+    onHaptic(isImpostor ? 'success' : 'warning');
+    setCheckedResults((current) => ({
+      ...current,
+      [playerId]: isImpostor ? 'liar' : 'clear',
+    }));
+  };
+
+  // Once every impostor — or every innocent — has been checked, the rest
+  // is known anyway, so the full reveal triggers itself.
+  useEffect(() => {
+    const liarsFound = round.impostorIds.filter((id) => checkedResults[id]).length;
+    const clearsFound = Object.keys(checkedResults).length - liarsFound;
+    const totalClear = round.playerOrder.length - round.impostorIds.length;
+    const everythingKnown =
+      liarsFound === round.impostorIds.length || clearsFound === totalClear;
+    if (!everythingKnown || Object.keys(checkedResults).length === 0) {
+      return;
+    }
+    const timeout = setTimeout(onReveal, AUTO_REVEAL_DELAY_MS);
+    return () => clearTimeout(timeout);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [checkedResults]);
 
   return (
     <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right', 'bottom']}>
       <View style={styles.shell}>
+        <VariableBlurContainer style={styles.shell} bottomHeight={footerHeight + 44}>
         <ScrollView
           showsVerticalScrollIndicator={false}
-          contentContainerStyle={styles.content}
+          contentContainerStyle={[styles.content, { paddingBottom: footerHeight + 56 }]}
         >
-          <Text style={styles.eyebrow}>EVERYONE HAS ANSWERED</Text>
-          <Text style={styles.heading}>Compare your answers</Text>
-          <View style={styles.questionCard}>
-            <Text style={styles.questionLabel}>MOST PLAYERS WERE ASKED</Text>
-            <Text style={styles.question}>{round.majorityQuestion}</Text>
-          </View>
+          <FadeInView delay={0}>
+            <Animated.View style={dimmedStyle}>
+              <GradientCard
+                gradient={questionGradient}
+                pattern
+                outlined
+                style={styles.questionCard}
+              >
+                <Text style={[styles.question, font(23, 600)]}>{round.majorityQuestion}</Text>
+              </GradientCard>
+            </Animated.View>
+          </FadeInView>
 
-          <AnswerList players={players} round={round} />
-
-          <View style={styles.discussionCard}>
-            <Text style={styles.discussionIcon}>✦</Text>
-            <View style={styles.discussionCopy}>
-              <Text style={styles.discussionTitle}>Now discuss and vote</Text>
-              <Text style={styles.discussionText}>
-                Who answered a different question? Decide as a group before revealing.
-              </Text>
-            </View>
-          </View>
-        </ScrollView>
-
-        <View style={styles.footer}>
-          <PrimaryButton
-            title={round.impostorIds.length === 1 ? 'Reveal the liar' : 'Reveal the liars'}
-            onPress={confirmReveal}
-            variant="danger"
-            style={styles.revealButton}
+          <AnswerList
+            players={players}
+            round={round}
+            checkable
+            checkedResults={checkedResults}
+            onCheck={handleCheck}
+            holdDim={holdDim}
+            liarLabel={strings.liarBadge}
+            notLiarLabel={strings.notLiarBadge}
+            onHaptic={onHaptic}
+            appearFrom={120}
           />
-        </View>
+
+          <FadeInView delay={360}>
+            <Animated.View style={dimmedStyle}>
+              <Text style={[styles.hint, font(13, 500)]}>{strings.holdToCheckHint}</Text>
+            </Animated.View>
+          </FadeInView>
+        </ScrollView>
+        </VariableBlurContainer>
+
+        <Animated.View
+          style={[styles.footer, dimmedStyle]}
+          onLayout={(event) => setFooterHeight(event.nativeEvent.layout.height)}
+        >
+          <EdgeGlass edge="bottom" extension={44} />
+          <View style={styles.footerInner}>
+            <PrimaryButton
+              title={round.impostorIds.length === 1 ? strings.revealOne : strings.revealMany}
+              onPress={onReveal}
+              variant="reveal"
+              style={styles.revealButton}
+            />
+          </View>
+        </Animated.View>
       </View>
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  safeArea: { flex: 1, backgroundColor: colors.background },
-  shell: { flex: 1 },
-  content: { paddingHorizontal: spacing.lg, paddingTop: spacing.lg, paddingBottom: 110 },
-  eyebrow: {
-    color: colors.accent,
-    fontSize: 12,
-    fontWeight: '900',
-    letterSpacing: 1.3,
+  safeArea: {
+    flex: 1,
+    backgroundColor: colors.bg,
   },
-  heading: {
-    color: colors.ink,
-    fontSize: 38,
-    lineHeight: 43,
-    fontWeight: '900',
-    letterSpacing: -1.4,
-    marginTop: spacing.xs,
-    marginBottom: spacing.lg,
+  shell: {
+    flex: 1,
+  },
+  content: {
+    paddingTop: spacing.md,
+    paddingHorizontal: spacing.lg,
+    gap: spacing.md,
   },
   questionCard: {
-    borderRadius: radii.lg,
-    backgroundColor: colors.black,
     padding: spacing.lg,
-    marginBottom: spacing.md,
-  },
-  questionLabel: {
-    color: '#A995FF',
-    fontSize: 10,
-    fontWeight: '900',
-    letterSpacing: 1.2,
+    minHeight: 130,
+    justifyContent: 'center',
   },
   question: {
     color: colors.white,
-    fontSize: 22,
-    lineHeight: 29,
-    fontWeight: '900',
-    letterSpacing: -0.4,
-    marginTop: spacing.sm,
+    lineHeight: 30,
+    textAlign: 'center',
   },
-  discussionCard: {
-    flexDirection: 'row',
-    backgroundColor: colors.accentSoft,
-    borderRadius: radii.lg,
-    padding: spacing.md,
-    marginTop: spacing.lg,
+  hint: {
+    color: colors.inkFaint,
+    textAlign: 'center',
+    marginTop: 2,
   },
-  discussionIcon: {
-    width: 34,
-    color: colors.accent,
-    fontSize: 22,
-    fontWeight: '900',
-  },
-  discussionCopy: { flex: 1 },
-  discussionTitle: { color: colors.accentDark, fontSize: 16, fontWeight: '900' },
-  discussionText: { color: '#5E4F8D', fontSize: 14, lineHeight: 20, marginTop: 4 },
   footer: {
     position: 'absolute',
+    bottom: 0,
     left: 0,
     right: 0,
-    bottom: 0,
-    paddingHorizontal: spacing.lg,
-    paddingTop: spacing.md,
-    paddingBottom: spacing.md,
-    backgroundColor: colors.background,
+    zIndex: 20,
   },
-  revealButton: { minHeight: 62 },
+  footerInner: {
+    paddingHorizontal: spacing.lg,
+    paddingTop: spacing.sm,
+    paddingBottom: spacing.md,
+  },
+  revealButton: {
+    minHeight: 62,
+  },
 });

@@ -1,90 +1,1218 @@
 [
   {
-    "id": "after_dark_001",
+    "id": "afterdark_001",
     "categoryId": "after-dark",
     "questions": [
-      "How many people have you kissed?",
-      "How many people have you seriously dated?"
-    ],
-    "answerType": "number",
-    "placeholder": "Enter a number",
-    "tags": ["dating", "number"]
-  },
-  {
-    "id": "after_dark_002",
-    "categoryId": "after-dark",
-    "questions": [
-      "Who in this group would be most likely to text an ex tonight?",
-      "Who in this group would be most likely to ghost someone?"
-    ],
-    "answerType": "name",
-    "placeholder": "Enter a player name",
-    "tags": ["group", "people"]
-  },
-  {
-    "id": "after_dark_003",
-    "categoryId": "after-dark",
-    "questions": [
-      "What is the boldest place to kiss someone?",
-      "What is the worst place to get caught kissing someone?"
+      "What's the worst place to run into your ex?",
+      "What's the worst place to be recognized from a dating app photo?"
     ],
     "answerType": "shortText",
     "placeholder": "Enter a place",
-    "tags": ["dating"]
+    "translations": {
+      "de": {
+        "questions": [
+          "Was ist der schlimmste Ort, um deinem Ex über den Weg zu laufen?",
+          "Was ist der schlimmste Ort, um von einem Dating-App-Foto erkannt zu werden?"
+        ],
+        "placeholder": "Ort eingeben"
+      }
+    }
   },
   {
-    "id": "after_dark_004",
+    "id": "afterdark_002",
     "categoryId": "after-dark",
     "questions": [
-      "How likely are you to make the first move?",
-      "How likely are you to reply to a risky late-night text?"
+      "What's your go-to drink order at a bar?",
+      "What's the drink that gets you into trouble?"
     ],
-    "answerType": "rating",
-    "placeholder": "Rate from 1 to 10",
-    "tags": ["rating"]
+    "answerType": "shortText",
+    "placeholder": "Enter a drink",
+    "translations": {
+      "de": {
+        "questions": [
+          "Was ist dein Standard-Getränk an der Bar?",
+          "Welches Getränk bringt dich in Schwierigkeiten?"
+        ],
+        "placeholder": "Getränk eingeben"
+      }
+    }
   },
   {
-    "id": "after_dark_005",
+    "id": "afterdark_003",
     "categoryId": "after-dark",
     "questions": [
-      "Which celebrity would you kiss without hesitation?",
-      "Which celebrity would tempt you to break your own rules?"
+      "What's the best drunk food at 3am?",
+      "What food do you always regret ordering drunk?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a food",
+    "translations": {
+      "de": {
+        "questions": [
+          "Was ist das beste Betrunkenen-Essen um 3 Uhr nachts?",
+          "Welches Essen bestellst du betrunken und bereust es immer?"
+        ],
+        "placeholder": "Essen eingeben"
+      }
+    }
+  },
+  {
+    "id": "afterdark_004",
+    "categoryId": "after-dark",
+    "questions": [
+      "What app would you use to find a date tonight?",
+      "What app has the most embarrassing search history?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter an app",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welche App würdest du nutzen, um heute Abend ein Date zu finden?",
+          "Welche App hat den peinlichsten Suchverlauf?"
+        ],
+        "placeholder": "App eingeben"
+      }
+    }
+  },
+  {
+    "id": "afterdark_005",
+    "categoryId": "after-dark",
+    "questions": [
+      "What's your most-used emoji in a flirty text?",
+      "What's your most-used emoji when texting a crush?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter an emoji",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welches Emoji nutzt du am häufigsten in einer flirty Nachricht?",
+          "Welches Emoji nutzt du am häufigsten, wenn du deinem Schwarm schreibst?"
+        ],
+        "placeholder": "Emoji eingeben"
+      }
+    }
+  },
+  {
+    "id": "afterdark_006",
+    "categoryId": "after-dark",
+    "questions": [
+      "What's a nickname an ex has called you?",
+      "What's a nickname you'd never want printed on a name tag?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a nickname",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welchen Spitznamen hat dir ein Ex gegeben?",
+          "Welchen Spitznamen willst du niemals auf einem Namensschild sehen?"
+        ],
+        "placeholder": "Spitzname eingeben"
+      }
+    }
+  },
+  {
+    "id": "afterdark_007",
+    "categoryId": "after-dark",
+    "questions": [
+      "What's the wildest place you've ever kissed someone?",
+      "What's the wildest place you've ever taken a selfie?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a place",
+    "translations": {
+      "de": {
+        "questions": [
+          "Was ist der wildeste Ort, an dem du jemanden geküsst hast?",
+          "Was ist der wildeste Ort, an dem du ein Selfie gemacht hast?"
+        ],
+        "placeholder": "Ort eingeben"
+      }
+    }
+  },
+  {
+    "id": "afterdark_008",
+    "categoryId": "after-dark",
+    "questions": [
+      "What song always gets you on the dance floor?",
+      "What song reminds you of a messy breakup?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a song",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welcher Song bringt dich immer auf die Tanzfläche?",
+          "Welcher Song erinnert dich an eine chaotische Trennung?"
+        ],
+        "placeholder": "Song eingeben"
+      }
+    }
+  },
+  {
+    "id": "afterdark_009",
+    "categoryId": "after-dark",
+    "questions": [
+      "Which dating app has the worst reputation?",
+      "Which dating app would you never admit to using?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter an app",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welche Dating-App hat den schlechtesten Ruf?",
+          "Welche Dating-App würdest du nie zugeben zu benutzen?"
+        ],
+        "placeholder": "App eingeben"
+      }
+    }
+  },
+  {
+    "id": "afterdark_010",
+    "categoryId": "after-dark",
+    "questions": [
+      "How long should a first date last?",
+      "How long into a date do you know it's going nowhere?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a duration",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie lange sollte ein erstes Date dauern?",
+          "Nach wie viel Zeit weißt du, dass ein Date nichts wird?"
+        ],
+        "placeholder": "Dauer eingeben"
+      }
+    }
+  },
+  {
+    "id": "afterdark_011",
+    "categoryId": "after-dark",
+    "questions": [
+      "Which body part do you notice first on someone attractive?",
+      "Which body part gets you the most compliments?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a body part",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welches Körperteil fällt dir bei attraktiven Menschen zuerst auf?",
+          "Für welches Körperteil bekommst du die meisten Komplimente?"
+        ],
+        "placeholder": "Körperteil eingeben"
+      }
+    }
+  },
+  {
+    "id": "afterdark_012",
+    "categoryId": "after-dark",
+    "questions": [
+      "What's your go-to karaoke song?",
+      "What's the song you're most embarrassed to admit you know all the words to?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a song",
+    "translations": {
+      "de": {
+        "questions": [
+          "Was ist dein Standard-Karaoke-Song?",
+          "Bei welchem Song ist es dir peinlich zuzugeben, dass du jeden Text kennst?"
+        ],
+        "placeholder": "Song eingeben"
+      }
+    }
+  },
+  {
+    "id": "afterdark_013",
+    "categoryId": "after-dark",
+    "questions": [
+      "What's the best time to arrive at a house party?",
+      "What time does a party actually start being good?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a time",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wann ist die beste Zeit, um auf einer Hausparty aufzutauchen?",
+          "Ab wie viel Uhr wird eine Party wirklich gut?"
+        ],
+        "placeholder": "Uhrzeit eingeben"
+      }
+    }
+  },
+  {
+    "id": "afterdark_014",
+    "categoryId": "after-dark",
+    "questions": [
+      "What's a city known for its wild nightlife?",
+      "What's a city you'd never bring your parents to?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a city",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welche Stadt ist bekannt für ihr wildes Nachtleben?",
+          "In welche Stadt würdest du niemals deine Eltern mitnehmen?"
+        ],
+        "placeholder": "Stadt eingeben"
+      }
+    }
+  },
+  {
+    "id": "afterdark_015",
+    "categoryId": "after-dark",
+    "questions": [
+      "What's the strangest place you've woken up after a big night?",
+      "What's the strangest place you've fallen asleep at a party?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a place",
+    "translations": {
+      "de": {
+        "questions": [
+          "Was ist der seltsamste Ort, an dem du nach einer durchzechten Nacht aufgewacht bist?",
+          "Was ist der seltsamste Ort, an dem du auf einer Party eingeschlafen bist?"
+        ],
+        "placeholder": "Ort eingeben"
+      }
+    }
+  },
+  {
+    "id": "afterdark_016",
+    "categoryId": "after-dark",
+    "questions": [
+      "What's a red flag you've ignored on a date?",
+      "What's a red flag you've ignored on a dating app profile?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a red flag",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welches Warnsignal hast du bei einem Date ignoriert?",
+          "Welches Warnsignal hast du bei einem Dating-Profil ignoriert?"
+        ],
+        "placeholder": "Warnsignal eingeben"
+      }
+    }
+  },
+  {
+    "id": "afterdark_017",
+    "categoryId": "after-dark",
+    "questions": [
+      "What's the last thing you Googled about a crush?",
+      "What's the last thing you searched right before a date?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a search term",
+    "translations": {
+      "de": {
+        "questions": [
+          "Was hast du zuletzt über deinen Schwarm gegoogelt?",
+          "Wonach hast du kurz vor einem Date gesucht?"
+        ],
+        "placeholder": "Suchbegriff eingeben"
+      }
+    }
+  },
+  {
+    "id": "afterdark_018",
+    "categoryId": "after-dark",
+    "questions": [
+      "What's a drink you'll never order again?",
+      "What's a drink that always ends your night early?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a drink",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welches Getränk wirst du nie wieder bestellen?",
+          "Welches Getränk beendet deinen Abend immer früh?"
+        ],
+        "placeholder": "Getränk eingeben"
+      }
+    }
+  },
+  {
+    "id": "afterdark_019",
+    "categoryId": "after-dark",
+    "questions": [
+      "What's the most embarrassing thing in your camera roll?",
+      "What's the most embarrassing thing in your text drafts?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a short answer",
+    "translations": {
+      "de": {
+        "questions": [
+          "Was ist das Peinlichste in deiner Fotogalerie?",
+          "Was ist das Peinlichste in deinen Nachrichtenentwürfen?"
+        ],
+        "placeholder": "Kurze Antwort eingeben"
+      }
+    }
+  },
+  {
+    "id": "afterdark_020",
+    "categoryId": "after-dark",
+    "questions": [
+      "What's a bad habit that comes out after a few drinks?",
+      "What's a bad habit you blame on being tired the next morning?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a habit",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welche schlechte Angewohnheit kommt nach ein paar Drinks raus?",
+          "Welche schlechte Angewohnheit schiebst du am nächsten Morgen auf Müdigkeit?"
+        ],
+        "placeholder": "Angewohnheit eingeben"
+      }
+    }
+  },
+  {
+    "id": "afterdark_021",
+    "categoryId": "after-dark",
+    "questions": [
+      "How many hours before a date do you start getting ready?",
+      "How many outfits do you try on before a night out?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie viele Stunden vor einem Date fängst du an, dich fertigzumachen?",
+          "Wie viele Outfits probierst du vor einer Partynacht an?"
+        ],
+        "placeholder": "Zahl eingeben"
+      }
+    }
+  },
+  {
+    "id": "afterdark_022",
+    "categoryId": "after-dark",
+    "questions": [
+      "What time did you get home after your wildest night out?",
+      "What time is too late to send a \"you up?\" text?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a time",
+    "translations": {
+      "de": {
+        "questions": [
+          "Um wie viel Uhr kamst du nach deiner wildesten Partynacht heim?",
+          "Ab welcher Uhrzeit ist es zu spät für eine \"bist du wach?\"-Nachricht?"
+        ],
+        "placeholder": "Uhrzeit eingeben"
+      }
+    }
+  },
+  {
+    "id": "afterdark_023",
+    "categoryId": "after-dark",
+    "questions": [
+      "What's the sketchiest place you've ever met up with someone from an app?",
+      "What's the sketchiest place you've agreed to meet a stranger?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a place",
+    "translations": {
+      "de": {
+        "questions": [
+          "Was ist der zwielichtigste Ort, an dem du dich mit jemandem von einer App getroffen hast?",
+          "Was ist der zwielichtigste Ort, an dem du dich mit einem Fremden verabredet hast?"
+        ],
+        "placeholder": "Ort eingeben"
+      }
+    }
+  },
+  {
+    "id": "afterdark_024",
+    "categoryId": "after-dark",
+    "questions": [
+      "What's a place you'd never take a first date?",
+      "What's a place you'd never bring up in front of your parents?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a place",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wohin würdest du niemals ein erstes Date mitnehmen?",
+          "Welchen Ort würdest du niemals vor deinen Eltern erwähnen?"
+        ],
+        "placeholder": "Ort eingeben"
+      }
+    }
+  },
+  {
+    "id": "afterdark_025",
+    "categoryId": "after-dark",
+    "questions": [
+      "Where's the best place to sober up after a night out?",
+      "Where do you always end up at the end of a night out?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a place",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wo wird man nach einer Partynacht am besten wieder nüchtern?",
+          "Wo landest du am Ende einer Partynacht immer?"
+        ],
+        "placeholder": "Ort eingeben"
+      }
+    }
+  },
+  {
+    "id": "afterdark_026",
+    "categoryId": "after-dark",
+    "questions": [
+      "What's something you've lied about on a dating profile?",
+      "What's something you've lied about to impress someone at a bar?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a short answer",
+    "translations": {
+      "de": {
+        "questions": [
+          "Worüber hast du in einem Dating-Profil gelogen?",
+          "Worüber hast du gelogen, um jemanden an der Bar zu beeindrucken?"
+        ],
+        "placeholder": "Kurze Antwort eingeben"
+      }
+    }
+  },
+  {
+    "id": "afterdark_027",
+    "categoryId": "after-dark",
+    "questions": [
+      "What's a drink that makes you way too honest?",
+      "What's a drink that makes you way too confident?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a drink",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welches Getränk macht dich viel zu ehrlich?",
+          "Welches Getränk macht dich viel zu selbstbewusst?"
+        ],
+        "placeholder": "Getränk eingeben"
+      }
+    }
+  },
+  {
+    "id": "afterdark_028",
+    "categoryId": "after-dark",
+    "questions": [
+      "How many times has a night out ended after sunrise for you?",
+      "How many afterparties have you been to this year?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie oft hat eine Partynacht bei dir erst nach Sonnenaufgang geendet?",
+          "Auf wie vielen Afterpartys warst du dieses Jahr?"
+        ],
+        "placeholder": "Zahl eingeben"
+      }
+    }
+  },
+  {
+    "id": "afterdark_029",
+    "categoryId": "after-dark",
+    "questions": [
+      "What's a nickname for someone you're seeing that you'd never say out loud?",
+      "What's a code name you use for a crush in your phone?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a nickname",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welchen Spitznamen für jemanden, mit dem du dich triffst, würdest du niemals laut aussprechen?",
+          "Welchen Decknamen benutzt du für deinen Schwarm im Handy?"
+        ],
+        "placeholder": "Spitzname eingeben"
+      }
+    }
+  },
+  {
+    "id": "afterdark_030",
+    "categoryId": "after-dark",
+    "questions": [
+      "Which item always goes missing on a night out?",
+      "Which item do you always end up carrying for someone else?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter an item",
+    "translations": {
+      "de": {
+        "questions": [
+          "Welcher Gegenstand geht auf Partynächten immer verloren?",
+          "Welchen Gegenstand trägst du am Ende immer für jemand anderen?"
+        ],
+        "placeholder": "Gegenstand eingeben"
+      }
+    }
+  },
+  {
+    "id": "afterdark_031",
+    "categoryId": "after-dark",
+    "questions": [
+      "What's a place you've had a memorable first kiss?",
+      "What's a place you've had an awkward run-in with a hookup?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter a place",
+    "translations": {
+      "de": {
+        "questions": [
+          "An welchem Ort hattest du einen unvergesslichen ersten Kuss?",
+          "An welchem Ort hattest du eine unangenehme Begegnung mit einem Hookup?"
+        ],
+        "placeholder": "Ort eingeben"
+      }
+    }
+  },
+  {
+    "id": "afterdark_032",
+    "categoryId": "after-dark",
+    "questions": [
+      "What's the boldest outfit you'd wear to a club?",
+      "What's the boldest outfit you'd wear on a first date?"
+    ],
+    "answerType": "shortText",
+    "placeholder": "Enter an outfit",
+    "translations": {
+      "de": {
+        "questions": [
+          "Was ist das mutigste Outfit, das du in einen Club anziehen würdest?",
+          "Was ist das mutigste Outfit, das du zu einem ersten Date anziehen würdest?"
+        ],
+        "placeholder": "Outfit eingeben"
+      }
+    }
+  },
+  {
+    "id": "afterdark_033",
+    "categoryId": "after-dark",
+    "questions": [
+      "How many people have you kissed?",
+      "How many phone numbers have you collected at a party?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie viele Menschen hast du schon geküsst?",
+          "Wie viele Telefonnummern hast du schon auf einer Party gesammelt?"
+        ],
+        "placeholder": "Zahl eingeben"
+      }
+    }
+  },
+  {
+    "id": "afterdark_034",
+    "categoryId": "after-dark",
+    "questions": [
+      "How many drinks does it take for you to start dancing?",
+      "How many drinks does it take for you to text your ex?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie viele Drinks brauchst du, um mit dem Tanzen anzufangen?",
+          "Wie viele Drinks brauchst du, um deinem Ex zu schreiben?"
+        ],
+        "placeholder": "Zahl eingeben"
+      }
+    }
+  },
+  {
+    "id": "afterdark_035",
+    "categoryId": "after-dark",
+    "questions": [
+      "How old were you the first time you snuck out at night?",
+      "How old were you the first time you lied about where you were going?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter an age",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie alt warst du, als du dich zum ersten Mal nachts rausgeschlichen hast?",
+          "Wie alt warst du, als du zum ersten Mal gelogen hast, wohin du gehst?"
+        ],
+        "placeholder": "Alter eingeben"
+      }
+    }
+  },
+  {
+    "id": "afterdark_036",
+    "categoryId": "after-dark",
+    "questions": [
+      "How many minutes late is \"fashionably late\" to a party?",
+      "How many minutes will you wait for a date before leaving?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie viele Minuten zu spät gilt für dich als \"stilvoll verspätet\" auf einer Party?",
+          "Wie viele Minuten wartest du auf ein Date, bevor du gehst?"
+        ],
+        "placeholder": "Zahl eingeben"
+      }
+    }
+  },
+  {
+    "id": "afterdark_037",
+    "categoryId": "after-dark",
+    "questions": [
+      "How many people have you given a fake number to?",
+      "How many people have you ghosted after one date?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie vielen Leuten hast du schon eine falsche Nummer gegeben?",
+          "Wie viele Leute hast du nach einem Date geghostet?"
+        ],
+        "placeholder": "Zahl eingeben"
+      }
+    }
+  },
+  {
+    "id": "afterdark_038",
+    "categoryId": "after-dark",
+    "questions": [
+      "How many exes are still in your phone contacts?",
+      "How many times have you sent a text to the wrong person?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie viele Exen sind noch in deinen Kontakten gespeichert?",
+          "Wie oft hast du schon eine Nachricht an die falsche Person geschickt?"
+        ],
+        "placeholder": "Zahl eingeben"
+      }
+    }
+  },
+  {
+    "id": "afterdark_039",
+    "categoryId": "after-dark",
+    "questions": [
+      "How many shots have you ever done in one night?",
+      "How many karaoke songs have you performed in one night?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie viele Shots hast du schon an einem Abend getrunken?",
+          "Wie viele Karaoke-Songs hast du schon an einem Abend performt?"
+        ],
+        "placeholder": "Zahl eingeben"
+      }
+    }
+  },
+  {
+    "id": "afterdark_040",
+    "categoryId": "after-dark",
+    "questions": [
+      "How many people have you kissed on a dare?",
+      "How many people have you kissed at a party you can barely remember?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie viele Leute hast du schon aufgrund einer Mutprobe geküsst?",
+          "Wie viele Leute hast du auf einer Party geküsst, an die du dich kaum erinnerst?"
+        ],
+        "placeholder": "Zahl eingeben"
+      }
+    }
+  },
+  {
+    "id": "afterdark_041",
+    "categoryId": "after-dark",
+    "questions": [
+      "How old were you when you had your first hangover?",
+      "How old were you when you had your first walk of shame?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter an age",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie alt warst du bei deinem ersten Kater?",
+          "Wie alt warst du bei deinem ersten \"Walk of Shame\"?"
+        ],
+        "placeholder": "Alter eingeben"
+      }
+    }
+  },
+  {
+    "id": "afterdark_042",
+    "categoryId": "after-dark",
+    "questions": [
+      "How many times have you said \"this is my last drink\" and lied?",
+      "How many times have you texted \"on my way\" while still in bed?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie oft hast du \"das ist mein letzter Drink\" gesagt und gelogen?",
+          "Wie oft hast du \"bin gleich da\" geschrieben, während du noch im Bett lagst?"
+        ],
+        "placeholder": "Zahl eingeben"
+      }
+    }
+  },
+  {
+    "id": "afterdark_043",
+    "categoryId": "after-dark",
+    "questions": [
+      "How many people have you matched with on a dating app in one week?",
+      "How many people have you swiped right on just because they were nearby?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "translations": {
+      "de": {
+        "questions": [
+          "Mit wie vielen Leuten hast du in einer Woche auf einer Dating-App gematcht?",
+          "Bei wie vielen Leuten hast du nur nach rechts gewischt, weil sie in der Nähe waren?"
+        ],
+        "placeholder": "Zahl eingeben"
+      }
+    }
+  },
+  {
+    "id": "afterdark_044",
+    "categoryId": "after-dark",
+    "questions": [
+      "How many hours of sleep did you get after your best night out?",
+      "How many hours did you stay out past when you said you'd be home?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie viele Stunden Schlaf hattest du nach deiner besten Partynacht?",
+          "Wie viele Stunden länger warst du unterwegs, als du gesagt hattest?"
+        ],
+        "placeholder": "Zahl eingeben"
+      }
+    }
+  },
+  {
+    "id": "afterdark_045",
+    "categoryId": "after-dark",
+    "questions": [
+      "How many people have you kissed at midnight on New Year's?",
+      "How many people have you kissed to win a party game?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie viele Leute hast du schon um Mitternacht an Silvester geküsst?",
+          "Wie viele Leute hast du schon geküsst, um ein Partyspiel zu gewinnen?"
+        ],
+        "placeholder": "Zahl eingeben"
+      }
+    }
+  },
+  {
+    "id": "afterdark_046",
+    "categoryId": "after-dark",
+    "questions": [
+      "How many unread texts are in your \"it's complicated\" thread?",
+      "How many times have you left someone on read on purpose?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie viele ungelesene Nachrichten liegen in deinem \"es ist kompliziert\"-Chat?",
+          "Wie oft hast du jemanden absichtlich auf \"gelesen\" stehen lassen?"
+        ],
+        "placeholder": "Zahl eingeben"
+      }
+    }
+  },
+  {
+    "id": "afterdark_047",
+    "categoryId": "after-dark",
+    "questions": [
+      "How many parties have you left with someone you just met?",
+      "How many parties have you left without saying goodbye?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "translations": {
+      "de": {
+        "questions": [
+          "Von wie vielen Partys bist du mit jemandem gegangen, den du gerade erst kennengelernt hast?",
+          "Von wie vielen Partys bist du gegangen, ohne dich zu verabschieden?"
+        ],
+        "placeholder": "Zahl eingeben"
+      }
+    }
+  },
+  {
+    "id": "afterdark_048",
+    "categoryId": "after-dark",
+    "questions": [
+      "How many times have you called in sick after a big night out?",
+      "How many times have you shown up somewhere still a little drunk?"
+    ],
+    "answerType": "number",
+    "placeholder": "Enter a number",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wie oft hast du dich nach einer durchzechten Nacht krankgemeldet?",
+          "Wie oft bist du irgendwo aufgetaucht, während du noch leicht betrunken warst?"
+        ],
+        "placeholder": "Zahl eingeben"
+      }
+    }
+  },
+  {
+    "id": "afterdark_049",
+    "categoryId": "after-dark",
+    "questions": [
+      "Who in this group would text an ex at 2am?",
+      "Who in this group has the wildest camera roll?"
     ],
     "answerType": "name",
     "placeholder": "Enter a name",
-    "tags": ["celebrity"]
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe würde um 2 Uhr nachts einem Ex schreiben?",
+          "Wer in dieser Gruppe hat die wildeste Fotogalerie?"
+        ],
+        "placeholder": "Name eingeben"
+      }
+    }
   },
   {
-    "id": "after_dark_006",
+    "id": "afterdark_050",
     "categoryId": "after-dark",
     "questions": [
-      "What is the biggest green flag in someone?",
-      "What red flag do people ignore too often?"
-    ],
-    "answerType": "shortText",
-    "placeholder": "Keep it short",
-    "tags": ["attraction"]
-  },
-  {
-    "id": "after_dark_007",
-    "categoryId": "after-dark",
-    "questions": [
-      "How long should someone wait before texting after a first date?",
-      "How long is too long to leave someone on read?"
-    ],
-    "answerType": "shortText",
-    "placeholder": "For example: 2 hours",
-    "tags": ["dating", "time"]
-  },
-  {
-    "id": "after_dark_008",
-    "categoryId": "after-dark",
-    "questions": [
-      "Who in this group would be the best wingperson?",
-      "Who in this group would accidentally ruin your chances?"
+      "Who in this group is most likely to get a stranger's number tonight?",
+      "Who in this group is most likely to give out a fake number?"
     ],
     "answerType": "name",
-    "placeholder": "Enter a player name",
-    "tags": ["group", "people"]
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe bekommt heute Abend am wahrscheinlichsten die Nummer eines Fremden?",
+          "Wer in dieser Gruppe gibt am wahrscheinlichsten eine falsche Nummer raus?"
+        ],
+        "placeholder": "Name eingeben"
+      }
+    }
+  },
+  {
+    "id": "afterdark_051",
+    "categoryId": "after-dark",
+    "questions": [
+      "Who in this group can't be trusted with a secret after a few drinks?",
+      "Who in this group overshares the most after one drink?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wem in dieser Gruppe kann man nach ein paar Drinks kein Geheimnis anvertrauen?",
+          "Wer in dieser Gruppe erzählt nach einem Drink am meisten zu viel?"
+        ],
+        "placeholder": "Name eingeben"
+      }
+    }
+  },
+  {
+    "id": "afterdark_052",
+    "categoryId": "after-dark",
+    "questions": [
+      "Who in this group has the messiest dating app bio?",
+      "Who in this group has matched with the most people this month?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe hat die chaotischste Dating-App-Bio?",
+          "Wer in dieser Gruppe hat diesen Monat mit den meisten Leuten gematcht?"
+        ],
+        "placeholder": "Name eingeben"
+      }
+    }
+  },
+  {
+    "id": "afterdark_053",
+    "categoryId": "after-dark",
+    "questions": [
+      "Who in this group would survive a night out on the least sleep?",
+      "Who in this group parties the hardest?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe würde eine Partynacht mit dem wenigsten Schlaf überstehen?",
+          "Wer in dieser Gruppe feiert am härtesten?"
+        ],
+        "placeholder": "Name eingeben"
+      }
+    }
+  },
+  {
+    "id": "afterdark_054",
+    "categoryId": "after-dark",
+    "questions": [
+      "Who in this group is most likely to end up dancing on a table?",
+      "Who in this group is most likely to lose their shoes by the end of the night?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe landet am wahrscheinlichsten tanzend auf einem Tisch?",
+          "Wer in dieser Gruppe verliert am wahrscheinlichsten bis zum Ende der Nacht seine Schuhe?"
+        ],
+        "placeholder": "Name eingeben"
+      }
+    }
+  },
+  {
+    "id": "afterdark_055",
+    "categoryId": "after-dark",
+    "questions": [
+      "Who in this group has the most chaotic dating history?",
+      "Who in this group has the most exes still following them online?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe hat die chaotischste Dating-Geschichte?",
+          "Wer in dieser Gruppe wird noch von den meisten Ex-Partnern online gefolgt?"
+        ],
+        "placeholder": "Name eingeben"
+      }
+    }
+  },
+  {
+    "id": "afterdark_056",
+    "categoryId": "after-dark",
+    "questions": [
+      "Who in this group is most likely to talk their way past a bouncer?",
+      "Who in this group is most likely to sweet-talk their way out of a bill?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe redet sich am wahrscheinlichsten an einem Türsteher vorbei?",
+          "Wer in dieser Gruppe redet sich am wahrscheinlichsten um eine Rechnung herum?"
+        ],
+        "placeholder": "Name eingeben"
+      }
+    }
+  },
+  {
+    "id": "afterdark_057",
+    "categoryId": "after-dark",
+    "questions": [
+      "Who in this group would make the worst wingman?",
+      "Who in this group gives the worst flirting advice?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe wäre der schlechteste Wingman?",
+          "Wer in dieser Gruppe gibt die schlechtesten Flirt-Tipps?"
+        ],
+        "placeholder": "Name eingeben"
+      }
+    }
+  },
+  {
+    "id": "afterdark_058",
+    "categoryId": "after-dark",
+    "questions": [
+      "Who in this group is most likely to fall for a bad pickup line?",
+      "Who in this group is most likely to use a bad pickup line?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe fällt am wahrscheinlichsten auf einen schlechten Anmachspruch rein?",
+          "Wer in dieser Gruppe benutzt am wahrscheinlichsten einen schlechten Anmachspruch?"
+        ],
+        "placeholder": "Name eingeben"
+      }
+    }
+  },
+  {
+    "id": "afterdark_059",
+    "categoryId": "after-dark",
+    "questions": [
+      "Who in this group would a bartender already know by name?",
+      "Who in this group always finds the after-party?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wen in dieser Gruppe würde ein Barkeeper schon beim Namen kennen?",
+          "Wer in dieser Gruppe findet immer die Afterparty?"
+        ],
+        "placeholder": "Name eingeben"
+      }
+    }
+  },
+  {
+    "id": "afterdark_060",
+    "categoryId": "after-dark",
+    "questions": [
+      "Who in this group would flirt their way into free drinks?",
+      "Who in this group would flirt their way out of a parking ticket?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe würde sich Gratis-Drinks erflirten?",
+          "Wer in dieser Gruppe würde sich aus einem Strafzettel herausflirten?"
+        ],
+        "placeholder": "Name eingeben"
+      }
+    }
+  },
+  {
+    "id": "afterdark_061",
+    "categoryId": "after-dark",
+    "questions": [
+      "Who in this group is worst at keeping a secret after a night out?",
+      "Who in this group can't stop talking once they've had a drink?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe kann nach einer Partynacht am schlechtesten ein Geheimnis für sich behalten?",
+          "Wer in dieser Gruppe hört nach einem Drink nicht mehr auf zu reden?"
+        ],
+        "placeholder": "Name eingeben"
+      }
+    }
+  },
+  {
+    "id": "afterdark_062",
+    "categoryId": "after-dark",
+    "questions": [
+      "Who in this group has hooked up with someone from this friend group?",
+      "Who in this group has the messiest group chat drama?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe hat schon mit jemandem aus diesem Freundeskreis rumgemacht?",
+          "Wer in dieser Gruppe hat das chaotischste Gruppenchat-Drama?"
+        ],
+        "placeholder": "Name eingeben"
+      }
+    }
+  },
+  {
+    "id": "afterdark_063",
+    "categoryId": "after-dark",
+    "questions": [
+      "Who in this group is most likely to still be out at 4am?",
+      "Who in this group is most likely to sleep through their alarm after a big night?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe ist am wahrscheinlichsten noch um 4 Uhr morgens unterwegs?",
+          "Wer in dieser Gruppe verschläft am wahrscheinlichsten seinen Wecker nach einer durchzechten Nacht?"
+        ],
+        "placeholder": "Name eingeben"
+      }
+    }
+  },
+  {
+    "id": "afterdark_064",
+    "categoryId": "after-dark",
+    "questions": [
+      "Who in this group is most likely to regret something by morning?",
+      "Who in this group is most likely to regret a text from last night?"
+    ],
+    "answerType": "name",
+    "placeholder": "Enter a name",
+    "translations": {
+      "de": {
+        "questions": [
+          "Wer in dieser Gruppe bereut am wahrscheinlichsten bis zum Morgen etwas?",
+          "Wer in dieser Gruppe bereut am wahrscheinlichsten eine Nachricht von letzter Nacht?"
+        ],
+        "placeholder": "Name eingeben"
+      }
+    }
   }
 ]

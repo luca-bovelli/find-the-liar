@@ -79,6 +79,27 @@ export function validateContent(
       promptsInPair.add(normalized);
       normalizedPrompts.add(normalized);
     }
+
+    for (const [language, translation] of Object.entries(pair.translations ?? {})) {
+      if (
+        !translation ||
+        !Array.isArray(translation.questions) ||
+        translation.questions.length !== pair.questions.length ||
+        translation.questions.some((prompt) => !prompt.trim())
+      ) {
+        throw new Error(
+          `Question pair ${pair.id} has an invalid "${language}" translation.`,
+        );
+      }
+      if (
+        new Set(translation.questions.map((prompt) => prompt.trim().toLowerCase())).size !==
+        translation.questions.length
+      ) {
+        throw new Error(
+          `Question pair ${pair.id} has duplicate prompts in its "${language}" translation.`,
+        );
+      }
+    }
   }
 }
 

@@ -1,16 +1,22 @@
 import type { ReactNode } from 'react';
 import {
   ActivityIndicator,
-  Pressable,
   StyleSheet,
   Text,
   View,
   type StyleProp,
   type ViewStyle,
 } from 'react-native';
-import { colors, radii } from '../theme';
+import { LinearGradient } from 'expo-linear-gradient';
+import { colors, font, gradients, radii, type GradientPair } from '../theme';
+import { PressableScale } from './PressableScale';
 
-type ButtonVariant = 'primary' | 'secondary' | 'danger' | 'ghost';
+type ButtonVariant = 'primary' | 'reveal' | 'secondary' | 'ghost';
+
+const gradientByVariant: Partial<Record<ButtonVariant, GradientPair>> = {
+  primary: gradients.cta,
+  reveal: gradients.reveal,
+};
 
 type PrimaryButtonProps = {
   title: string;
@@ -33,66 +39,70 @@ export function PrimaryButton({
   style,
   accessibilityHint,
 }: PrimaryButtonProps) {
+  const gradient = gradientByVariant[variant];
+  const inactive = disabled || loading;
+
+  const inner = loading ? (
+    <ActivityIndicator color={gradient ? colors.white : colors.ink} />
+  ) : (
+    <View style={styles.content}>
+      {icon}
+      <Text style={[styles.label, font(17, 600), !gradient && styles.quietLabel]}>
+        {title}
+      </Text>
+    </View>
+  );
+
   return (
-    <Pressable
+    <PressableScale
       accessibilityRole="button"
       accessibilityHint={accessibilityHint}
-      accessibilityState={{ disabled: disabled || loading }}
-      disabled={disabled || loading}
+      accessibilityState={{ disabled: inactive }}
+      disabled={inactive}
       onPress={onPress}
-      style={({ pressed }) => [
+      scaleTo={0.97}
+      style={[
         styles.base,
-        styles[variant],
-        (disabled || loading) && styles.disabled,
-        pressed && !disabled && !loading && styles.pressed,
+        variant === 'secondary' && styles.secondary,
+        inactive && styles.disabled,
         style,
       ]}
     >
-      {loading ? (
-        <ActivityIndicator color={variant === 'secondary' ? colors.ink : colors.white} />
+      {gradient ? (
+        <LinearGradient
+          colors={gradient}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 0 }}
+          style={styles.fill}
+        >
+          {inner}
+        </LinearGradient>
       ) : (
-        <View style={styles.content}>
-          {icon}
-          <Text
-            style={[
-              styles.label,
-              (variant === 'secondary' || variant === 'ghost') && styles.darkLabel,
-            ]}
-          >
-            {title}
-          </Text>
-        </View>
+        <View style={styles.fill}>{inner}</View>
       )}
-    </Pressable>
+    </PressableScale>
   );
 }
 
 const styles = StyleSheet.create({
   base: {
-    minHeight: 58,
-    borderRadius: radii.md,
+    minHeight: 56,
+    // iOS filled-button proportions.
+    borderRadius: 14,
+    overflow: 'hidden',
+  },
+  secondary: {
+    backgroundColor: colors.surfaceRaised,
+  },
+  fill: {
+    flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 22,
-  },
-  primary: {
-    backgroundColor: colors.accent,
-  },
-  secondary: {
-    backgroundColor: colors.surfaceMuted,
-  },
-  danger: {
-    backgroundColor: colors.danger,
-  },
-  ghost: {
-    backgroundColor: 'transparent',
+    paddingVertical: 14,
   },
   disabled: {
-    opacity: 0.38,
-  },
-  pressed: {
-    opacity: 0.82,
-    transform: [{ scale: 0.985 }],
+    opacity: 0.35,
   },
   content: {
     flexDirection: 'row',
@@ -102,11 +112,8 @@ const styles = StyleSheet.create({
   },
   label: {
     color: colors.white,
-    fontSize: 18,
-    fontWeight: '800',
-    letterSpacing: -0.2,
   },
-  darkLabel: {
+  quietLabel: {
     color: colors.ink,
   },
 });

@@ -1,20 +1,44 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import * as DocumentPicker from 'expo-document-picker';
 import { File } from 'expo-file-system';
 import * as Haptics from 'expo-haptics';
 import { StatusBar } from 'expo-status-bar';
-import { ActivityIndicator, Alert, AppState, StyleSheet, Text, View } from 'react-native';
+import {
+  Jost_400Regular,
+  Jost_500Medium,
+  Jost_600SemiBold,
+  Jost_700Bold,
+  useFonts,
+} from '@expo-google-fonts/jost';
+import {
+  ActivityIndicator,
+  AppState,
+  BackHandler,
+  Share,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 import {
   SafeAreaProvider,
   initialWindowMetrics,
 } from 'react-native-safe-area-context';
+import { AppDialog, type DialogConfig } from './src/components/AppDialog';
+import { Logo } from './src/components/Logo';
+import { type QuestionDraft } from './src/components/QuestionEditorModal';
 import {
   categories as builtInCategories,
   questionPairs as builtInQuestionPairs,
 } from './src/content';
-import { parseQuestionSetJson } from './src/content/importQuestionSet';
+import { serializeQuestionSet } from './src/content/exportQuestionSet';
+import {
+  pairSignature,
+  parseQuestionSetJson,
+  uniqueId,
+} from './src/content/importQuestionSet';
 import {
   appendRecentQuestion,
+  assignAvatars,
   beginAnswer,
   clampImpostorCount,
   createRound,
@@ -25,10 +49,10 @@ import {
   submitAnswer,
   validatePlayers,
 } from './src/game/engine';
-import { AnswerScreen } from './src/screens/AnswerScreen';
+import { categoryName, getStrings } from './src/i18n';
 import { AnswersRevealScreen } from './src/screens/AnswersRevealScreen';
-import { HandoffScreen } from './src/screens/HandoffScreen';
 import { HomeScreen } from './src/screens/HomeScreen';
+import { PlayScreen } from './src/screens/PlayScreen';
 import { ResultScreen } from './src/screens/ResultScreen';
 import { SettingsScreen } from './src/screens/SettingsScreen';
 import {
@@ -36,17 +60,50 @@ import {
   makeDefaultPlayer,
   saveAppState,
 } from './src/storage';
-import { colors } from './src/theme';
-import type { PersistedAppState, Player, Round, Settings } from './src/types';
+import { colors, font } from './src/theme';
+import type {
+  Category,
+  PersistedAppState,
+  Player,
+  QuestionPair,
+  Round,
+  Settings,
+} from './src/types';
 
 type AppScreen = 'home' | 'settings';
 
-function GameApp() {
+function GameApp({ fontsLoaded }: { fontsLoaded: boolean }) {
   const [appData, setAppData] = useState<PersistedAppState | null>(null);
   const [screen, setScreen] = useState<AppScreen>('home');
   const [round, setRound] = useState<Round | null>(null);
+  const [dialog, setDialog] = useState<DialogConfig | null>(null);
   const [appIsActive, setAppIsActive] = useState(AppState.currentState === 'active');
-  const [isImporting, setIsImporting] = useState(false);
+  const [homeAvatars, setHomeAvatars] = useState<Record<string, number>>({});
+  const settingsBackRef = useRef<(() => boolean) | null>(null);
+
+  // Reshuffle the avatar cast every time the players screen is (re)opened;
+  // the same assignment is then carried into the next round.
+  const showingHome = Boolean(appData) && !round && screen === 'home';
+  useEffect(() => {
+    if (showingHome) {
+      setHomeAvatars(assignAvatars(appData?.players.map((player) => player.id) ?? []));
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [showingHome]);
+
+  // Players added while the screen is open get one of the unused variants.
+  useEffect(() => {
+    if (!appData) {
+      return;
+    }
+    setHomeAvatars((current) => {
+      const ids = appData.players.map((player) => player.id);
+      if (ids.every((id) => current[id] !== undefined)) {
+        return current;
+      }
+      return assignAvatars(ids, current);
+    });
+  }, [appData?.players]);
 
   useEffect(() => {
     let mounted = true;
@@ -79,6 +136,8 @@ function GameApp() {
     return () => clearTimeout(timeout);
   }, [appData]);
 
+  const s = getStrings(appData?.settings.language ?? 'en');
+
   const haptic = (kind: 'selection' | 'success' | 'warning' = 'selection') => {
     if (!appData?.settings.hapticsEnabled) {
       return;
@@ -99,22 +158,63 @@ function GameApp() {
     return validatePlayers(appData.players);
   }, [appData]);
 
-  const allCategories = useMemo(
-    () => [...builtInCategories, ...(appData?.customCategories ?? [])],
-    [appData?.customCategories],
-  );
-  const allQuestionPairs = useMemo(
-    () => [...builtInQuestionPairs, ...(appData?.customQuestionPairs ?? [])],
-    [appData?.customQuestionPairs],
-  );
 
-  if (!appData) {
+  const quitRound = () => {
+    setDialog({
+      title: s.leaveRoundTitle,
+      message: s.leaveRoundMessage,
+      actions: [
+        { label: s.keepPlaying, variant: 'ghost' },
+        {
+          label: s.leaveRound,
+          variant: 'reveal',
+          onPress: () => {
+            haptic('warning');
+            setRound(null);
+            setScreen('home');
+          },
+        },
+      ],
+    });
+  };
+  const quitRoundRef = useRef(quitRound);
+  quitRoundRef.current = quitRound;
+
+  // Android hardware back: never falls through to closing the app unless
+  // the home screen is already showing.
+  useEffect(() => {
+    const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
+      if (dialog) {
+        setDialog(null);
+        return true;
+      }
+      if (round) {
+        if (round.phase === 'impostorReveal') {
+          setRound(null);
+          setScreen('home');
+        } else {
+          quitRoundRef.current();
+        }
+        return true;
+      }
+      if (screen === 'settings') {
+        // Settings gets first refusal (closes pack view / edit mode).
+        if (settingsBackRef.current?.()) {
+          return true;
+        }
+        setScreen('home');
+        return true;
+      }
+      return false;
+    });
+    return () => subscription.remove();
+  }, [dialog, round, screen]);
+
+  if (!appData || !fontsLoaded) {
     return (
       <View style={styles.loadingScreen}>
-        <View style={styles.loadingMark}>
-          <Text style={styles.loadingMarkText}>?</Text>
-        </View>
-        <ActivityIndicator color={colors.accent} size="small" />
+        <Logo width={168} />
+        <ActivityIndicator color={colors.inkMuted} size="small" />
       </View>
     );
   }
@@ -138,7 +238,19 @@ function GameApp() {
 
   const updateSettings = (settings: Settings) => {
     haptic();
-    setAppData((current) => (current ? { ...current, settings } : current));
+    setAppData((current) =>
+      current
+        ? {
+            ...current,
+            settings,
+            // A smaller memory takes effect immediately.
+            recentlyUsedQuestionIds:
+              settings.repeatMemorySize > 0
+                ? current.recentlyUsedQuestionIds.slice(-settings.repeatMemorySize)
+                : [],
+          }
+        : current,
+    );
   };
 
   const startNewRound = () => {
@@ -147,7 +259,8 @@ function GameApp() {
         players: appData.players,
         settings: appData.settings,
         recentlyUsedQuestionIds: appData.recentlyUsedQuestionIds,
-        questionPairs: allQuestionPairs,
+        questionPairs: appData.questionPairs,
+        avatarIndexByPlayerId: homeAvatars,
       });
       setRound(nextRound);
       setScreen('home');
@@ -158,47 +271,36 @@ function GameApp() {
               recentlyUsedQuestionIds: appendRecentQuestion(
                 current.recentlyUsedQuestionIds,
                 nextRound.questionPairId,
+                current.settings.repeatMemorySize,
               ),
             }
           : current,
       );
       haptic('success');
     } catch (error) {
-      Alert.alert(
-        'Can’t start this round',
-        error instanceof Error ? error.message : 'Check the players and settings.',
-      );
+      setDialog({
+        title: s.cantStartTitle,
+        message:
+          error instanceof Error
+            ? (s.engineErrors[error.message] ?? error.message)
+            : s.cantStartFallback,
+        actions: [{ label: s.ok, variant: 'secondary' }],
+      });
     }
   };
 
-  const importQuestionSet = async () => {
-    setIsImporting(true);
+  // Shared tail of both import paths: parse, merge, report. Returns
+  // whether the import succeeded (the paste sheet closes on success).
+  const applyImportedText = (text: string): boolean => {
     try {
-      const result = await DocumentPicker.getDocumentAsync({
-        type: ['application/json', 'text/json', 'text/plain'],
-        copyToCacheDirectory: true,
-        multiple: false,
-      });
-      if (result.canceled) {
-        return;
-      }
-
-      const asset = result.assets[0];
-      if (asset.size && asset.size > 2_000_000) {
-        throw new Error('Question-set files must be smaller than 2 MB.');
-      }
-      const text = await new File(asset.uri).text();
-      const imported = parseQuestionSetJson(text, allCategories, allQuestionPairs);
+      const imported = parseQuestionSetJson(text, appData.categories, appData.questionPairs);
 
       setAppData((current) => {
         if (!current) return current;
         return {
           ...current,
-          customCategories: [...current.customCategories, ...imported.categoriesToAdd],
-          customQuestionPairs: [
-            ...current.customQuestionPairs,
-            ...imported.questionsToAdd,
-          ],
+          categories: [...current.categories, ...imported.categoriesToAdd],
+          questionPairs: [...current.questionPairs, ...imported.questionsToAdd],
           settings: {
             ...current.settings,
             enabledCategoryIds: [
@@ -212,72 +314,202 @@ function GameApp() {
       });
       haptic('success');
 
-      const categoryMessage = imported.categoriesToAdd.length
-        ? ` Created ${imported.categoriesToAdd.length} new ${
-            imported.categoriesToAdd.length === 1 ? 'category' : 'categories'
-          }.`
-        : '';
-      const duplicateMessage = imported.skippedDuplicates
-        ? ` Skipped ${imported.skippedDuplicates} duplicate ${
-            imported.skippedDuplicates === 1 ? 'pair' : 'pairs'
-          }.`
-        : '';
-      Alert.alert(
-        'Question set imported',
-        `Added ${imported.questionsToAdd.length} question ${
-          imported.questionsToAdd.length === 1 ? 'pair' : 'pairs'
-        }.${categoryMessage}${duplicateMessage}`,
-      );
+      const parts = [
+        s.importedPairs(imported.questionsToAdd.length),
+        imported.categoriesToAdd.length
+          ? s.importedCategories(imported.categoriesToAdd.length)
+          : '',
+        imported.skippedDuplicates ? s.importedSkipped(imported.skippedDuplicates) : '',
+      ].filter(Boolean);
+      setDialog({
+        title: s.importedTitle,
+        message: parts.join(' '),
+        actions: [{ label: s.ok, variant: 'secondary' }],
+      });
+      return true;
     } catch (error) {
-      Alert.alert(
-        'Couldn’t import this file',
-        error instanceof Error ? error.message : 'Choose a valid JSON question set.',
-      );
-    } finally {
-      setIsImporting(false);
+      setDialog({
+        title: s.importFailedTitle,
+        message: error instanceof Error ? error.message : s.importFailedFallback,
+        actions: [{ label: s.ok, variant: 'secondary' }],
+      });
+      return false;
     }
   };
 
-  const removeImportedContent = () => {
-    Alert.alert(
-      'Remove imported questions?',
-      'This deletes every question set imported on this device. Built-in packs are unaffected.',
-      [
-        { text: 'Cancel', style: 'cancel' },
-        {
-          text: 'Remove all',
-          style: 'destructive',
-          onPress: () => {
-            const customCategoryIds = new Set(
-              appData.customCategories.map((category) => category.id),
-            );
-            setAppData((current) => {
-              if (!current) return current;
-              const remainingEnabled = current.settings.enabledCategoryIds.filter(
-                (id) => !customCategoryIds.has(id),
-              );
-              return {
-                ...current,
-                customCategories: [],
-                customQuestionPairs: [],
-                recentlyUsedQuestionIds: current.recentlyUsedQuestionIds.filter((id) =>
-                  builtInQuestionPairs.some((pair) => pair.id === id),
-                ),
-                settings: {
-                  ...current.settings,
-                  enabledCategoryIds: remainingEnabled.length
-                    ? remainingEnabled
-                    : builtInCategories
-                        .filter((category) => category.defaultEnabled)
-                        .map((category) => category.id),
-                },
-              };
-            });
-            haptic('warning');
-          },
-        },
-      ],
+  const importFromFile = async () => {
+    try {
+      const result = await DocumentPicker.getDocumentAsync({
+        type: ['application/json', 'text/json', 'text/plain'],
+        copyToCacheDirectory: true,
+        multiple: false,
+      });
+      if (result.canceled) {
+        return;
+      }
+      const asset = result.assets[0];
+      if (asset.size && asset.size > 2_000_000) {
+        throw new Error(s.importTooLarge);
+      }
+      // On web the picker returns a DOM File; expo-file-system is native-only.
+      const text = asset.file
+        ? await asset.file.text()
+        : await new File(asset.uri).text();
+      applyImportedText(text);
+    } catch (error) {
+      setDialog({
+        title: s.importFailedTitle,
+        message: error instanceof Error ? error.message : s.importFailedFallback,
+        actions: [{ label: s.ok, variant: 'secondary' }],
+      });
+    }
+  };
+
+  const shareCategory = async (categoryId: string) => {
+    const category = appData.categories.find((candidate) => candidate.id === categoryId);
+    if (!category) {
+      return;
+    }
+    const pairs = appData.questionPairs.filter((pair) => pair.categoryId === categoryId);
+    try {
+      await Share.share({
+        title: `${categoryName(category, appData.settings.language)} — Find the Liar`,
+        message: serializeQuestionSet(category, pairs),
+      });
+    } catch {
+      // The user backed out of the share sheet.
+    }
+  };
+
+  const addPack = (): string => {
+    const usedIds = new Set(appData.categories.map((category) => category.id));
+    const id = uniqueId(`pack-${Date.now().toString(36)}`, usedIds);
+    const pack: Category = {
+      id,
+      name: '',
+      description: '',
+      emoji: '📦',
+      defaultEnabled: false,
+      ageRating: 0,
+    };
+    haptic();
+    setAppData((current) =>
+      current
+        ? {
+            ...current,
+            categories: [...current.categories, pack],
+            settings: {
+              ...current.settings,
+              enabledCategoryIds: [...current.settings.enabledCategoryIds, id],
+            },
+          }
+        : current,
     );
+    return id;
+  };
+
+  const updatePack = (id: string, changes: { name?: string; emoji?: string }) => {
+    setAppData((current) =>
+      current
+        ? {
+            ...current,
+            categories: current.categories.map((category) =>
+              category.id === id ? { ...category, ...changes } : category,
+            ),
+          }
+        : current,
+    );
+  };
+
+  const deletePack = (id: string) => {
+    haptic('warning');
+    setAppData((current) => {
+      if (!current) return current;
+      const removedPairIds = new Set(
+        current.questionPairs
+          .filter((pair) => pair.categoryId === id)
+          .map((pair) => pair.id),
+      );
+      return {
+        ...current,
+        categories: current.categories.filter((category) => category.id !== id),
+        questionPairs: current.questionPairs.filter((pair) => pair.categoryId !== id),
+        recentlyUsedQuestionIds: current.recentlyUsedQuestionIds.filter(
+          (pairId) => !removedPairIds.has(pairId),
+        ),
+        settings: {
+          ...current.settings,
+          enabledCategoryIds: current.settings.enabledCategoryIds.filter(
+            (categoryId) => categoryId !== id,
+          ),
+        },
+      };
+    });
+  };
+
+  const saveQuestion = (draft: QuestionDraft) => {
+    haptic('success');
+    setAppData((current) => {
+      if (!current) return current;
+      if (draft.id) {
+        const id = draft.id;
+        return {
+          ...current,
+          questionPairs: current.questionPairs.map((pair) =>
+            pair.id === id ? { ...(draft as QuestionPair), id } : pair,
+          ),
+        };
+      }
+      const usedIds = new Set(current.questionPairs.map((pair) => pair.id));
+      const id = uniqueId(`${draft.categoryId}-q`, usedIds);
+      return {
+        ...current,
+        questionPairs: [...current.questionPairs, { ...draft, id }],
+      };
+    });
+  };
+
+  const deleteQuestion = (pairId: string) => {
+    haptic('warning');
+    setAppData((current) =>
+      current
+        ? {
+            ...current,
+            questionPairs: current.questionPairs.filter((pair) => pair.id !== pairId),
+            recentlyUsedQuestionIds: current.recentlyUsedQuestionIds.filter(
+              (id) => id !== pairId,
+            ),
+          }
+        : current,
+    );
+  };
+
+  // Re-adds bundle packs/questions that were deleted, skipping anything
+  // that still exists (by id or by question-text signature).
+  const restoreBuiltIns = () => {
+    haptic('success');
+    setAppData((current) => {
+      if (!current) return current;
+      const categoryIds = new Set(current.categories.map((category) => category.id));
+      const pairIds = new Set(current.questionPairs.map((pair) => pair.id));
+      const signatures = new Set(
+        current.questionPairs.map((pair) => pairSignature(pair.questions)),
+      );
+      const categoriesToAdd = builtInCategories.filter(
+        (category) => !categoryIds.has(category.id),
+      );
+      const pairsToAdd = builtInQuestionPairs.filter(
+        (pair) => !pairIds.has(pair.id) && !signatures.has(pairSignature(pair.questions)),
+      );
+      if (!categoriesToAdd.length && !pairsToAdd.length) {
+        return current;
+      }
+      return {
+        ...current,
+        categories: [...current.categories, ...categoriesToAdd],
+        questionPairs: [...current.questionPairs, ...pairsToAdd],
+      };
+    });
   };
 
   const isPrivatePhase = round?.phase === 'handoff' || round?.phase === 'answering';
@@ -287,22 +519,28 @@ function GameApp() {
     content = (
       <SettingsScreen
         settings={appData.settings}
-        categories={allCategories}
+        categories={appData.categories}
+        questionPairs={appData.questionPairs}
+        strings={s}
         playerCount={appData.players.length}
         maxImpostors={getMaxImpostors(appData.players.length)}
-        customCategoryCount={appData.customCategories.length}
-        customQuestionCount={appData.customQuestionPairs.length}
-        isImporting={isImporting}
         onChange={updateSettings}
-        onImportQuestionSet={() => void importQuestionSet()}
-        onRemoveImported={removeImportedContent}
+        onImportText={(text) => Promise.resolve(applyImportedText(text))}
+        onImportFile={() => void importFromFile()}
+        onShareCategory={(categoryId) => void shareCategory(categoryId)}
+        onAddPack={addPack}
+        onUpdatePack={updatePack}
+        onDeletePack={deletePack}
+        onSaveQuestion={saveQuestion}
+        onDeleteQuestion={deleteQuestion}
+        onRestoreBuiltIns={restoreBuiltIns}
         onClearHistory={() => {
           haptic('success');
           setAppData((current) =>
             current ? { ...current, recentlyUsedQuestionIds: [] } : current,
           );
-          Alert.alert('History reset', 'All question pairs are eligible again.');
         }}
+        backHandlerRef={settingsBackRef}
         onClose={() => setScreen('home')}
       />
     );
@@ -310,7 +548,9 @@ function GameApp() {
     content = (
       <HomeScreen
         players={appData.players}
-        validationError={playerError}
+        avatarAssignment={homeAvatars}
+        strings={s}
+        validationError={playerError ? (s.engineErrors[playerError] ?? playerError) : null}
         onChangePlayerName={(playerId, name) => {
           updatePlayers(
             appData.players.map((player) =>
@@ -347,30 +587,27 @@ function GameApp() {
           <Text style={styles.errorText}>A player is missing from this round.</Text>
         </View>
       );
-    } else if (round.phase === 'handoff') {
+    } else if (round.phase === 'handoff' || round.phase === 'answering') {
       content = (
-        <HandoffScreen
+        <PlayScreen
+          key={currentPlayer.id}
           player={currentPlayer}
+          avatarIndex={round.avatarIndexByPlayerId[currentPlayer.id] ?? 0}
           currentIndex={round.currentPlayerIndex}
           totalPlayers={round.playerOrder.length}
-          onReady={() => {
+          question={getQuestionForPlayer(round, currentPlayer.id)}
+          placeholder={round.placeholder || s.answerPlaceholders[round.answerType]}
+          flipHint={s.tapToFlip}
+          flipped={round.phase === 'answering'}
+          onFlip={() => {
             haptic();
             setRound(beginAnswer(round));
           }}
-        />
-      );
-    } else if (round.phase === 'answering') {
-      content = (
-        <AnswerScreen
-          key={currentPlayer.id}
-          player={currentPlayer}
-          question={getQuestionForPlayer(round, currentPlayer.id)}
-          answerType={round.answerType}
-          placeholder={round.placeholder}
           onSubmit={(answer) => {
             haptic('success');
             setRound(submitAnswer(round, currentPlayer.id, answer));
           }}
+          onQuit={quitRound}
         />
       );
     } else if (round.phase === 'answersReveal') {
@@ -378,6 +615,8 @@ function GameApp() {
         <AnswersRevealScreen
           players={appData.players}
           round={round}
+          strings={s}
+          onHaptic={haptic}
           onReveal={() => {
             haptic('warning');
             setRound(revealImpostors(round));
@@ -389,6 +628,7 @@ function GameApp() {
         <ResultScreen
           players={appData.players}
           round={round}
+          strings={s}
           onNextRound={startNewRound}
           onBackToPlayers={() => {
             haptic();
@@ -403,13 +643,11 @@ function GameApp() {
   return (
     <View style={styles.appRoot}>
       {content}
+      <AppDialog config={dialog} onClose={() => setDialog(null)} />
       {!appIsActive && isPrivatePhase ? (
         <View style={styles.privacyCover}>
-          <View style={styles.privacyMark}>
-            <Text style={styles.privacyMarkText}>?</Text>
-          </View>
-          <Text style={styles.privacyTitle}>Private round in progress</Text>
-          <Text style={styles.privacySubtitle}>Open the app to continue.</Text>
+          <Logo width={168} />
+          <Text style={[styles.privacyTitle, font(15, 500)]}>{s.roundInProgress}</Text>
         </View>
       ) : null}
     </View>
@@ -417,32 +655,30 @@ function GameApp() {
 }
 
 export default function App() {
+  const [fontsLoaded] = useFonts({
+    Jost_400Regular,
+    Jost_500Medium,
+    Jost_600SemiBold,
+    Jost_700Bold,
+  });
+
   return (
     <SafeAreaProvider initialMetrics={initialWindowMetrics}>
-      <StatusBar style="dark" />
-      <GameApp />
+      <StatusBar style="light" />
+      <GameApp fontsLoaded={fontsLoaded} />
     </SafeAreaProvider>
   );
 }
 
 const styles = StyleSheet.create({
-  appRoot: { flex: 1, backgroundColor: colors.background },
+  appRoot: { flex: 1, backgroundColor: colors.bg },
   loadingScreen: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: colors.background,
-    gap: 18,
+    backgroundColor: colors.bg,
+    gap: 28,
   },
-  loadingMark: {
-    width: 70,
-    height: 70,
-    borderRadius: 24,
-    backgroundColor: colors.black,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  loadingMarkText: { color: colors.white, fontSize: 38, fontWeight: '900' },
   errorText: { color: colors.danger, fontSize: 16, fontWeight: '700' },
   privacyCover: {
     position: 'absolute',
@@ -451,19 +687,10 @@ const styles = StyleSheet.create({
     bottom: 0,
     left: 0,
     zIndex: 999,
-    backgroundColor: colors.background,
+    backgroundColor: colors.bg,
     alignItems: 'center',
     justifyContent: 'center',
+    gap: 20,
   },
-  privacyMark: {
-    width: 70,
-    height: 70,
-    borderRadius: 24,
-    backgroundColor: colors.black,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  privacyMarkText: { color: colors.white, fontSize: 38, fontWeight: '900' },
-  privacyTitle: { color: colors.ink, fontSize: 22, fontWeight: '900', marginTop: 20 },
-  privacySubtitle: { color: colors.inkMuted, fontSize: 15, marginTop: 5 },
+  privacyTitle: { color: colors.inkMuted },
 });
