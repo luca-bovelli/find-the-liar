@@ -99,7 +99,7 @@ const styles = StyleSheet.create({
     maxHeight: 200,
     marginTop: 16,
     borderRadius: layout.rRow,
-    backgroundColor: colors.field,
+    backgroundColor: colors.fill,
     color: colors.t1,
     paddingHorizontal: 14,
     paddingVertical: 11,

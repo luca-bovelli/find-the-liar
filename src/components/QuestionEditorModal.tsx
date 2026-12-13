@@ -145,6 +145,7 @@ export function QuestionEditorModal({
         selected={tab}
         onSelect={setTab}
         stretch
+        flat
       />
 
       <ScrollView
@@ -162,6 +163,7 @@ export function QuestionEditorModal({
             selected={answerType}
             onSelect={setAnswerType}
             stretch
+            flat
           />
         </View>
       </ScrollView>
@@ -203,7 +205,7 @@ const styles = StyleSheet.create({
   },
   field: {
     borderRadius: layout.rRow,
-    backgroundColor: colors.field,
+    backgroundColor: colors.fill,
     color: colors.t1,
     paddingHorizontal: 14,
     paddingVertical: 11,

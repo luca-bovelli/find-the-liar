@@ -1,7 +1,6 @@
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { Avatar } from '../components/Avatar';
 import { Button, RoundButton } from '../components/Button';
-import { FadeInView } from '../components/FadeInView';
 import { Glass } from '../components/Glass';
 import { Icon } from '../components/Icon';
 import { Logo } from '../components/Logo';
@@ -45,15 +44,15 @@ export function HomeScreen({
           <Logo width={232} plateGradient={gradients.cta} />
         </View>
       }
-      right={
-        <RoundButton icon="settings" label={strings.settingsTitle} onPress={onOpenSettings} />
-      }
+      right={<RoundButton icon="settings" label={strings.settingsTitle} onPress={onOpenSettings} />}
       bottom={
         <>
           {validationError ? (
-            <Glass read style={styles.chip}>
+            <Glass style={styles.chip}>
               <View style={styles.chipDot} />
-              <Text style={[styles.chipText, font(type.s, 500)]}>{validationError}</Text>
+              <Text style={[styles.chipText, font(type.m, 600)]} numberOfLines={1}>
+                {validationError}
+              </Text>
             </Glass>
           ) : null}
           <Button
@@ -72,57 +71,51 @@ export function HomeScreen({
       <Section title={strings.players} inset="cover">
         {players.map((player, index) => {
           const normalized = normalizedNames[index];
-          const isDuplicate =
-            Boolean(normalized) && normalizedNames.indexOf(normalized) !== index;
+          const isDuplicate = Boolean(normalized) && normalizedNames.indexOf(normalized) !== index;
           const isInvalid = !normalized || isDuplicate;
           const name = player.name || strings.playerPlaceholder(index + 1);
           return (
-            <FadeInView key={player.id} delay={Math.min(index * 40, 240)}>
-              <Row
-                cover={
-                  <Avatar
-                    name={player.name}
-                    seed={player.id}
-                    avatarIndex={avatarAssignment[player.id]}
-                    size={layout.cover}
-                  />
-                }
-                aside={
-                  <Pressable
-                    accessibilityRole="button"
-                    accessibilityLabel={strings.removePlayer(name)}
-                    disabled={players.length <= 1}
-                    hitSlop={12}
-                    onPress={() => onRemovePlayer(player.id)}
-                    style={({ pressed }) => [styles.remove, pressed && styles.removePressed]}
-                  >
-                    <Icon
-                      name="close"
-                      size={16}
-                      opacity={players.length <= 1 ? opacity.faint : opacity.inactive}
-                    />
-                  </Pressable>
-                }
-              >
-                <TextInput
-                  accessibilityLabel={`Player ${index + 1} name`}
-                  autoCapitalize="words"
-                  autoCorrect={false}
-                  maxLength={24}
-                  onChangeText={(text) => onChangePlayerName(player.id, text)}
-                  placeholder={strings.playerPlaceholder(index + 1)}
-                  placeholderTextColor={colors.t2}
-                  returnKeyType="done"
-                  selectTextOnFocus={player.name.startsWith('Player ')}
-                  style={[
-                    styles.nameInput,
-                    font(type.field, 600),
-                    isInvalid && styles.invalid,
-                  ]}
-                  value={player.name}
+            <Row
+              key={player.id}
+              cover={
+                <Avatar
+                  name={player.name}
+                  seed={player.id}
+                  avatarIndex={avatarAssignment[player.id]}
+                  size={layout.cover}
                 />
-              </Row>
-            </FadeInView>
+              }
+              aside={
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={strings.removePlayer(name)}
+                  disabled={players.length <= 1}
+                  hitSlop={12}
+                  onPress={() => onRemovePlayer(player.id)}
+                  style={({ pressed }) => [styles.remove, pressed && styles.removePressed]}
+                >
+                  <Icon
+                    name="close"
+                    size={16}
+                    opacity={players.length <= 1 ? opacity.faint : opacity.inactive}
+                  />
+                </Pressable>
+              }
+            >
+              <TextInput
+                accessibilityLabel={`Player ${index + 1} name`}
+                autoCapitalize="words"
+                autoCorrect={false}
+                maxLength={24}
+                onChangeText={(text) => onChangePlayerName(player.id, text)}
+                placeholder={strings.playerPlaceholder(index + 1)}
+                placeholderTextColor={colors.t2}
+                returnKeyType="done"
+                selectTextOnFocus={player.name.startsWith('Player ')}
+                style={[styles.nameInput, font(type.field, 600), isInvalid && styles.invalid]}
+                value={player.name}
+              />
+            </Row>
           );
         })}
         {players.length < 20 ? (
@@ -144,7 +137,6 @@ export function HomeScreen({
 const styles = StyleSheet.create({
   hero: {
     alignItems: 'center',
-    paddingBottom: 32,
   },
   nameInput: {
     color: colors.t1,
@@ -165,13 +157,17 @@ const styles = StyleSheet.create({
   removePressed: {
     backgroundColor: colors.fill,
   },
+  // Fallboard's chip (.chip): a note floating over the page, its red dot
+  // a mark
   chip: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: layout.gap,
-    paddingVertical: 10,
-    paddingHorizontal: 16,
-    borderRadius: 22,
+    height: layout.control,
+    paddingLeft: 14,
+    paddingRight: 16,
+    borderRadius: layout.rContinue,
+    maxWidth: '100%',
   },
   chipDot: {
     width: 8,

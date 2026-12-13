@@ -58,6 +58,9 @@ import {
   saveAppState,
 } from './src/storage';
 import { colors, font, type } from './src/theme';
+import { installWebStyles } from './src/webStyles';
+
+installWebStyles();
 import type {
   Category,
   PersistedAppState,
@@ -674,11 +677,14 @@ function GameApp({ fontsLoaded }: { fontsLoaded: boolean }) {
         />
       );
     } else if (round.phase === 'answersReveal') {
+      const pair = appData.questionPairs.find((candidate) => candidate.id === round.questionPairId);
+      const pack = pair && appData.categories.find((category) => category.id === pair.categoryId);
       content = (
         <AnswersRevealScreen
           players={appData.players}
           round={round}
           strings={s}
+          packLabel={pack ? `${pack.emoji} ${categoryName(pack, appData.settings.language)}`.trim() : undefined}
           onHaptic={haptic}
           onReveal={() => {
             haptic('warning');
@@ -708,6 +714,7 @@ function GameApp({ fontsLoaded }: { fontsLoaded: boolean }) {
       <PageStack
         pageKey={round ? 'round' : screen}
         depth={!round && screen === 'settings' ? 1 : 0}
+        appear
       >
         {content}
       </PageStack>

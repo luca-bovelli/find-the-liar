@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
-import { Animated, StyleSheet, Text, View } from 'react-native';
+import { useEffect, useState } from 'react';
+import { StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { colors, font, layout, motion, type, underTop } from '../theme';
+import { colors, font, layout, type, underTop } from '../theme';
 import { Glass } from './Glass';
-import { Icon } from './Icon';
+import { useColumn } from './Page';
 
 type ToastProps = {
   // A new message (or the same one again, with a new `id`) shows the toast.
@@ -11,46 +11,38 @@ type ToastProps = {
   id?: number;
 };
 
-const SHOW_MS = 1800;
+// Fallboard's toast (dist/index.html .toast, js/app.js toast): a short note
+// on reading glass, centred just under the top controls, shown for seven
+// seconds.
+const SHOW_MS = 7000;
 
-// Fallboard's toast: a short note on reading glass, centred just under the
-// top controls, that fades away by itself.
 export function Toast({ message, id = 0 }: ToastProps) {
   const insets = useSafeAreaInsets();
-  const fade = useRef(new Animated.Value(0)).current;
+  const column = useColumn();
   const [shown, setShown] = useState<string | null>(null);
 
   useEffect(() => {
     if (!message) return;
     setShown(message);
-    fade.setValue(0);
-    const animation = Animated.sequence([
-      Animated.timing(fade, { toValue: 1, duration: motion.state, easing: motion.ease, useNativeDriver: true }),
-      Animated.delay(SHOW_MS),
-      Animated.timing(fade, { toValue: 0, duration: motion.fade, useNativeDriver: true }),
-    ]);
-    animation.start(({ finished }) => {
-      if (finished) setShown(null);
-    });
-    return () => animation.stop();
-  }, [message, id, fade]);
+    const timer = setTimeout(() => setShown(null), SHOW_MS);
+    return () => clearTimeout(timer);
+  }, [message, id]);
 
   if (!shown) {
     return null;
   }
   return (
-    <View pointerEvents="none" style={[styles.wrap, { top: insets.top + underTop }]}>
-      <Animated.View
-        style={{
-          opacity: fade,
-          transform: [{ translateY: fade.interpolate({ inputRange: [0, 1], outputRange: [-6, 0] }) }],
-        }}
-      >
-        <Glass read style={styles.toast}>
-          <Icon name="check" size={16} />
-          <Text style={[styles.text, font(type.s, 500)]}>{shown}</Text>
-        </Glass>
-      </Animated.View>
+    <View
+      pointerEvents="none"
+      accessibilityLiveRegion="polite"
+      style={[
+        styles.wrap,
+        { top: insets.top + underTop, left: column.gutterLeft, right: column.gutterRight },
+      ]}
+    >
+      <Glass read style={styles.toast}>
+        <Text style={[styles.text, font(type.s)]}>{shown}</Text>
+      </Glass>
     </View>
   );
 }
@@ -58,20 +50,17 @@ export function Toast({ message, id = 0 }: ToastProps) {
 const styles = StyleSheet.create({
   wrap: {
     position: 'absolute',
-    left: layout.edge,
-    right: layout.edge,
     alignItems: 'center',
     zIndex: 50,
   },
   toast: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: layout.gap,
+    maxWidth: '100%',
     paddingVertical: 12,
     paddingHorizontal: 16,
-    borderRadius: 22,
+    borderRadius: layout.rContinue,
   },
   text: {
     color: colors.t1,
+    lineHeight: Math.round(type.s * 1.45),
   },
 });

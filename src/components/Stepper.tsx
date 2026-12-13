@@ -1,7 +1,9 @@
-import { Pressable, StyleSheet, Text } from 'react-native';
-import { colors, font, layout, opacity, type } from '../theme';
+import { useRef, useState } from 'react';
+import { Animated, Easing, StyleSheet, Text } from 'react-native';
+import { colors, font, layout, motion, opacity, type } from '../theme';
 import { Glass } from './Glass';
 import { Icon } from './Icon';
+import { PressableScale, PressPill } from './PressableScale';
 
 type StepperProps = {
   value: number;
@@ -13,9 +15,9 @@ type StepperProps = {
   incrementLabel: string;
 };
 
-// − value + on one glass shell, its buttons washed like a segment when
-// pressed (the same 40 px parts, 2 px inside the glass, as the segmented
-// control).
+// − value + in one glass pill, as Fallboard's speed control (.tempo): 40 px
+// parts 2 px inside the glass, a pressed one washed, and the whole pill
+// growing 2 px while one is pressed; the value a readout (14 px, 600).
 export function Stepper({
   value,
   onDecrement,
@@ -25,30 +27,42 @@ export function Stepper({
   decrementLabel,
   incrementLabel,
 }: StepperProps) {
+  const scale = useRef(new Animated.Value(1)).current;
+  const [width, setWidth] = useState(120);
+  const grow = (on: boolean) =>
+    Animated.timing(scale, {
+      toValue: on ? 1 + layout.pressGrow / width : 1,
+      duration: motion.press,
+      easing: Easing.out(Easing.quad),
+      useNativeDriver: true,
+    }).start();
+  const step = (icon: 'minus' | 'plus', label: string, enabled: boolean, onPress: () => void) => (
+    <PressableScale
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      disabled={!enabled}
+      grows={false}
+      hitSlop={4}
+      onPress={onPress}
+      onPressIn={() => grow(true)}
+      onPressOut={() => setTimeout(() => grow(false), layout.pressHold)}
+      style={styles.step}
+    >
+      <PressPill inset={0} />
+      <Icon name={icon} size={18} opacity={enabled ? 1 : opacity.dim} />
+    </PressableScale>
+  );
   return (
-    <Glass style={styles.shell}>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={decrementLabel}
-        disabled={!canDecrement}
-        hitSlop={4}
-        onPress={onDecrement}
-        style={({ pressed }) => [styles.step, pressed && styles.pressed]}
-      >
-        <Icon name="minus" size={18} opacity={canDecrement ? 1 : opacity.dim} />
-      </Pressable>
-      <Text style={[styles.value, font(type.l, 600)]}>{value}</Text>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={incrementLabel}
-        disabled={!canIncrement}
-        hitSlop={4}
-        onPress={onIncrement}
-        style={({ pressed }) => [styles.step, pressed && styles.pressed]}
-      >
-        <Icon name="plus" size={18} opacity={canIncrement ? 1 : opacity.dim} />
-      </Pressable>
-    </Glass>
+    <Animated.View
+      style={{ transform: [{ scale }] }}
+      onLayout={(event) => setWidth(Math.max(event.nativeEvent.layout.width, 1))}
+    >
+      <Glass style={styles.shell}>
+        {step('minus', decrementLabel, canDecrement, onDecrement)}
+        <Text style={[styles.value, font(type.m, 600)]}>{value}</Text>
+        {step('plus', incrementLabel, canIncrement, onIncrement)}
+      </Glass>
+    </Animated.View>
   );
 }
 
@@ -66,9 +80,6 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  pressed: {
-    backgroundColor: colors.fill,
   },
   value: {
     minWidth: 28,

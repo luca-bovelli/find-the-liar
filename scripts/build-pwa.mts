@@ -125,6 +125,10 @@ const head = `
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="${appName}" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <!-- Fallboard's face where the system's isn't SF Pro: Inter, as Fallboard loads it -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" />
     <style>
       html, body { background-color: ${colors.bg}; overscroll-behavior: none; }
     </style>

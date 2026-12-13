@@ -5,6 +5,7 @@ import type { Player, Round } from '../types';
 import { Avatar } from './Avatar';
 import { Burst } from './Burst';
 import { FadeInView } from './FadeInView';
+import { Squircle } from './Squircle';
 
 export type HapticKind = 'selection' | 'success' | 'warning';
 
@@ -260,6 +261,10 @@ function AnswerRow({
       onPressIn={startHold}
       onPressOut={cancelHold}
       onPress={nudge}
+      // the hold is the gesture: a long press must not open the browser's
+      // menu (Android) or end the press (react-native-web ends it on one)
+      onLongPress={() => {}}
+      delayLongPress={HOLD_MS + 1000}
     >
       <Animated.View
         style={
@@ -274,89 +279,91 @@ function AnswerRow({
         }
       >
         <Animated.View
-          style={[
-            styles.row,
-            showLiar && styles.impostorRow,
-            checkable && {
-              transform: [
-                {
-                  scale: hold.interpolate({
-                    inputRange: [0, 1],
-                    outputRange: [1, 1.02],
-                  }),
-                },
-                { scale: bounce },
-                { translateX: shake },
-                { rotate: trembleRotate },
-              ],
-            },
-          ]}
+          style={
+            checkable
+              ? {
+                  transform: [
+                    {
+                      scale: hold.interpolate({
+                        inputRange: [0, 1],
+                        outputRange: [1, 1.02],
+                      }),
+                    },
+                    { scale: bounce },
+                    { translateX: shake },
+                    { rotate: trembleRotate },
+                  ],
+                }
+              : undefined
+          }
         >
-          <View style={[styles.content, showCleared && styles.clearedContent]}>
-            <Avatar
-              name={player.name}
-              seed={player.id}
-              avatarIndex={round.avatarIndexByPlayerId[player.id]}
-              size={layout.cover}
-            />
-            <View style={styles.copy}>
-              <View style={styles.nameRow}>
-                <Text style={[styles.name, font(type.s, 500)]}>{player.name}</Text>
-                {showLiar ? (
-                  <Animated.Text
-                    style={[
-                      styles.liarBadge,
-                      font(type.xs, 700),
-                      checked === 'liar' && { transform: [{ scale: badgePop }] },
-                    ]}
-                  >
-                    {liarLabel}
-                  </Animated.Text>
-                ) : null}
-                {showCleared ? (
-                  <Animated.Text
-                    style={[
-                      styles.clearedBadge,
-                      font(type.xs, 700),
-                      { transform: [{ scale: badgePop }] },
-                    ]}
-                  >
-                    {notLiarLabel}
-                  </Animated.Text>
-                ) : null}
+          <Squircle style={[styles.row, showLiar && styles.impostorRow]}>
+            <View style={[styles.content, showCleared && styles.clearedContent]}>
+              <Avatar
+                name={player.name}
+                seed={player.id}
+                avatarIndex={round.avatarIndexByPlayerId[player.id]}
+                size={layout.cover}
+              />
+              <View style={styles.copy}>
+                <View style={styles.nameRow}>
+                  <Text style={[styles.name, font(type.s, 500)]}>{player.name}</Text>
+                  {showLiar ? (
+                    <Animated.Text
+                      style={[
+                        styles.liarBadge,
+                        font(type.xs, 700),
+                        checked === 'liar' && { transform: [{ scale: badgePop }] },
+                      ]}
+                    >
+                      {liarLabel}
+                    </Animated.Text>
+                  ) : null}
+                  {showCleared ? (
+                    <Animated.Text
+                      style={[
+                        styles.clearedBadge,
+                        font(type.xs, 700),
+                        { transform: [{ scale: badgePop }] },
+                      ]}
+                    >
+                      {notLiarLabel}
+                    </Animated.Text>
+                  ) : null}
+                </View>
+                <Text style={[styles.answer, font(type.card, 650)]}>
+                  {round.answers[player.id] ?? '—'}
+                </Text>
               </View>
-              <Text style={[styles.answer, font(type.card, 650)]}>
-                {round.answers[player.id] ?? '—'}
-              </Text>
             </View>
-          </View>
 
-          {checkable && !checked ? (
-            <Animated.View
-              pointerEvents="none"
-              style={[
-                styles.holdSweep,
-                {
-                  transform: [{ scaleX: hold }],
-                  opacity: hold.interpolate({
-                    inputRange: [0, 0.08, 1],
-                    outputRange: [0, 1, 1],
-                  }),
-                },
-              ]}
-            />
-          ) : null}
-          {checked ? (
-            <Animated.View
-              pointerEvents="none"
-              style={[
-                styles.flashOverlay,
-                checked === 'liar' ? styles.flashLiar : styles.flashClear,
-                { opacity: flash },
-              ]}
-            />
-          ) : null}
-          {burst ? <Burst colors={gradients.reveal} count={18} radius={110} /> : null}
+            {checkable && !checked ? (
+              <Animated.View
+                pointerEvents="none"
+                style={[
+                  styles.holdSweep,
+                  {
+                    transform: [{ scaleX: hold }],
+                    opacity: hold.interpolate({
+                      inputRange: [0, 0.08, 1],
+                      outputRange: [0, 1, 1],
+                    }),
+                  },
+                ]}
+              />
+            ) : null}
+            {checked ? (
+              <Animated.View
+                pointerEvents="none"
+                style={[
+                  styles.flashOverlay,
+                  checked === 'liar' ? styles.flashLiar : styles.flashClear,
+                  { opacity: flash },
+                ]}
+              />
+            ) : null}
+            {burst ? <Burst colors={gradients.reveal} count={18} radius={110} /> : null}
+          </Squircle>
         </Animated.View>
       </Animated.View>
     </Pressable>
@@ -472,7 +479,7 @@ const styles = StyleSheet.create({
     right: 0,
     bottom: 0,
     left: 0,
-    backgroundColor: colors.wash,
+    backgroundColor: colors.fill,
     transformOrigin: 'left',
   },
   flashOverlay: {

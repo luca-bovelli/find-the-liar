@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Animated, Modal, Pressable, StyleSheet, Text, View } from 'react-native';
-import { colors, font, layout, motion, type } from '../theme';
+import { colors, font, layout, motion, type, opacity } from '../theme';
 import { Button, type ButtonVariant } from './Button';
 import { Glass } from './Glass';
 
@@ -103,15 +103,17 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     padding: layout.edge,
-    backgroundColor: 'rgba(0, 0, 0, 0.55)',
+    // the page behind an open control, at --o-dim
+    backgroundColor: `rgba(0, 0, 0, ${1 - opacity.dim})`,
   },
+  // a menu's width and corner
   cardWrap: {
     width: '100%',
-    maxWidth: 340,
+    maxWidth: layout.sheetW,
   },
   card: {
-    padding: 20,
-    borderRadius: 28,
+    padding: layout.edge,
+    borderRadius: layout.rMenu,
   },
   title: {
     color: colors.t1,
@@ -124,7 +126,7 @@ const styles = StyleSheet.create({
     marginTop: 6,
   },
   actions: {
-    marginTop: 20,
+    marginTop: layout.edge,
     gap: layout.gap,
   },
   actionsRow: {

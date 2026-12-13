@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Animated, Pressable, StyleSheet, Text } from 'react-native';
+import { Animated, Pressable, StyleSheet, Text, View } from 'react-native';
 import { colors, font, layout, motion, type } from '../theme';
 import { Glass } from './Glass';
 
@@ -10,6 +10,9 @@ type SegmentedControlProps<T extends string> = {
   onSelect: (option: T) => void;
   // Share the available width equally instead of fitting each label.
   stretch?: boolean;
+  // Inside a sheet, which is glass already: no glass on glass, so the shell
+  // is a dark well (--fill-ink) under the same pill.
+  flat?: boolean;
 };
 
 type Box = { x: number; width: number };
@@ -23,13 +26,18 @@ export function SegmentedControl<T extends string>({
   selected,
   onSelect,
   stretch = false,
+  flat = false,
 }: SegmentedControlProps<T>) {
+  const Shell = flat ? View : Glass;
   const [boxes, setBoxes] = useState<Partial<Record<T, Box>>>({});
+  // the pill follows a press; the tap commits it, anything else puts it back
+  const [pressing, setPressing] = useState<T | null>(null);
+  const [hovering, setHovering] = useState<T | null>(null);
   const pillX = useRef(new Animated.Value(0)).current;
   const pillWidth = useRef(new Animated.Value(0)).current;
   const placed = useRef(false);
 
-  const target = boxes[selected];
+  const target = boxes[pressing ?? selected];
   useEffect(() => {
     if (!target) return;
     const x = target.x + 2;
@@ -49,18 +57,22 @@ export function SegmentedControl<T extends string>({
   }, [target?.x, target?.width]);
 
   return (
-    <Glass style={[styles.shell, stretch && styles.stretch]}>
+    <Shell style={[styles.shell, stretch && styles.stretch, flat && styles.well]}>
       {target ? (
         <Animated.View pointerEvents="none" style={[styles.pill, { left: pillX, width: pillWidth }]} />
       ) : null}
       {options.map((option) => {
-        const active = option === selected;
+        const active = option === (pressing ?? selected) || option === hovering;
         return (
           <Pressable
             key={option}
             accessibilityRole="button"
-            accessibilityState={{ selected: active }}
+            aria-selected={option === selected}
             onPress={() => onSelect(option)}
+            onPressIn={() => setPressing(option)}
+            onPressOut={() => setTimeout(() => setPressing(null), 140)}
+            onHoverIn={() => setHovering(option)}
+            onHoverOut={() => setHovering(null)}
             onLayout={(event) => {
               const { x, width } = event.nativeEvent.layout;
               setBoxes((current) => ({ ...current, [option]: { x, width } }));
@@ -76,7 +88,7 @@ export function SegmentedControl<T extends string>({
           </Pressable>
         );
       })}
-    </Glass>
+    </Shell>
   );
 }
 
@@ -89,6 +101,9 @@ const styles = StyleSheet.create({
   },
   stretch: {
     alignSelf: 'stretch',
+  },
+  well: {
+    backgroundColor: colors.fillInk,
   },
   pill: {
     position: 'absolute',

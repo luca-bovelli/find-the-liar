@@ -8,6 +8,7 @@ import { FadeInView } from '../components/FadeInView';
 import { GradientCard } from '../components/GradientCard';
 import { Button } from '../components/Button';
 import { Page } from '../components/Page';
+import { Squircle } from '../components/Squircle';
 import type { UIStrings } from '../i18n';
 import { colors, font, gradients, layout, type } from '../theme';
 import type { Player, Round } from '../types';
@@ -196,18 +197,18 @@ export function ResultScreen({
       >
         <View style={styles.questions}>
           <FadeInView delay={650}>
-            <View style={styles.questionCard}>
-              <Text style={[styles.questionLabel, font(type.xs, 700)]}>{strings.everyone}</Text>
-              <Text style={[styles.question, font(type.l, 500)]}>{round.majorityQuestion}</Text>
-            </View>
+            <Squircle style={styles.questionCard}>
+              <Text style={[styles.questionLabel, font(type.xs, 600)]}>{strings.everyoneLabel}</Text>
+              <Text style={[styles.question, font(type.l)]}>{round.majorityQuestion}</Text>
+            </Squircle>
           </FadeInView>
           <FadeInView delay={730}>
-            <View style={[styles.questionCard, styles.alternateCard]}>
-              <Text style={[styles.questionLabel, styles.alternateLabel, font(type.xs, 700)]}>
-                {plural ? strings.theLiars : strings.theLiar}
+            <Squircle style={[styles.questionCard, styles.alternateCard]}>
+              <Text style={[styles.questionLabel, styles.alternateLabel, font(type.xs, 600)]}>
+                {plural ? strings.liarsLabel : strings.liarLabel}
               </Text>
-              <Text style={[styles.question, font(type.l, 500)]}>{round.alternateQuestion}</Text>
-            </View>
+              <Text style={[styles.question, font(type.l)]}>{round.alternateQuestion}</Text>
+            </Squircle>
           </FadeInView>
         </View>
 
@@ -229,9 +230,7 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: colors.bg,
   },
-  head: {
-    paddingBottom: 24,
-  },
+  head: {},
   liarCard: {
     minHeight: 300,
     justifyContent: 'flex-end',
@@ -267,10 +266,10 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     marginTop: 2,
   },
-  // Fallboard's facts: a small label above its value, on flat lane cards.
+  // Fallboard's facts (.facts): a small label above its value (11 px 600 in
+  // grey, then 15 px), here on flat lane cards.
   questions: {
     gap: layout.gap,
-    marginBottom: 24,
   },
   questionCard: {
     backgroundColor: colors.lane,
@@ -282,7 +281,6 @@ const styles = StyleSheet.create({
   },
   questionLabel: {
     color: colors.t2,
-    letterSpacing: 1.2,
   },
   alternateLabel: {
     color: colors.danger,
@@ -290,7 +288,7 @@ const styles = StyleSheet.create({
   question: {
     color: colors.t1,
     lineHeight: 21,
-    marginTop: 6,
+    marginTop: 2,
   },
   actions: {
     flexDirection: 'row',

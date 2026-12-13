@@ -23,6 +23,10 @@ export type UIStrings = {
   theLiar: string;
   theLiars: string;
   everyone: string;
+  // the same, as labels over the questions on the result page
+  everyoneLabel: string;
+  liarLabel: string;
+  liarsLabel: string;
   playAgain: string;
   exit: string;
   // Round dialogs
@@ -52,8 +56,12 @@ export type UIStrings = {
   memoryTitle: string;
   memoryHint: (count: number) => string;
   // Pack editing
-  editPacks: string;
   addQuestionSet: string;
+  // a pack's menu (held, or right-clicked)
+  packOn: string;
+  packOff: string;
+  shareAction: string;
+  editAction: string;
   addQuestion: string;
   packNamePlaceholder: string;
   deletePackTitle: string;
@@ -83,7 +91,6 @@ export type UIStrings = {
   gameSection: string;
   appSection: string;
   questionCount: (count: number) => string;
-  doneEditing: string;
   moreActions: string;
   back: string;
   removePlayer: (name: string) => string;
@@ -119,6 +126,9 @@ const en: UIStrings = {
   theLiar: 'THE LIAR',
   theLiars: 'THE LIARS',
   everyone: 'EVERYONE',
+  everyoneLabel: 'Everyone',
+  liarLabel: 'The liar',
+  liarsLabel: 'The liars',
   playAgain: 'Play again',
   exit: 'Exit',
   leaveRoundTitle: 'Leave this round?',
@@ -149,8 +159,11 @@ const en: UIStrings = {
     count === 0
       ? 'questions can always repeat'
       : `a question can repeat after ${count} others`,
-  editPacks: 'Edit packs',
-  addQuestionSet: 'Add question set',
+  addQuestionSet: 'New pack',
+  packOn: 'Play with this pack',
+  packOff: 'Leave this pack out',
+  shareAction: 'Share',
+  editAction: 'Edit',
   addQuestion: 'Add question',
   packNamePlaceholder: 'Pack name',
   deletePackTitle: 'Delete this pack?',
@@ -187,7 +200,6 @@ const en: UIStrings = {
   gameSection: 'Game',
   appSection: 'App',
   questionCount: (count) => `${count} ${count === 1 ? 'question' : 'questions'}`,
-  doneEditing: 'Done',
   moreActions: 'More',
   back: 'Back',
   removePlayer: (name) => `Remove ${name}`,
@@ -223,6 +235,9 @@ const de: UIStrings = {
   theLiar: 'DER LÜGNER',
   theLiars: 'DIE LÜGNER',
   everyone: 'ALLE',
+  everyoneLabel: 'Alle',
+  liarLabel: 'Der Lügner',
+  liarsLabel: 'Die Lügner',
   playAgain: 'Nochmal spielen',
   exit: 'Schließen',
   leaveRoundTitle: 'Runde verlassen?',
@@ -253,8 +268,11 @@ const de: UIStrings = {
     count === 0
       ? 'Fragen dürfen sich immer wiederholen'
       : `eine Frage kann sich nach ${count} anderen wiederholen`,
-  editPacks: 'Pakete bearbeiten',
-  addQuestionSet: 'Fragenset hinzufügen',
+  addQuestionSet: 'Neues Paket',
+  packOn: 'Mit diesem Paket spielen',
+  packOff: 'Dieses Paket weglassen',
+  shareAction: 'Teilen',
+  editAction: 'Bearbeiten',
   addQuestion: 'Frage hinzufügen',
   packNamePlaceholder: 'Paketname',
   deletePackTitle: 'Dieses Paket löschen?',
@@ -292,7 +310,6 @@ const de: UIStrings = {
   gameSection: 'Spiel',
   appSection: 'App',
   questionCount: (count) => `${count} ${count === 1 ? 'Frage' : 'Fragen'}`,
-  doneEditing: 'Fertig',
   moreActions: 'Mehr',
   back: 'Zurück',
   removePlayer: (name) => `${name} entfernen`,

@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import { Animated, StyleSheet, Text } from 'react-native';
+import { Animated, StyleSheet, Text, View } from 'react-native';
 import { AnswerList, type CheckResult, type HapticKind } from '../components/AnswerList';
 import { Button } from '../components/Button';
 import { FadeInView } from '../components/FadeInView';
-import { GradientCard } from '../components/GradientCard';
+import { Hero } from '../components/Hero';
 import { Page } from '../components/Page';
 import type { UIStrings } from '../i18n';
 import { colors, font, gradientFor, type } from '../theme';
@@ -13,6 +13,8 @@ type AnswersRevealScreenProps = {
   players: Player[];
   round: Round;
   strings: UIStrings;
+  // The pack the question came from ("🧠 Brain Rot"), under it.
+  packLabel?: string;
   onReveal: () => void;
   onHaptic: (kind: HapticKind) => void;
 };
@@ -25,6 +27,7 @@ export function AnswersRevealScreen({
   players,
   round,
   strings,
+  packLabel,
   onReveal,
   onHaptic,
 }: AnswersRevealScreenProps) {
@@ -52,8 +55,7 @@ export function AnswersRevealScreen({
     const liarsFound = round.impostorIds.filter((id) => checkedResults[id]).length;
     const clearsFound = Object.keys(checkedResults).length - liarsFound;
     const totalClear = round.playerOrder.length - round.impostorIds.length;
-    const everythingKnown =
-      liarsFound === round.impostorIds.length || clearsFound === totalClear;
+    const everythingKnown = liarsFound === round.impostorIds.length || clearsFound === totalClear;
     if (!everythingKnown || Object.keys(checkedResults).length === 0) {
       return;
     }
@@ -64,12 +66,11 @@ export function AnswersRevealScreen({
 
   return (
     <Page
+      hero
       header={
         <FadeInView delay={0}>
-          <Animated.View style={[styles.head, dimmedStyle]}>
-            <GradientCard gradient={questionGradient} pattern outlined style={styles.questionCard}>
-              <Text style={[styles.question, font(22, 650)]}>{round.majorityQuestion}</Text>
-            </GradientCard>
+          <Animated.View style={dimmedStyle}>
+            <Hero gradient={questionGradient} title={round.majorityQuestion} subtitle={packLabel} />
           </Animated.View>
         </FadeInView>
       }
@@ -85,46 +86,37 @@ export function AnswersRevealScreen({
         </Animated.View>
       }
     >
-      <AnswerList
-        players={players}
-        round={round}
-        checkable
-        checkedResults={checkedResults}
-        onCheck={handleCheck}
-        holdDim={holdDim}
-        liarLabel={strings.liarBadge}
-        notLiarLabel={strings.notLiarBadge}
-        onHaptic={onHaptic}
-        appearFrom={120}
-      />
+      <View style={styles.list}>
+        <AnswerList
+          players={players}
+          round={round}
+          checkable
+          checkedResults={checkedResults}
+          onCheck={handleCheck}
+          holdDim={holdDim}
+          liarLabel={strings.liarBadge}
+          notLiarLabel={strings.notLiarBadge}
+          onHaptic={onHaptic}
+          appearFrom={120}
+        />
 
-      <FadeInView delay={360}>
-        <Animated.View style={dimmedStyle}>
-          <Text style={[styles.hint, font(type.s)]}>{strings.holdToCheckHint}</Text>
-        </Animated.View>
-      </FadeInView>
+        <FadeInView delay={360}>
+          <Animated.View style={dimmedStyle}>
+            <Text style={[styles.hint, font(type.s)]}>{strings.holdToCheckHint}</Text>
+          </Animated.View>
+        </FadeInView>
+      </View>
     </Page>
   );
 }
 
 const styles = StyleSheet.create({
-  head: {
-    paddingBottom: 24,
-  },
-  questionCard: {
-    padding: 24,
-    minHeight: 130,
-    justifyContent: 'center',
-  },
-  question: {
-    color: colors.white,
-    lineHeight: 29,
-    textAlign: 'center',
+  list: {
+    gap: 16,
   },
   hint: {
     color: colors.t2,
     textAlign: 'center',
-    marginTop: 16,
   },
   reveal: {
     minWidth: 220,

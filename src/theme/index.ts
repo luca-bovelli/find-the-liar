@@ -1,4 +1,5 @@
-import { Easing, Platform, type TextStyle } from 'react-native';
+import { Easing, Platform, type TextStyle, type ViewStyle } from 'react-native';
+import { shadowCSS } from './tokens';
 
 // The design system is Fallboard's (dist/index.html :root in
 // luca-bovelli/fallboard): a black page, flat content, and every control a
@@ -12,35 +13,17 @@ export const motion = {
   move: 280,
   fade: 350,
   page: 500, // a page sliding in or out, as iOS does
+  cross: 220, // a cross-fade between pages (Reduce Motion)
   ease: Easing.bezier(0.32, 0.72, 0, 1),
 };
 
 export const shadows = {
-  // a control floating over the content
-  float: {
-    shadowColor: '#000000',
-    shadowOffset: { width: 0, height: 10 },
-    shadowOpacity: 0.36,
-    shadowRadius: 18,
-    elevation: 8,
-  },
-  // a menu, sheet or dialog over that
-  pop: {
-    shadowColor: '#000000',
-    shadowOffset: { width: 0, height: 28 },
-    shadowOpacity: 0.5,
-    shadowRadius: 45,
-    elevation: 24,
-  },
+  float: { boxShadow: shadowCSS.float },
+  pop: { boxShadow: shadowCSS.pop },
+  knob: { boxShadow: shadowCSS.knob },
   // the game's cards
-  card: {
-    shadowColor: '#000000',
-    shadowOffset: { width: 0, height: 10 },
-    shadowOpacity: 0.3,
-    shadowRadius: 24,
-    elevation: 6,
-  },
-};
+  card: { boxShadow: '0 10px 24px rgba(0, 0, 0, 0.3)' },
+} satisfies Record<string, ViewStyle>;
 
 export const radii = {
   lg: 24, // the game's cards
@@ -87,3 +70,4 @@ export const webInputReset = {
   outlineWidth: 0,
   outlineStyle: 'solid',
 } as const;
+export * from './squircle';

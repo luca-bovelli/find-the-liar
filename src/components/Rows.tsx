@@ -1,17 +1,25 @@
-import { Children, type ReactNode } from 'react';
+import { Children, createContext, useContext, useState, type ReactNode } from 'react';
 import {
-  Pressable,
   StyleSheet,
   Text,
   View,
+  type AccessibilityActionEvent,
+  type AccessibilityActionInfo,
   type AccessibilityRole,
   type StyleProp,
   type ViewStyle,
 } from 'react-native';
 import { colors, font, layout, opacity, type } from '../theme';
 import { Icon } from './Icon';
+import { PressableScale, PressPill } from './PressableScale';
+import { Squircle } from './Squircle';
 
 const ROW_PAD = 12;
+
+// A row tells its section while it is pressed or hovered, so the hairlines
+// either side of it give way to its wash (Fallboard's .row:hover::before).
+type Slot = { index: number; light: (index: number, on: boolean) => void };
+const SlotContext = createContext<Slot | null>(null);
 
 type SectionProps = {
   children: ReactNode;
@@ -25,12 +33,15 @@ type SectionProps = {
   style?: StyleProp<ViewStyle>;
 };
 
-// Fallboard's lists: plain rows on the page with hairlines between them. The
-// rows reach 12 px past the column so their text lines up with the page's
-// edge and their pressed wash has room around it.
+// Fallboard's lists (.rows): plain rows on the page with hairlines between
+// them. The rows reach 12 px past the column so their text lines up with the
+// page's edge and their pressed wash has room around it.
 export function Section({ children, title, titleAside, footer, inset = 'text', style }: SectionProps) {
   const rows = Children.toArray(children).filter(Boolean);
+  const [lit, setLit] = useState<number | null>(null);
   const hairlineLeft = inset === 'cover' ? ROW_PAD + layout.cover + ROW_PAD : ROW_PAD;
+  const light = (index: number, on: boolean) =>
+    setLit((current) => (on ? index : current === index ? null : current));
   return (
     <View style={[styles.section, style]}>
       {title || titleAside ? (
@@ -43,9 +54,17 @@ export function Section({ children, title, titleAside, footer, inset = 'text', s
       ) : null}
       <View style={styles.rows}>
         {rows.map((row, index) => (
-          <View key={index}>
-            {index > 0 ? <View style={[styles.hairline, { marginLeft: hairlineLeft }]} /> : null}
-            {row}
+          <View key={(row as { key?: string }).key ?? index}>
+            {index > 0 ? (
+              <View
+                style={[
+                  styles.hairline,
+                  { marginLeft: hairlineLeft },
+                  (lit === index || lit === index - 1) && styles.hairlineHidden,
+                ]}
+              />
+            ) : null}
+            <SlotContext.Provider value={{ index, light }}>{row}</SlotContext.Provider>
           </View>
         ))}
       </View>
@@ -66,10 +85,13 @@ type RowProps = {
   aside?: ReactNode;
   chevron?: boolean;
   onPress?: () => void;
+  onLongPress?: () => void;
   disabled?: boolean;
   accessibilityRole?: AccessibilityRole;
   accessibilityState?: { checked?: boolean; selected?: boolean; disabled?: boolean };
   accessibilityLabel?: string;
+  accessibilityActions?: AccessibilityActionInfo[];
+  onAccessibilityAction?: (event: AccessibilityActionEvent) => void;
 };
 
 export function Row({
@@ -81,11 +103,15 @@ export function Row({
   aside,
   chevron = false,
   onPress,
+  onLongPress,
   disabled = false,
   accessibilityRole,
   accessibilityState,
   accessibilityLabel,
+  accessibilityActions,
+  onAccessibilityAction,
 }: RowProps) {
+  const slot = useContext(SlotContext);
   const single = !subtitle && !children;
   const inner = (
     <>
@@ -116,27 +142,42 @@ export function Row({
   if (!onPress) {
     return <View style={rowStyle}>{inner}</View>;
   }
+  const lit = (on: boolean) => slot?.light(slot.index, on);
   return (
-    <Pressable
+    <PressableScale
       accessibilityRole={accessibilityRole ?? 'button'}
       accessibilityState={accessibilityState}
+      // react-native-web reads the aria props, not accessibilityState
+      aria-checked={accessibilityState?.checked}
+      aria-selected={accessibilityState?.selected}
       accessibilityLabel={accessibilityLabel ?? title}
+      accessibilityActions={accessibilityActions}
+      onAccessibilityAction={onAccessibilityAction}
       disabled={disabled}
+      grows={false}
       onPress={onPress}
-      style={({ pressed }) => [
-        rowStyle,
-        pressed && styles.pressed,
-        disabled && styles.disabled,
-      ]}
+      onLongPress={onLongPress}
+      onPressIn={() => lit(true)}
+      onPressOut={() => setTimeout(() => lit(false), layout.pressHold)}
+      onHoverIn={() => lit(true)}
+      onHoverOut={() => lit(false)}
+      style={[rowStyle, disabled && styles.disabled]}
     >
+      {/* a row with a cover: its wash as far from the cover at the sides as
+          above and below it (8 px), its corner concentric with the cover's */}
+      <PressPill
+        inset={cover ? { horizontal: 4, vertical: 0 } : 0}
+        radius={cover ? 16 : layout.rRow}
+      />
       {inner}
-    </Pressable>
+    </PressableScale>
   );
 }
 
-// A square tile for a row's cover: an emoji or an icon on the flat lane grey.
+// A square tile for a row's cover: an emoji or an icon on the flat lane
+// grey, shaped as Fallboard's covers in a list.
 export function CoverTile({ children }: { children: ReactNode }) {
-  return <View style={styles.tile}>{children}</View>;
+  return <Squircle style={styles.tile}>{children}</Squircle>;
 }
 
 const styles = StyleSheet.create({
@@ -162,6 +203,9 @@ const styles = StyleSheet.create({
     marginRight: ROW_PAD,
     backgroundColor: colors.grid2,
   },
+  hairlineHidden: {
+    opacity: 0,
+  },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -169,9 +213,6 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     paddingHorizontal: ROW_PAD,
     borderRadius: layout.rRow,
-  },
-  pressed: {
-    backgroundColor: colors.wash,
   },
   disabled: {
     opacity: opacity.dim,
@@ -197,9 +238,10 @@ const styles = StyleSheet.create({
   tile: {
     width: layout.cover,
     height: layout.cover,
-    borderRadius: 12,
+    borderRadius: layout.rCover,
     backgroundColor: colors.lane,
     alignItems: 'center',
     justifyContent: 'center',
+    overflow: 'hidden',
   },
 });

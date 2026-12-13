@@ -8,8 +8,6 @@ export const colors = {
   t2: '#A1A1A8',
   fill: 'rgba(255, 255, 255, 0.15)',
   fillInk: 'rgba(0, 0, 0, 0.15)',
-  // a pressed row on the page: the same wash, quieter, since the page is black
-  wash: 'rgba(255, 255, 255, 0.08)',
   focus: '#0A84FF',
   // Fallboard's "now" red: destructive actions and the liar.
   danger: '#F0475A',
@@ -18,12 +16,30 @@ export const colors = {
   lane: '#121317',
   // hairlines between rows
   grid2: '#2B2D33',
-  // text fields set into glass
-  field: 'rgba(255, 255, 255, 0.08)',
+  // the glass material where it can't be drawn (no WebGL, Increase
+  // Contrast, native): the page behind it blurred and lifted under this fill
   glassFill: 'rgba(76, 76, 76, 0.42)',
-  // glass meant for reading (menus, sheets, dialogs) is calmed further
-  glassReadFill: 'rgba(38, 38, 42, 0.82)',
-  glassRim: 'rgba(255, 255, 255, 0.09)',
+  glassFilter: 'blur(8px) saturate(150%) brightness(1.08)',
+  // Increase Contrast: solid glass with an outline
+  glassSolid: '#202023',
+  glassOutline: '#85858D',
+};
+
+// What shows through the glass, calmed so labels hold up over what passes
+// beneath; surfaces meant for reading (menus, toasts, sheets) calmed further.
+export const glassFilters = {
+  calm: 'contrast(0.8) brightness(0.72)',
+  read: 'contrast(0.6) brightness(0.5)',
+};
+
+// Depth: a control floating over the page, a menu over that, a knob on a
+// track (Fallboard's --shadow-float, --shadow-pop, --shadow-knob).
+export const shadowCSS = {
+  float: '0 10px 36px rgba(0, 0, 0, 0.36)',
+  pop: '0 28px 90px rgba(0, 0, 0, 0.5), 0 10px 36px rgba(0, 0, 0, 0.36)',
+  knob: '0 1px 5px rgba(0, 0, 0, 0.45), 0 0 0 0.5px rgba(0, 0, 0, 0.2)',
+  // a page sliding over another
+  over: '-12px 0 40px rgba(0, 0, 0, 0.55)',
 };
 
 // fades: an unselected label or icon, disabled, the faintest readout
@@ -47,21 +63,24 @@ export const type = {
 export const layout = {
   edge: 16,
   gap: 8,
-  control: 44,
-  round: 48, // a round glass button
+  control: 44, // every control, the round glass buttons at a page's corners among them
   play: 56, // the white main action
   cover: 44, // a cover (avatar, pack emoji) in a list
+  rCover: 8, // its corner
   // the content column runs edge to edge until `columnBreak`, then stops at `contentMax`
   contentMax: 720,
   columnBreak: 872,
   rCard: 18,
   rRow: 14,
   rMenu: 22,
+  rContinue: 22, // a round button's, a big cover's corner: half a control
+  sheetW: 360, // a menu's width
   pressGrow: 2, // how much a pressed control grows on its longer side
+  pressHold: 140, // a press shows at least this long, so a quick tap is seen
 };
 
 // The space the floating top controls take: clear of them, content starts here.
-export const underTop = layout.edge + layout.round + layout.edge;
+export const underTop = layout.edge + layout.control + layout.edge;
 
 // Two-stop gradients used for player cards and the cards of the game.
 export const gradients = {

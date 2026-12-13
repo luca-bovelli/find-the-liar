@@ -63,10 +63,13 @@ type IconProps = {
   size?: number;
   color?: string;
   opacity?: number;
+  // Line width in grid units; by default 1.5 px on screen. Fallboard's .btn
+  // icons (18 px) keep the 20 px icons' 1.8 units.
+  stroke?: number;
 };
 
-export function Icon({ name, size = 20, color = colors.t1, opacity = 1 }: IconProps) {
-  const strokeWidth = 36 / size;
+export function Icon({ name, size = 20, color = colors.t1, opacity = 1, stroke }: IconProps) {
+  const strokeWidth = stroke ?? 36 / size;
   // Wrapped in a View so the icon is a positioned box on web, painted over
   // the glass layers beneath it rather than under them.
   return (

@@ -1,8 +1,7 @@
 import { StyleSheet } from 'react-native';
 import { BlurView } from 'expo-blur';
 
-// Native stand-in for Fallboard's backdrop filter (blur 8 px). The web build
-// has its own file with the real CSS filter.
+// Native stand-in for Fallboard's --glass-filter (blur 8 px, lifted).
 export function GlassBackdrop() {
   return (
     <BlurView

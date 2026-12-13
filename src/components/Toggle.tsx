@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Animated, Pressable, StyleSheet } from 'react-native';
-import { colors, motion } from '../theme';
+import { colors, motion, shadows } from '../theme';
 
 type ToggleProps = {
   value: boolean;
@@ -13,8 +13,9 @@ const TRACK_H = 32;
 const KNOB = 26;
 const INSET = (TRACK_H - KNOB) / 2;
 
-// An on/off switch in Fallboard's monochrome: off is the light wash with a
-// white knob, on is white (as its main buttons are) with a black knob.
+// An on/off switch from Fallboard's slider (.speed): only the page's own
+// colours, the track --fill, filled --t2 when on; the thumb a plain white
+// capsule with the knob's shadow, never glass (no glass on glass).
 export function Toggle({ value, onValueChange, accessibilityLabel }: ToggleProps) {
   const on = useRef(new Animated.Value(value ? 1 : 0)).current;
   useEffect(() => {
@@ -30,7 +31,7 @@ export function Toggle({ value, onValueChange, accessibilityLabel }: ToggleProps
     <Pressable
       accessibilityRole="switch"
       accessibilityLabel={accessibilityLabel}
-      accessibilityState={{ checked: value }}
+      aria-checked={value}
       hitSlop={8}
       onPress={() => onValueChange(!value)}
     >
@@ -40,7 +41,7 @@ export function Toggle({ value, onValueChange, accessibilityLabel }: ToggleProps
           {
             backgroundColor: on.interpolate({
               inputRange: [0, 1],
-              outputRange: [colors.fill, colors.t1],
+              outputRange: [colors.fill, colors.t2],
             }),
           },
         ]}
@@ -49,10 +50,6 @@ export function Toggle({ value, onValueChange, accessibilityLabel }: ToggleProps
           style={[
             styles.knob,
             {
-              backgroundColor: on.interpolate({
-                inputRange: [0, 1],
-                outputRange: [colors.t1, colors.bg],
-              }),
               transform: [
                 {
                   translateX: on.interpolate({
@@ -80,10 +77,7 @@ const styles = StyleSheet.create({
     width: KNOB,
     height: KNOB,
     borderRadius: KNOB / 2,
-    shadowColor: '#000000',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.45,
-    shadowRadius: 2.5,
-    elevation: 2,
+    backgroundColor: colors.t1,
+    ...shadows.knob,
   },
 });

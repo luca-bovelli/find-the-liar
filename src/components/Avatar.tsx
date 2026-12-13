@@ -1,7 +1,8 @@
 import { Image, StyleSheet, Text, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { avatarImages } from '../avatars';
-import { colors, font, gradientFor } from '../theme';
+import { colors, font, gradientFor, layout } from '../theme';
+import { Squircle } from './Squircle';
 
 type AvatarProps = {
   name: string;
@@ -16,24 +17,28 @@ type AvatarProps = {
 const FACE_ZOOM = 1.45;
 
 // With an avatarIndex (assigned per round) this shows one of the character
-// portraits; without one it falls back to an initial on a gradient squircle.
-export function Avatar({ name, seed, avatarIndex, size = 44 }: AvatarProps) {
+// portraits; without one it falls back to an initial on its gradient. A
+// cover in a list, so Fallboard's: 8 px corners at 44 px, a squircle.
+export function Avatar({ name, seed, avatarIndex, size = layout.cover }: AvatarProps) {
   const image = avatarIndex !== undefined
     ? avatarImages[avatarIndex % avatarImages.length]
     : undefined;
   const initial = name.trim().slice(0, 1).toUpperCase() || '?';
 
   return (
-    <LinearGradient
-      colors={gradientFor(seed)}
-      start={{ x: 0, y: 0 }}
-      end={{ x: 1, y: 1 }}
+    <Squircle
       style={[
         styles.base,
-        { width: size, height: size, borderRadius: size * 0.32 },
+        { width: size, height: size, borderRadius: (size * layout.rCover) / layout.cover },
         !image && styles.centered,
       ]}
     >
+      <LinearGradient
+        colors={gradientFor(seed)}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 1, y: 1 }}
+        style={StyleSheet.absoluteFill}
+      />
       {image ? (
         <Image
           source={image}
@@ -44,7 +49,7 @@ export function Avatar({ name, seed, avatarIndex, size = 44 }: AvatarProps) {
       ) : (
         <Text style={[styles.initial, font(size * 0.44, 600)]}>{initial}</Text>
       )}
-    </LinearGradient>
+    </Squircle>
   );
 }
 

@@ -8,7 +8,8 @@ import {
   StyleSheet,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { layout, motion } from '../theme';
+import { layout, motion, opacity } from '../theme';
+import { useColumn } from './Page';
 import { Glass } from './Glass';
 
 type BottomSheetProps = {
@@ -17,11 +18,13 @@ type BottomSheetProps = {
   onClose: () => void;
 };
 
-// A sheet of reading glass floating an edge above the foot of the screen
-// (as Fallboard's sheets float, never touching the screen's edges), rising
-// on Fallboard's curve. A tap on the dimmed page closes it.
+// A sheet of reading glass floating an edge above the foot of the screen,
+// in the page's gutters and no wider than its column, cornered as Fallboard's
+// menus; it rises on Fallboard's curve. The page behind an open control
+// dims to --o-dim; a tap on it closes the sheet.
 export function BottomSheet({ visible, children, onClose }: BottomSheetProps) {
   const insets = useSafeAreaInsets();
+  const column = useColumn();
   const rise = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
@@ -47,7 +50,14 @@ export function BottomSheet({ visible, children, onClose }: BottomSheetProps) {
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       >
         <Pressable
-          style={[styles.scrim, { paddingBottom: insets.bottom + layout.gap }]}
+          style={[
+            styles.scrim,
+            {
+              paddingBottom: insets.bottom + layout.edge,
+              paddingLeft: column.gutterLeft,
+              paddingRight: column.gutterRight,
+            },
+          ]}
           onPress={onClose}
         >
           <Animated.View
@@ -81,17 +91,16 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'flex-end',
     alignItems: 'center',
-    paddingHorizontal: layout.gap,
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    backgroundColor: `rgba(0, 0, 0, ${1 - opacity.dim})`,
   },
   sheetWrap: {
     width: '100%',
-    maxWidth: 560,
+    maxWidth: layout.contentMax,
   },
   sheet: {
-    borderRadius: 28,
+    borderRadius: layout.rMenu,
   },
   inner: {
-    padding: 20,
+    padding: layout.edge,
   },
 });
