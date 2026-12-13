@@ -5,6 +5,36 @@ import type { Category, PersistedAppState, Player, QuestionPair } from './types'
 export const REPEAT_MEMORY_DEFAULT = 30;
 export const REPEAT_MEMORY_MAX = 60;
 
+// Saved states own their content, so built-in packs added in an update would
+// never reach a device that already has a save. Each save therefore records
+// which built-in categories and pairs it has been offered (`knownBuiltInIds`);
+// anything newer is merged in on load, and anything the player deleted stays
+// deleted.
+const builtInCategoryKey = (id: string) => `category:${id}`;
+const builtInPairKey = (id: string) => `pair:${id}`;
+
+const allBuiltInIds = [
+  ...builtInCategories.map((category) => builtInCategoryKey(category.id)),
+  ...builtInQuestionPairs.map((pair) => builtInPairKey(pair.id)),
+];
+
+// Saves from before the tracking existed had been offered exactly these
+// categories and every pair in them.
+const UNTRACKED_BUILT_IN_CATEGORY_IDS = new Set([
+  'everyday',
+  'childhood',
+  'hypothetical',
+  'personal',
+  'relationships',
+  'after-dark',
+]);
+const untrackedBuiltInIds = [
+  ...[...UNTRACKED_BUILT_IN_CATEGORY_IDS].map(builtInCategoryKey),
+  ...builtInQuestionPairs
+    .filter((pair) => UNTRACKED_BUILT_IN_CATEGORY_IDS.has(pair.categoryId))
+    .map((pair) => builtInPairKey(pair.id)),
+];
+
 export function makeId(prefix = 'player'): string {
   return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
 }
@@ -31,6 +61,7 @@ export const defaultState: PersistedAppState = {
   recentlyUsedQuestionIds: [],
   categories: builtInCategories,
   questionPairs: builtInQuestionPairs,
+  knownBuiltInIds: allBuiltInIds,
 };
 
 function isCategory(value: unknown): value is Category {
@@ -96,12 +127,26 @@ export function sanitizeState(value: unknown): PersistedAppState {
   // v3 owns everything. Migrating merges built-ins with whatever customs
   // the device had.
   const isLegacy = !Array.isArray(candidate.categories);
+  const knownBuiltInIds = new Set<string>(
+    isLegacy
+      ? allBuiltInIds
+      : Array.isArray(candidate.knownBuiltInIds)
+        ? candidate.knownBuiltInIds.filter((id): id is string => typeof id === 'string')
+        : untrackedBuiltInIds,
+  );
+  const newBuiltInCategories = builtInCategories.filter(
+    (category) => !knownBuiltInIds.has(builtInCategoryKey(category.id)),
+  );
+  const newBuiltInPairs = builtInQuestionPairs.filter(
+    (pair) => !knownBuiltInIds.has(builtInPairKey(pair.id)),
+  );
+
   const rawCategories = isLegacy
     ? [
         ...builtInCategories,
         ...(Array.isArray(candidate.customCategories) ? candidate.customCategories : []),
       ]
-    : (candidate.categories as unknown[]);
+    : [...(candidate.categories as unknown[]), ...newBuiltInCategories];
   const rawPairs = isLegacy
     ? [
         ...builtInQuestionPairs,
@@ -109,7 +154,7 @@ export function sanitizeState(value: unknown): PersistedAppState {
           ? candidate.customQuestionPairs
           : []),
       ]
-    : ((candidate.questionPairs as unknown[] | undefined) ?? []);
+    : [...((candidate.questionPairs as unknown[] | undefined) ?? []), ...newBuiltInPairs];
 
   const seenCategoryIds = new Set<string>();
   const categories = rawCategories
@@ -138,9 +183,21 @@ export function sanitizeState(value: unknown): PersistedAppState {
     })
     .slice(0, 5_000);
 
-  const enabledCategoryIds = Array.isArray(candidate.settings?.enabledCategoryIds)
+  const savedEnabledCategoryIds = Array.isArray(candidate.settings?.enabledCategoryIds)
     ? candidate.settings.enabledCategoryIds.filter((id) => categoryIds.has(id))
     : defaultState.settings.enabledCategoryIds;
+  // New built-in packs arrive switched on or off the way a fresh install has them.
+  const enabledCategoryIds = [
+    ...savedEnabledCategoryIds,
+    ...newBuiltInCategories
+      .filter(
+        (category) =>
+          category.defaultEnabled &&
+          categoryIds.has(category.id) &&
+          !savedEnabledCategoryIds.includes(category.id),
+      )
+      .map((category) => category.id),
+  ];
   const repeatMemorySize = clampRepeatMemory(
     candidate.settings?.repeatMemorySize ?? REPEAT_MEMORY_DEFAULT,
   );
@@ -171,5 +228,6 @@ export function sanitizeState(value: unknown): PersistedAppState {
         : [],
     categories,
     questionPairs,
+    knownBuiltInIds: allBuiltInIds,
   };
 }

@@ -58,6 +58,9 @@ export type PersistedAppState = {
   recentlyUsedQuestionIds: string[];
   categories: Category[];
   questionPairs: QuestionPair[];
+  // Built-in categories and pairs this save has been offered ("category:<id>",
+  // "pair:<id>"), so packs added in later versions can be merged in on load.
+  knownBuiltInIds: string[];
 };
 
 export type RoundPhase =

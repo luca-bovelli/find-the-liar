@@ -1,6 +1,11 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { REPEAT_MEMORY_DEFAULT, REPEAT_MEMORY_MAX, sanitizeState } from '../src/appState';
+import {
+  REPEAT_MEMORY_DEFAULT,
+  REPEAT_MEMORY_MAX,
+  defaultState,
+  sanitizeState,
+} from '../src/appState';
 import { categories as builtInCategories, questionPairs as builtInQuestionPairs } from '../src/content';
 import { appendRecentQuestion } from '../src/game/engine';
 
@@ -71,6 +76,7 @@ test('a v3 state passes through and drops orphaned pairs', () => {
     recentlyUsedQuestionIds: [],
     categories: [customCategory],
     questionPairs: [customPair, { ...customPair, id: 'orphan', categoryId: 'gone' }],
+    knownBuiltInIds: defaultState.knownBuiltInIds,
   });
 
   assert.equal(state.categories.length, 1);
@@ -114,6 +120,46 @@ test('repeat memory clamps and trims the recent list', () => {
   });
   assert.equal(zero.settings.repeatMemorySize, 0);
   assert.equal(zero.recentlyUsedQuestionIds.length, 0);
+});
+
+// The Brain Rot pack shipped after saves started owning their content.
+const addedPackId = 'brainrot';
+
+function savedBefore(packId: string, extra: Record<string, unknown> = {}) {
+  return {
+    version: 3,
+    players: v2Players,
+    settings: { enabledCategoryIds: ['everyday'] },
+    recentlyUsedQuestionIds: [],
+    categories: builtInCategories.filter((category) => category.id !== packId),
+    questionPairs: builtInQuestionPairs.filter((pair) => pair.categoryId !== packId),
+    ...extra,
+  };
+}
+
+test('a save from before a new built-in pack picks the pack up on load', () => {
+  const addedPairs = builtInQuestionPairs.filter((pair) => pair.categoryId === addedPackId);
+  assert.ok(addedPairs.length > 0, 'the added pack ships with pairs');
+
+  const state = sanitizeState(savedBefore(addedPackId));
+
+  assert.ok(state.categories.some((category) => category.id === addedPackId));
+  assert.equal(state.questionPairs.length, builtInQuestionPairs.length);
+  // It arrives the way a fresh install has it (off), without touching the player's picks.
+  assert.deepEqual(state.settings.enabledCategoryIds, ['everyday']);
+  assert.deepEqual(state.knownBuiltInIds, defaultState.knownBuiltInIds);
+});
+
+test('built-in packs a player deleted stay deleted', () => {
+  const afterDeleting = sanitizeState(
+    savedBefore(addedPackId, { knownBuiltInIds: defaultState.knownBuiltInIds }),
+  );
+  assert.ok(!afterDeleting.categories.some((category) => category.id === addedPackId));
+
+  // Saves from before the tracking existed keep their deletions of the original packs too.
+  const untracked = sanitizeState(savedBefore('after-dark'));
+  assert.ok(!untracked.categories.some((category) => category.id === 'after-dark'));
+  assert.ok(!untracked.questionPairs.some((pair) => pair.categoryId === 'after-dark'));
 });
 
 test('appendRecentQuestion honors a zero limit', () => {
